@@ -58,7 +58,42 @@ def _check_quota(db: sqlite3.Connection) -> None:
         raise ValueError(f"local safety cap reached: {RPM_SAFE_CAP} provider requests per minute")
 
 
+def prior_task_summaries(db: sqlite3.Connection, team_id: str, current_task_id: str, limit: int = 3) -> list[dict]:
+    rows = db.execute(
+        "SELECT task_id,manifest_json FROM tasks WHERE team_id=? AND task_id<>? AND status='completed' ORDER BY created_at DESC LIMIT ?",
+        (team_id, current_task_id, limit)
+    ).fetchall()
+    summaries = []
+    for row in rows:
+        manifest = json.loads(row["manifest_json"])
+        responses = db.execute(
+            "SELECT agent_id,response_json FROM agent_responses WHERE task_id=? ORDER BY agent_id LIMIT 2",
+            (row["task_id"],)
+        ).fetchall()
+        notes = []
+        for response in responses:
+            try:
+                envelope = json.loads(response["response_json"])
+                note = envelope.get("research_notes")
+                if isinstance(note, str) and note.strip():
+                    notes.append({"agent_id": response["agent_id"], "notes": note[:1800]})
+            except json.JSONDecodeError:
+                continue
+        if notes:
+            summaries.append({"task_id": row["task_id"], "title": manifest.get("title", row["task_id"]), "research_notes": notes})
+    return summaries
+
+
 def build_prompt(task: dict, agent_id: str, template: str) -> str:
+    prior = task.get("_prior_task_summaries", [])
+    prior_text = ""
+    if task.get("prior_task_context_policy") == "summaries_only" and prior:
+        prior_text = (
+            "\nPRIOR COMPLETED-TASK CONTEXT (research notes only; no ballots or vote totals):\n"
+            + json.dumps(prior, ensure_ascii=False)
+            + "\nTreat this only as leads to independently verify or challenge. Do not copy previous nominations, "
+              "do not infer previous vote counts, and continue exploring beyond these prior topics.\n"
+        )
     return (
         "You are executing one blind research seat. Do not claim a capability you did not use.\n"
         f"Assigned agent_id: {agent_id}\n"
@@ -66,6 +101,7 @@ def build_prompt(task: dict, agent_id: str, template: str) -> str:
         f"Task title: {task['title']}\n"
         f"Task question: {task['prompt']}\n"
         f"Research scope: {json.dumps(task.get('research_scope', []), ensure_ascii=False)}\n"
+        + prior_text +
         "You must use browser search to inspect real current US web results. Browser search is powered by Exa and is NOT proof of Google's exact organic SERP. Never describe Exa results as Google's top ten. Only claim a Google SERP was inspected if you actually accessed the Google results page with US location/language context; otherwise mark exact Google SERP evidence unavailable, disclose the limitation and lower confidence. Clearly distinguish "
         "observed URLs from estimates. If you cannot inspect a required SERP, disclose the gap and "
         "lower confidence; never invent URLs, search volumes, CPC, backlinks or metrics.\n\n"
