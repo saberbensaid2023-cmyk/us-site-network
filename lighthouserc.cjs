@@ -12,11 +12,11 @@ module.exports = {
         "http://127.0.0.1:4173/faq.html",
         "http://127.0.0.1:4173/about.html"
       ],
-      startServerCommand: "python3 -m http.server 4173 --bind 127.0.0.1 --directory sites/washer-leak",
+      startServerCommand: "python3 -u -m http.server 4173 --bind 127.0.0.1 --directory sites/washer-leak",
       startServerReadyPattern: "Serving HTTP",
       numberOfRuns: 1,
       settings: {
-        preset: "mobile",
+        preset: "perf",
         onlyCategories: ["performance", "accessibility", "best-practices", "seo"]
       }
     },
