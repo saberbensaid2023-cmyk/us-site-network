@@ -161,3 +161,48 @@ Start by requesting campaign details from Lead Smart and Lead Hole, then compare
 ### Next partner-contact decision
 
 Lead Smart is first contact because its publisher materials are the clearest about SEO onboarding, free publisher registration, tracking and monthly Net 10. Before sending traffic, obtain written confirmation that the Appliance Repair offer is open to a brand-new SEO site, covers washer leaks, specifies the publisher payout (not buyer price), lists exact billable-call rules and geographic coverage, and pays for a valid call even when the caller declines the repair quote. If the answer ties payment to a booked appointment or completed repair, rank it below a true qualified-call offer. Lead Hole is second because washer repair is explicitly included but buyer non-payment risk is passed through to the publisher. No application, agreement, checkout or traffic integration has been initiated.
+
+
+### Follow-up network comparison — 30 December 2026
+
+This comparison adds campaign-level evidence and removes several misleading headline payout assumptions. Public offer-directory listings are leads for verification, not binding publisher agreements.
+
+#### Lead Smart — retain as first contact
+
+- Its official publisher FAQ says a qualified call is a genuine consumer with a real service need, in the buyer's service area, lasting at least 90 seconds. Wrong-number, out-of-area, solicitation and sub-threshold calls are not paid.
+- The same FAQ says publisher commissions vary by service and geography, minimum payout is $10, and payments are monthly. It distinguishes its Ringba-powered platform (per-service offers with SEO and paid-ad traffic restrictions) from its separate in-house platform.
+- OfferVault lists a specific **Washing Machine Repair — Pay Per Call — Revenue Share** campaign with variable payout shown as $2–$30 per lead. The listing says payouts are not duration-based and depend on what the call can be sold for; treat this as an unverified directory listing and a variable range, not a promised minimum or fixed rate.
+- Lead Smart's own Q3 2026 call index reports 19,795 connected appliance-repair calls and a $7.36 median publisher payout per qualified call. This is a useful sector benchmark from the network's own data, not a washer-leak-specific forecast and not independent audited evidence.
+- The official FAQ does not conclusively answer whether a valid 90-second call remains payable when the caller declines the quote or no appointment is booked. Ask for written confirmation and the exact washer campaign rules before implementation.
+
+Sources: https://leadsmartinc.com/news/press-faq ; https://www.offervault.com/offer/32cd8fb9371993ff21d0bcfbb7b270a6/washing-machine-repair-pay-per-call-revenue-share ; https://leadsmartinc.com/news/press-home-services-inbound-call-index-q3-2026
+
+#### Ray Advertising — secondary candidate, request campaign-level terms
+
+- Its official publisher information advertises real-time tracking and weekly payment options, with approval based on traffic source and experience. Its services page says it pays for calls that meet agreed duration and quality, but public generic terms defer call pricing, returns and payment specifics to separate agreements.
+- An OfferVault listing describes an appliance-repair revenue-share offer up to $50, ZIP-targeted, with dynamic payout and a homeowner requirement. This is not a guaranteed publisher rate; the exact campaign duration, accepted organic SEO traffic, available ZIPs, payment threshold and dispute rules remain to be confirmed.
+- A separate Ray-hosted payment-instructions page lists a $300 minimum payment threshold and invoice process. Because this may not apply to every publisher agreement, confirm the applicable threshold in writing before relying on weekly-payment marketing claims.
+
+Sources: https://www.rayadvertising.com/publisher ; https://www.rayadvertising.com/services ; https://www.rayadvertising.com/terms ; https://www.offervault.com/offer/914df0e18d1cd8aa3c6ba2ad7b759747/appliance-repair-revshare-upto-dollar50 ; https://sites.google.com/rayadvertising.com/payment-instructions/home
+
+#### MarketCall — do not prioritize for this SEO content site
+
+- The appliance-repair offer includes washer repair, but its published accepted sources are Google Business Profile, Yelp, Bing Places, Apple Maps Connect, Yellow Pages and Foursquare. Ordinary editorial-site SEO is not listed as an accepted source for this particular offer.
+- The public OfferVault campaign record lists a $27 fixed Tier 1 call after 60 seconds only in CA, FL, IL, NY and TX, limited to 20 calls/day initially and two concurrent calls; Tier 2 is nationwide but only on real-time buyer response. These are campaign listing details and must be reconfirmed.
+- MarketCall's current affiliate agreement sets the first withdrawal threshold at 10 approved calls and $300; later withdrawals have a $100 minimum. This is a material cash-flow constraint for a small pilot.
+
+Sources: https://www.marketcall.com/affiliates ; https://www.marketcall.com/affiliate-agreement ; https://www.offervault.com/offer/f65e3a6cc179768918afdd55508a444a/appliance-repair-bundle-or-inbounds-or-gmb-or-rtb-only-or-dynamic
+
+#### Do not onboard without further identity checks
+
+CallBridge USA and CallSphere USA publish appliance-repair/washer-repair campaign pages and claim SEO acceptance, Ringba tracking and biweekly payouts. However, the public terms leave payout amounts and key qualification details to onboarding; both use generic Gmail contact addresses and similarly structured publisher-network copy, and we have not independently verified their legal entities, buyer relationships or payment history. This is not proof of wrongdoing, but it is insufficient for trusting them with visitor calls. Do not send traffic, share identity documents or rely on their headline payout claims without independent verification and a written agreement.
+
+Sources: https://callbridgeusa.com/terms-and-conditions ; https://callbridgeusa.com/services/appliance-repair-leads ; https://callbridgeusa.com/publisher-agreement ; https://callsphereusa.com/terms-and-conditions
+
+#### Updated partner decision
+
+1. Ask Lead Smart first for the exact Washing Machine Repair campaign's live ZIP coverage, SEO eligibility for a new low-traffic editorial site, publisher payout formula, billable-call rules, payment timing, rejection evidence and whether no-booking calls are still paid.
+2. Ask Ray Advertising second for the exact appliance-repair campaign and its SEO source approval, homeowner definition, per-ZIP payout, threshold, and call review/dispute terms.
+3. Keep Lead Hole as the washer-specific alternative, but its advertiser-payment dependency remains a meaningful publisher risk.
+4. Do not build revenue forecasts using $30, $50 or any other advertised maximum. Until partner terms and actual call data exist, use the Lead Smart $7.36 appliance-repair median only as a rough scenario benchmark, with an explicit caveat that our own traffic, buyer ZIP coverage and approval may produce zero revenue.
+5. No applications, agreements, paid services, phone numbers or affiliate CTAs have been activated. No partner has approved this site.
