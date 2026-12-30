@@ -63,6 +63,21 @@ class SerpCaptureQueueTests(unittest.TestCase):
         self.assertEqual(result["selected_query_count"], 2)
 
 
+
+    def test_duplicate_query_entries_do_not_inflate_agent_weight(self):
+        one_agent = make_ballot(
+            "agent-a", "project-a",
+            ["same target query", "SAME TARGET QUERY", " same   target query "],
+            rankability=9,
+        )
+        other_agent = make_ballot("agent-b", "project-b", ["same target query"], rankability=5)
+        result = MODULE.build_serp_queue([one_agent, other_agent])
+        row = result["queries"][0]
+        self.assertEqual(row["agent_count"], 2)
+        self.assertEqual(row["project_count"], 2)
+        self.assertEqual(row["agent_project_count"], 2)
+        self.assertEqual(row["median_rankability_score"], 7)
+
     def test_selection_caps_queries_per_project_for_broader_coverage(self):
         queries_a = [f"project alpha query {i}" for i in range(1, 8)]
         queries_b = [f"project beta query {i}" for i in range(1, 8)]
