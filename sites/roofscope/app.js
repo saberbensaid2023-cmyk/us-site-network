@@ -43,6 +43,7 @@
     form.reset();
     results.hidden = true;
     quoteResult.hidden = true;
+    window.lastRoofingSquares = undefined;
   });
 
   const comparisonCategories = [
