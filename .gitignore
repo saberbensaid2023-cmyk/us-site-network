@@ -20,3 +20,12 @@ coverage/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local research ledger, raw agent responses and credentials
+.state/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+.env
+.env.*
+!.env.example
