@@ -38,7 +38,7 @@ def build_review_queue(ballots: list[dict], as_of: date | None = None, stale_aft
                     "accessed_on": record["accessed_on"],
                     "age_days": age_days,
                     "stale_access_flag": age_days > stale_after_days,
-                    "future_access_date_flag": age_days < 0,
+                    "future_access_date_flag": age_days < 0,\n                    "claim_review_status": "pending",\n                    "us_market_relevance_status": "pending",\n                    "reviewer_notes": "",
                 }
                 sources[normalized].append(claim)
 
