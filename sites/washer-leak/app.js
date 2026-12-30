@@ -1,0 +1,132 @@
+(function (root) {
+  "use strict";
+
+  const RESULTS = {
+    back_fill: {
+      title: "Start with the water-supply connections",
+      summary: "Water appearing near the back while the washer fills can point to an inlet hose, hose washer, connection, or water-inlet area. The symptom alone cannot identify which one.",
+      checks: [
+        "With the washer stopped and the floor dry, look from a safe position for drips around the visible supply hoses and wall valves.",
+        "Check whether a hose looks kinked, cracked, or visibly loose. Do not pull the washer out if doing so could strain hoses or expose wet electrical connections.",
+        "If a connection is wet or damaged, keep the supply valves closed and arrange a repair rather than running another cycle."
+      ],
+      caution: "Do not loosen a pressurized hose or touch electrical connections. If water is near an outlet, plug, or wiring, stay clear and seek qualified help."
+    },
+    front_fill: {
+      title: "Check the dispenser and door area first",
+      summary: "A leak at the front during filling may involve the detergent dispenser, excess suds, an overloaded washer, or water escaping around the door seal. The exact design matters.",
+      checks: [
+        "Once the washer is off, look for detergent residue or visible blockage around the dispenser opening.",
+        "Check whether the door seal has visible tears, trapped clothing, or debris—without pulling or stretching the seal.",
+        "Note the detergent type and amount used; excess suds can push water out of some machines."
+      ],
+      caution: "Do not run another cycle just to reproduce the leak. A torn seal or internal hose should be assessed using the model's service information."
+    },
+    under_spin: {
+      title: "A leak during spin needs careful inspection",
+      summary: "Water under the washer during spin can be associated with a drain hose or pump area, a seal, or water splashing from an unbalanced load. These causes cannot be distinguished from timing alone.",
+      checks: [
+        "Keep the washer off and note whether the load was unusually heavy or uneven.",
+        "From outside the machine, look for visible hose damage or water trails. Do not remove panels.",
+        "Record whether the leak began before, during, or after the high-speed spin."
+      ],
+      caution: "Do not tip the washer or open internal panels. If water is coming from underneath, arrange a qualified inspection before using it again."
+    },
+    under_drain: {
+      title: "Focus on the drain path",
+      summary: "A puddle that appears while water is being pumped out may involve the drain hose, its connection, a pump/filter cover, or the household drain. The washer model determines which parts are accessible.",
+      checks: [
+        "Look for water around the visible drain-hose connection and where the hose enters the household drain.",
+        "Check for an obvious kink or a hose that has slipped out of position.",
+        "If your owner's manual describes an external pump-filter access procedure, read it first and follow its water-drain precautions."
+      ],
+      caution: "Do not open a filter cover while the drum may contain hot water. If the leak is from inside the cabinet or the drain connection is inaccessible, call a technician."
+    },
+    back_off: {
+      title: "A constant-supply leak may continue when the washer is off",
+      summary: "If water appears while no cycle is running, a supply hose, shutoff valve, or water-inlet valve may be involved. A leak can continue as long as the supply is pressurized.",
+      checks: [
+        "If safe and accessible, close both washer water-supply valves.",
+        "Look for visible drips at the supply hoses and wall valves without disconnecting anything.",
+        "If the leak stops after closing the valves, tell the technician that the leak occurred while the washer was off."
+      ],
+      caution: "If the valves cannot be reached safely or water is spreading toward electrical equipment, stay clear and get urgent qualified help."
+    },
+    front_wash: {
+      title: "Inspect the visible door and dispenser areas",
+      summary: "Water at the front during the wash phase can be related to the door seal, detergent drawer, oversudsing, or a load caught near the door. Confirm the exact source before considering parts.",
+      checks: [
+        "With the washer off, look for fabric caught between the door and seal.",
+        "Look for visible damage or debris on the door seal; do not stretch it.",
+        "Check the detergent drawer for overflow residue and note how much detergent was used."
+      ],
+      caution: "Do not run another wash to test the theory. If the seal is torn or water is coming from inside the cabinet, arrange service."
+    },
+    under_unknown: {
+      title: "Narrow down whether the water is from the washer or a nearby connection",
+      summary: "A puddle under the machine without a clear timing clue can come from several places, including hoses, the drain path, a pump area, or a seal.",
+      checks: [
+        "Keep the washer off and, if safe, close its water-supply valves.",
+        "Once the area is safe and dry, note whether the first visible wet spot is at the front, back, or directly underneath.",
+        "Do not move or tilt the washer if doing so could strain hoses or expose wet electrical parts."
+      ],
+      caution: "If you cannot identify the source safely, a technician should inspect it before the next cycle."
+    },
+    default: {
+      title: "Use the leak's location and timing as clues",
+      summary: "The current answers do not narrow the cause enough to identify a likely component. A short observation record can help a technician diagnose it without unnecessary part replacement.",
+      checks: [
+        "Keep the washer off and close the supply valves if they are safely accessible.",
+        "When the area is safe, note where the first water appears and whether the leak happens while filling, washing, spinning, draining, or when off.",
+        "Take a photo of the visible water trail and the washer model label without moving the machine."
+      ],
+      caution: "Do not run another cycle to reproduce a leak. Stay away from wet electrical equipment."
+    }
+  };
+
+  function diagnoseLeak(location, timing) {
+    if (!["front", "back", "under", "unknown"].includes(location) ||
+        !["fill", "wash", "spin", "drain", "off", "unknown"].includes(timing)) {
+      throw new Error("Choose a valid leak location and timing.");
+    }
+    const key = location + "_" + timing;
+    return RESULTS[key] || RESULTS.default;
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { diagnoseLeak };
+  }
+  if (root && root.document) {
+    const form = root.document.getElementById("diagnostic-form");
+    const result = root.document.getElementById("result");
+    const reset = root.document.getElementById("reset-button");
+    if (form && result) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const data = new FormData(form);
+        try {
+          const answer = diagnoseLeak(data.get("location"), data.get("timing"));
+          root.document.getElementById("result-title").textContent = answer.title;
+          root.document.getElementById("result-summary").textContent = answer.summary;
+          const list = root.document.getElementById("result-checks");
+          list.replaceChildren(...answer.checks.map(function (item) {
+            const li = root.document.createElement("li");
+            li.textContent = item;
+            return li;
+          }));
+          root.document.getElementById("result-caution").textContent = answer.caution;
+          result.hidden = false;
+          result.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (error) {
+          root.document.getElementById("result-title").textContent = "Please answer both questions.";
+          result.hidden = false;
+        }
+      });
+      if (reset) reset.addEventListener("click", function () {
+        form.reset();
+        result.hidden = true;
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+})(typeof window !== "undefined" ? window : null);
