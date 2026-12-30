@@ -267,3 +267,36 @@ Reject this as the first site. The complaint is credible and the task is technic
 ### Seventh-wave conclusion
 
 This wave reinforces the screening rule: a clear pain point plus a feasible browser tool is not enough. Before building, search the exact task phrase and close variants, inspect direct tools (including free utilities), and establish a distribution or workflow advantage. Do not approve the invoice-allocation idea without evidence of a distinct user segment or unmet requirement.
+
+## Eighth screening wave — commercial property CAM and construction retainage
+
+This wave tested two narrow, financially meaningful workflows surfaced in operator discussions. Discovery used public web search and community posts; it did **not** capture actual US Google top-10 SERPs, keyword volumes, paid conversion data, or customer interviews.
+
+### Commercial property CAM reconciliation
+
+A property accountant described being asked to prepare annual CAM reconciliations from scratch in Excel, including expense pools, gross-ups, caps and tenant-specific lease rules, without prior-year schedules or adequate training. Experienced practitioners emphasized that the calculations depend heavily on each lease's language and expense treatment. Sources: https://www.reddit.com/r/CommercialRealEstate/comments/1kjcvq6 and https://www.reddit.com/r/CommercialRealEstate/comments/uxge2f
+
+Competition already includes:
+- LeaseGuard's free browser-based CAM calculator, with explicit limitations around gross-ups, caps and lease-specific rules: https://www.leaseguard.io/cam-calculator
+- Proprietio's free CAM calculator and PDF report funnel: https://www.proprietio.com/tools/cam-reconciliation-calculator
+- Smallbay's CAM calculator for multi-tenant small-bay properties: https://www.smallbay.co/tools/cam-reconciliation-calculator
+- FactLot's CAM reconciliation calculator with gross-ups, caps, admin fees and base-year/expense-stop handling: https://factlot.com/calculators/
+- A detailed free Excel workbook covering expense pools, exclusions, pro-rata shares, gross-ups, caps and base-year stops: https://julianrsterling.com/templates/cam-reconciliation-calculator/
+- DealLink's commercial lease/CAM automation: https://www.deallink.ai/blog/new-tools-loi-comparison-and-cam-automation
+
+**Decision: reject as the first site.** There is genuine complexity and commercial value, but both free calculators and sophisticated practitioner workbooks already target the task. Correctness depends on lease interpretation and accounting conventions, creating high trust and support costs. A generic calculator or AI lease interpretation would be risky and not defensibly differentiated.
+
+### Construction retainage and release tracking
+
+Construction/accounting discussions describe retainage balances remaining outstanding for long periods and billing workflows becoming difficult to manage in spreadsheets. One accounting discussion specifically describes tracking billed-to-date, paid amounts, conditional/unconditional waivers and retainage across pay applications: https://www.reddit.com/r/Accounting/comments/1xu1hzk/construction_accounting/
+
+Direct competition is dense:
+- RetainageCalculator combines retainage math, G702/G703-style worksheets and 50-state rules: https://retainagecalculator.com/
+- AR Workflow provides a free retainage calculator: https://arworkflow.com/retainage-calculator
+- Buildalytic, StormSoft, DrawFort, Liendone, MyBidPilot, Sevyn, NailedGC, TapeAndFloat and others provide overlapping free calculators or release workflows: https://www.buildalytic.com/tools/retainage-calculator ; https://stormsoftw.com/tools/retainage-calculator ; https://drawfort.com/tools/retainage-calculator ; https://www.liendone.com/tools/retainage-calculator ; https://mybidpilot.us/tools/retainage-release ; https://getsevyn.com/tools/retainage-calculator ; https://nailedgc.com/tools/retainage-calculator ; https://tapeandfloat.com/retainage-calculator.html
+
+**Decision: reject as the first site.** The problem has direct financial consequences, but numerous free tools now target the exact calculator query, with some expanding into pay applications and state-law content. Entering with another retainage calculator would be feature competition. Nationwide legal-rule coverage would also create a costly maintenance and accuracy obligation.
+
+### Eighth-wave conclusion
+
+Neither candidate is approved. These findings reinforce that commercially valuable arithmetic workflows attract rapid tool duplication. A viable first site needs a distinct audience or data/workflow advantage that competitors do not already provide. Do not treat community complaints as demand validation, and do not claim Google ranking or keyword-volume evidence from ordinary web-search results.
