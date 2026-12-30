@@ -105,3 +105,46 @@ These are target phrases, not measured keyword volumes or guaranteed ranking opp
 ## Current prototype
 
 `sites/washer-leak/` contains a static, no-backend two-question symptom guide. It is a functional prototype, not a production diagnosis or a substitute for professional repair. No canonical URL is published yet. Add canonical tags, sitemap and robots directives only after a production domain and deployment path are chosen.
+
+
+## Pay-per-call partner research — 30 December 2026
+
+Purpose: identify real networks that can attribute calls from this SEO site and pay for qualifying inbound appliance-repair calls. This is a research shortlist, not evidence that any network has approved this site. No application has been submitted, no agreement accepted, and no tracking number has been issued.
+
+### Priority candidates
+
+1. **Lead Smart — first application candidate.** Its official publisher page accepts Website/SEO traffic without the Loom walkthrough required for Paid Ads, describes tracking numbers and real-time call/revenue reporting, and states monthly Net 10 payments on its registration page. Its publisher FAQ says minimum payout is $10 and describes monthly payments, but the campaign's actual appliance-repair payout, duration, geography, rejection rules and any buyer/appointment conditions must be confirmed in the account before implementation. Offer listings show a nationwide Appliance Service campaign for appliance repair/install calls, but OfferVault is a directory, not the contract. Official pages: https://www.leadsmartinc.com/affiliate-program and https://leadsmartinc.com/affiliates. Supporting listing: https://www.offervault.com/offer/09f5aa97d10f02dca49bad3d879ce8f3/appliance-service-nationwide-pay-per-call
+
+2. **Lead Hole — strong product fit, verify commercial risk before applying.** Its official Appliance Repair campaign explicitly includes washer/dryer faults and dishwasher leaks; it accepts owned-site SEO traffic, issues Ringba tracking numbers, and publishes qualification rules around genuine repair intent, accepted geography and minimum connected duration. Its terms state Net 15 monthly, but critically, publisher payment is conditional on the advertiser first paying Lead Hole; a call appearing in reports is not a payment guarantee, and payouts can later be adjusted or withheld. No fixed minimum duration or payout amount was visible on the campaign page; get both in writing. Official campaign: https://leadhole.com/campaigns/appliance-repair-pay-per-call/ ; terms: https://leadhole.com/terms/
+
+3. **Service Direct — established category fit, but quality bar and variable payout.** Its official affiliate page explicitly lists Appliance Repair, offers Static DID tracking without complex integration, and describes a large US buyer marketplace. Payouts are dynamic by geography and buyer inventory, not a fixed rate. It scores calls for caller need and booked-appointment rate, so a long call alone may not be billable. Apply only after asking whether a small new SEO site can qualify and whether the washer-repair subcategory has live buyers in enough ZIP codes. https://servicedirect.com/pay-per-lead-affiliate-program/ and https://servicedirect.com/easy-earn/
+
+### Secondary / later-stage candidates
+
+4. **eLocal — legitimate tracking infrastructure, poor first fit for a new site.** It welcomes affiliates located in any country but accepts US traffic only. Its official page says it is highly selective and expects experienced affiliates; weekly payments depend on meeting an agreed minimum monthly call volume. It assigns unique tracking numbers by vertical. Keep as a later option after the site has real organic traffic and call history. https://www.elocal.com/affiliate-contact/
+
+5. **Inquirly — offer-directory lead only.** An OfferVault listing describes a nationwide Appliance Repair offer with variable revenue-share payouts up to a stated $65 per call, but explicitly says experience is required. Do not treat the advertised maximum as an expected payout; verify the network's own current offer page, SEO acceptance and written terms before considering it. https://www.offervault.com/offer/91c3f929b346013f6f4ef762b95f2def/appliance-repair-nationwide-24-7-experience-required
+
+6. **Exclusive Live Calls — high-intent, probably too strict for launch.** An OfferVault listing advertises a $54 CPA for appliance-repair calls, but requires live transfers, at least 90 seconds, the decision-maker, genuine appointment/service intent, ZIP validation and manual approval. It is not a simple pay-for-any-qualified-duration call. Verify directly with the network; listing alone is insufficient. https://newui.offervault.com/offer/17995510c30dd2b6c538b84a0de96c4d/appliance-repair-pay-per-call-fix-static-payment-campaign
+
+7. **DOPPCALL — low-priority backup.** An OfferVault listing describes a $15 appliance-repair call offer with a 120-second post-IVR buffer, monthly Net 45 terms and a $100 minimum threshold. Those terms may delay cash flow and must be confirmed with the network. https://www.offervault.com/offer/de2345f885bde83bd15a26b7492e3002/appliance-repair-or-pay-per-call-or-120-seconds-after-ivr
+
+### Rejected for the current stage
+
+- **Arix Network:** its SEO application asks for Google Search Console and analytics screenshots, estimated daily call volume, call-tracking platform, and ID/passport images; it shows a $50 threshold, 120-second post-IVR buffer and English-only calls. This is too demanding and asks for sensitive identity material before we have proven traffic. Do not submit it now. https://arixnetworkinc.com/apply/seo-website/
+
+### Mandatory questions before any network is integrated
+
+- Does the specific campaign accept a new content/SEO website with no established call volume?
+- Is the washer leak / washer repair need actually covered, not merely generic appliance repair?
+- Which ZIP codes have active buyers today, and what happens when no buyer is available?
+- What exact call duration, IVR time, caller intent, service area, repeat-caller and appointment rules make a call billable?
+- Is payment due for an otherwise valid call even if the caller declines the quote or does not complete the repair? If appointment booking is a factor, what exact threshold applies?
+- Can the publisher see call recordings or review reasons for rejected calls and dispute them?
+- What is the payout per ZIP/service, minimum threshold, payment schedule, reversals/clawbacks, and who bears non-payment risk?
+- Are calls routed through a unique tracking DID that the network supplies and maintains?
+
+### Current decision
+
+Start by requesting campaign details from Lead Smart and Lead Hole, then compare Service Direct. Do not place any phone number or affiliate CTA on the live site until one partner confirms in writing: SEO acceptance, washer-repair buyer coverage, tracking, qualification rules, payout and payment responsibility. Never tell visitors that a call is free or guaranteed unless the partner confirms it. Clearly disclose the commercial referral relationship near the call CTA. Keep the editorial diagnosis independent of the commission.
+
