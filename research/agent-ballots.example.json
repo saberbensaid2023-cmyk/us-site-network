@@ -1,0 +1,24 @@
+[
+  {
+    "agent_id": "synthetic-agent-001",
+    "nominations": [
+      {
+        "project_id": "example-project-only-not-a-real-candidate",
+        "scores": {
+          "user_pain": 5,
+          "demand": 5,
+          "serp_opportunity": 5,
+          "competitor_gap": 5,
+          "usefulness": 5,
+          "ad_fit": 5,
+          "feasibility": 5,
+          "trust": 5
+        },
+        "confidence": "low",
+        "evidence": [
+          "https://example.com/synthetic-evidence"
+        ]
+      }
+    ]
+  }
+]
