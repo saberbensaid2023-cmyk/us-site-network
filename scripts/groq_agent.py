@@ -24,7 +24,7 @@ API_URL = "https://api.groq.com/openai/v1/chat/completions"
 MODEL = "openai/gpt-oss-120b"
 DAILY_SAFE_CAP = 90
 RPM_SAFE_CAP = 8
-MAX_COMPLETION_TOKENS = 4096
+MAX_COMPLETION_TOKENS = 2500
 
 
 def utc_now() -> datetime:
@@ -152,7 +152,7 @@ def call_groq(api_key: str, prompt: str, timeout: int = 300) -> dict:
 
 
 def run_one(db: sqlite3.Connection, task_id: str, agent_id: str, root: Path,
-            api_key: str, free_tier_ack: str, sleep_seconds: float = 7.6) -> dict:
+            api_key: str, free_tier_ack: str, sleep_seconds: float = 60.0) -> dict:
     if free_tier_ack != "YES":
         raise ValueError("set GROQ_FREE_TIER_ACK=YES only after confirming the account is on Groq's Free plan")
     if not api_key:
@@ -175,7 +175,8 @@ def run_one(db: sqlite3.Connection, task_id: str, agent_id: str, root: Path,
     task["_prior_task_summaries"] = prior_task_summaries(db, task["team_id"], task_id, agent_id) if task.get("prior_task_context_policy") == "summaries_only" else []
     prompt = build_prompt(task, agent_id, template)
 
-    # Sequential dispatch and conservative local guardrails for the published Free plan.
+    # Sequential dispatch: one request per minute leaves room under the model's 8K TPM base limit.
+    # The exact free-plan quota is account-specific; local request/day caps remain conservative.
     last = db.execute("SELECT occurred_at FROM events WHERE event_type='provider_request_started' ORDER BY event_id DESC LIMIT 1").fetchone()
     if last:
         elapsed = (utc_now() - datetime.fromisoformat(last["occurred_at"])).total_seconds()
