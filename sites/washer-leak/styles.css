@@ -88,3 +88,7 @@ main{padding:0 17px 42px}.hero{display:flex;flex-direction:column;align-items:st
   #result .caution{border:1px solid #777!important;border-left:3px solid #555!important;background:#fff!important;color:#111!important}
   #result button,#copy-report-status{display:none!important}
 }
+
+/* Keep supporting text readable on small screens without changing the visual hierarchy. */
+.hero-proof,.question-hint,.choice small,.site-footer p,.site-footer .footer-small{font-size:12px}
+@media(max-width:600px){.hero-proof,.question-hint,.choice small,.site-footer p,.site-footer .footer-small{font-size:12px}}
