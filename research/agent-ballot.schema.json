@@ -162,43 +162,5 @@
         }
       }
     }
-  },
-  "allOf": [
-    {
-      "properties": {
-        "nominations": {
-          "items": {
-            "allOf": [
-              {
-                "properties": {
-                  "top10_probability_low_pct": {
-                    "maximum": 100
-                  },
-                  "top10_probability_pct": {
-                    "minimum": 0
-                  },
-                  "top10_probability_high_pct": {
-                    "minimum": 0
-                  }
-                }
-              },
-              {
-                "properties": {
-                  "top3_probability_low_pct": {
-                    "maximum": 100
-                  },
-                  "top3_probability_pct": {
-                    "minimum": 0
-                  },
-                  "top3_probability_high_pct": {
-                    "minimum": 0
-                  }
-                }
-              }
-            ]
-          }
-        }
-      }
-    }
-  ]
+  }
 }
