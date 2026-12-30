@@ -134,7 +134,8 @@ class VoteAggregationTests(unittest.TestCase):
         item["nominations"][0]["evidence"] = ["https://example.com:notaport/path"]
         errors = MODULE.validate_ballots([item])
         self.assertTrue(any("valid http(s) URLs" in error for error in errors))
-\n    def test_top_three_share_is_distinct_from_first_choice(self):
+
+    def test_top_three_share_is_distinct_from_first_choice(self):
         first = ballot("a", "x")
         second = {"agent_id": "b", "nominations": [
             {**ballot("b", "y")["nominations"][0]},
