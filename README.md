@@ -24,7 +24,9 @@ This repository is the foundation, not a production platform. The first niche is
 - `research/`: niche validation, evidence log, agent ballot schema and synthetic example.
 - `scripts/aggregate_votes.py`: validates and aggregates locked independent-agent ballots.
 - `tests/`: regression tests for configuration and vote aggregation.
-- `docs/agent-voting.md`: ballot format and aggregation instructions.
+- `docs/agent-voting.md`: ballot format, aggregation and Google-ranking opportunity requirements.
+
+**Selection priority:** choose an exact US website product with a credible, evidence-backed chance to reach Google's top 10 and selected top 3 results. No ranking is guaranteed; demand without rankability is insufficient.
 - `admin-prototype/`: static concept only; not connected to production services.
 
 ## Start here
