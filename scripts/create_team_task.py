@@ -103,7 +103,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         jobs = build_task_jobs(_read(args.task), _read(args.team))
-        rendered = "".join(json.dumps(job, sort_keys=True) + "\\n" for job in jobs)
+        rendered = "".join(json.dumps(job, sort_keys=True) + "\n" for job in jobs)
         if args.output:
             args.output.write_text(rendered, encoding="utf-8")
         else:
