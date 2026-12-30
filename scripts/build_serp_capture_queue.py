@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Build a deduplicated human Google SERP pilot queue from locked agent ballots.
+
+This creates a research worklist only. It does not collect Google results, score
+projects, create evidence, or imply that an agent nomination is a verified rank.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import statistics
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from aggregate_votes import validate_ballots
+
+
+def normalize_query(query: str) -> str:
+    return re.sub(r"\s+", " ", query.strip()).casefold()
+
+
+def build_serp_queue(ballots: list[dict], limit: int = 50) -> dict:
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        raise ValueError("limit must be a positive integer")
+    errors = validate_ballots(ballots)
+    if errors:
+        raise ValueError("Invalid ballots:\n" + "\n".join(errors))
+
+    grouped: dict[str, dict] = {}
+    for ballot in ballots:
+        agent_id = ballot["agent_id"]
+        for nomination_rank, nomination in enumerate(ballot["nominations"], start=1):
+            project_id = nomination["project_id"]
+            rankability = nomination["scores"]["rankability"]
+            for raw_query in nomination["query_cluster"]:
+                query = re.sub(r"\s+", " ", raw_query.strip())
+                key = normalize_query(query)
+                if not key:
+                    continue
+                item = grouped.setdefault(key, {
+                    "query": query,
+                    "agents": set(),
+                    "projects": set(),
+                    "agent_project_pairs": set(),
+                    "rankability_scores": [],
+                    "nomination_ranks": [],
+                })
+                item["agents"].add(agent_id)
+                item["projects"].add(project_id)
+                item["agent_project_pairs"].add((agent_id, project_id))
+                item["rankability_scores"].append(rankability)
+                item["nomination_ranks"].append(nomination_rank)
+
+    rows = []
+    for item in grouped.values():
+        rows.append({
+            "query": item["query"],
+            "agent_count": len(item["agents"]),
+            "project_count": len(item["projects"]),
+            "agent_project_count": len(item["agent_project_pairs"]),
+            "agents": sorted(item["agents"]),
+            "project_ids": sorted(item["projects"]),
+            "median_rankability_score": round(statistics.median(item["rankability_scores"]), 2),
+            "median_nomination_rank": round(statistics.median(item["nomination_ranks"]), 2),
+            "status": "pending_manual_google_check",
+        })
+
+    rows.sort(key=lambda row: (
+        -row["agent_count"],
+        -row["median_rankability_score"],
+        row["median_nomination_rank"],
+        row["query"].casefold(),
+    ))
+    selected = rows[:limit]
+    return {
+        "queue_type": "manual_google_serp_pilot",
+        "status": "planning_only",
+        "ballot_count": len(ballots),
+        "unique_query_count": len(rows),
+        "selected_query_count": len(selected),
+        "selection_note": (
+            "Priority is a worklist heuristic based on independent ballot coverage and median "
+            "rankability scores. It is not a project vote, search-volume metric, Google ranking, "
+            "or evidence of ranking feasibility. Review queries across different projects and "
+            "inspect actual US/en-US Google organic results manually."
+        ),
+        "queries": selected,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path, help="JSON array of locked, validated agent ballots")
+    parser.add_argument("--limit", type=int, default=50, help="Maximum unique queries to include (default: 50)")
+    parser.add_argument("--output", type=Path, help="Write queue JSON here; otherwise print it")
+    args = parser.parse_args()
+    try:
+        ballots = json.loads(args.input.read_text(encoding="utf-8"))
+        if not isinstance(ballots, list):
+            raise ValueError("input must be a JSON array")
+        result = build_serp_queue(ballots, args.limit)
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    if args.output:
+        args.output.write_text(rendered, encoding="utf-8")
+    else:
+        print(rendered, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
