@@ -1,1 +1,36 @@
-# us-site-network
+# US Site Network
+
+An extensible network of independent, useful websites for the US market, operated through shared infrastructure and a future central control plane.
+
+## Current status
+
+This repository is the foundation, not a production platform. The first niche is **not yet approved**; roofing calculators and seller-profit calculators remain research candidates. No domain, paid service, ad account, or production deployment has been purchased or configured.
+
+## Principles
+
+- Every site has its own brand, domain, audience, content, information architecture, analytics property, and SEO strategy.
+- Shared code is used for common capabilities, not to mass-produce near-identical pages.
+- The network has no fixed site or locale ceiling.
+- A site only enables languages supported by real audience demand and high-quality localized content.
+- Rollouts are staged, tested, observable, and reversible.
+- Secrets and personal data never belong in Git.
+
+## Repository map
+
+- `config/`: network-wide defaults and locale catalogue.
+- `sites/`: registry of independently managed sites.
+- `schemas/`: machine-readable configuration contracts.
+- `docs/`: architecture, roadmap, and release gates.
+- `research/`: niche validation and evidence log.
+- `admin-prototype/`: static concept only; not connected to production services.
+
+## Start here
+
+1. Read [the architecture](docs/architecture.md).
+2. Review [the roadmap and release gates](docs/roadmap.md).
+3. Review the [niche decision record](research/niche-selection.md).
+4. Treat all configuration as proposed until validated by tests and real market research.
+
+## Security
+
+Never commit API keys, passwords, private customer data, ad-network credentials, or production environment files. See [SECURITY.md](SECURITY.md).
