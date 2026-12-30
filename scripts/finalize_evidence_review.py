@@ -73,10 +73,24 @@ def review_errors(report: dict) -> list[str]:
                 errors.append(f"{cp}: us_market_relevance_status must be pass")
             if citation.get("evidence_role") == "google_serp":
                 capture = citation.get("serp_capture")
-                if not isinstance(capture, dict) or not isinstance(capture.get("sha256"), str) or len(capture["sha256"]) != 64:
+                if not isinstance(capture, dict):
                     errors.append(f"{cp}: Google SERP claim requires a private SHA-256 capture manifest")
-                elif not isinstance(capture.get("relative_path"), str) or capture["relative_path"].startswith("/") or ".." in capture["relative_path"].split("/"):
-                    errors.append(f"{cp}: SERP capture path must be safe and relative")
+                else:
+                    digest = capture.get("sha256")
+                    if not isinstance(digest, str) or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+                        errors.append(f"{cp}: SERP capture SHA-256 must be 64 lowercase hexadecimal characters")
+                    relative = capture.get("relative_path")
+                    if not isinstance(relative, str) or not relative.strip() or Path(relative).is_absolute() or ".." in Path(relative).parts:
+                        errors.append(f"{cp}: SERP capture path must be safe and relative")
+                    if capture.get("capture_method") != "manual_browser_screenshot" or capture.get("media_type") not in {"image/png", "image/jpeg", "application/pdf"}:
+                        errors.append(f"{cp}: SERP capture method or media type is unsupported")
+                    try:
+                        from datetime import datetime
+                        stamp = datetime.fromisoformat(capture.get("captured_at_utc", "").replace("Z", "+00:00"))
+                        if stamp.tzinfo is None:
+                            raise ValueError()
+                    except (TypeError, ValueError):
+                        errors.append(f"{cp}: captured_at_utc must be ISO-8601 with timezone")
             elif "serp_capture" in citation:
                 errors.append(f"{cp}: SERP capture manifest is only valid for Google SERP evidence")
             if citation.get("future_access_date_flag"):
@@ -120,9 +134,15 @@ def verify_capture_files(report: dict, capture_root: Path | None) -> list[str]:
         if path.stat().st_size <= 0 or path.stat().st_size > 25 * 1024 * 1024:
             errors.append(f"{prefix}: capture file must be between 1 byte and 25 MiB")
             continue
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        payload = path.read_bytes()
+        digest = hashlib.sha256(payload).hexdigest()
         if digest != capture.get("sha256"):
             errors.append(f"{prefix}: capture SHA-256 does not match the archived file")
+            continue
+        media_type = capture.get("media_type")
+        signatures = {"image/png": b"\\x89PNG\\r\\n\\x1a\\n", "image/jpeg": b"\\xff\\xd8\\xff", "application/pdf": b"%PDF-"}
+        if media_type not in signatures or not payload.startswith(signatures[media_type]):
+            errors.append(f"{prefix}: capture file signature does not match its declared media type")
     return errors
 
 
