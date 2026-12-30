@@ -11,6 +11,7 @@ from pathlib import Path
 
 REQUIRED_SOURCE_CHECKS = (
     "page_reachable_and_correct_destination",
+    "page_content_supports_each_linked_claim",
     "publication_or_data_date_checked",
     "us_market_relevance_confirmed",
     "source_type_confirmed",
