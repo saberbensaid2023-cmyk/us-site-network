@@ -32,3 +32,5 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center}
 .guide-links li{margin:0}.guide-links a{height:100%;display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);text-decoration:none}
 .guide-links a:hover{border-color:var(--green)}.guide-links strong{font-size:15px}.guide-links span{font-size:13px;color:var(--muted)}
 @media(max-width:600px){.guide-links{grid-template-columns:1fr}}
+
+.question-hint{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
