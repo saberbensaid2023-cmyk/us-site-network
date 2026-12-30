@@ -27,7 +27,7 @@ test("leak while switched off focuses on pressurized supply", () => {
 
 test("uncertain answers produce cautious general guidance", () => {
   const result = diagnoseLeak("unknown", "unknown");
-  assert.match(result.title, /location and timing/i);
+  assert.match(result.title, /first visible wet spot/i);
   assert.match(result.caution, /Do not run another cycle/i);
 });
 
