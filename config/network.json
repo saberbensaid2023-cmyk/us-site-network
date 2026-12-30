@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "network": {
+    "id": "us-site-network",
+    "name": "US Site Network",
+    "primaryMarket": "US",
+    "status": "foundation",
+    "siteLimit": null,
+    "localeLimit": null
+  },
+  "defaults": {
+    "contentPolicy": "original-and-useful",
+    "deploymentStrategy": "staged",
+    "requireHumanApprovalForProduction": true,
+    "allowPaidServicesWithoutApproval": false,
+    "adsEnabledByDefault": false,
+    "analyticsEnabledByDefault": false
+  },
+  "governance": {
+    "requireUniqueSiteIdentity": true,
+    "requirePerSiteSeoReview": true,
+    "requirePerSiteAdPolicyReview": true,
+    "blockDoorwayPagePatterns": true,
+    "requireRollbackPlan": true
+  }
+}
