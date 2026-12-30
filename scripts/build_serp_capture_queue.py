@@ -20,9 +20,11 @@ def normalize_query(query: str) -> str:
     return re.sub(r"\s+", " ", query.strip()).casefold()
 
 
-def build_serp_queue(ballots: list[dict], limit: int = 50) -> dict:
+def build_serp_queue(ballots: list[dict], limit: int = 50, max_per_project: int = 5) -> dict:
     if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
         raise ValueError("limit must be a positive integer")
+    if isinstance(max_per_project, bool) or not isinstance(max_per_project, int) or max_per_project < 1:
+        raise ValueError("max_per_project must be a positive integer")
     errors = validate_ballots(ballots)
     if errors:
         raise ValueError("Invalid ballots:\n" + "\n".join(errors))
@@ -72,13 +74,28 @@ def build_serp_queue(ballots: list[dict], limit: int = 50) -> dict:
         row["median_nomination_rank"],
         row["query"].casefold(),
     ))
-    selected = rows[:limit]
+    selected = []
+    project_query_counts: dict[str, int] = defaultdict(int)
+    for row in rows:
+        eligible_projects = [
+            project_id for project_id in row["project_ids"]
+            if project_query_counts[project_id] < max_per_project
+        ]
+        if not eligible_projects:
+            continue
+        selected.append(row)
+        for project_id in eligible_projects:
+            project_query_counts[project_id] += 1
+        if len(selected) >= limit:
+            break
     return {
         "queue_type": "manual_google_serp_pilot",
         "status": "planning_only",
         "ballot_count": len(ballots),
         "unique_query_count": len(rows),
         "selected_query_count": len(selected),
+        "max_queries_per_project": max_per_project,
+        "selected_query_counts_by_project": dict(sorted(project_query_counts.items())),
         "selection_note": (
             "Priority is a worklist heuristic based on independent ballot coverage and median "
             "rankability scores. It is not a project vote, search-volume metric, Google ranking, "
@@ -93,13 +110,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="JSON array of locked, validated agent ballots")
     parser.add_argument("--limit", type=int, default=50, help="Maximum unique queries to include (default: 50)")
+    parser.add_argument("--max-per-project", type=int, default=5, help="Maximum selected queries per project (default: 5)")
     parser.add_argument("--output", type=Path, help="Write queue JSON here; otherwise print it")
     args = parser.parse_args()
     try:
         ballots = json.loads(args.input.read_text(encoding="utf-8"))
         if not isinstance(ballots, list):
             raise ValueError("input must be a JSON array")
-        result = build_serp_queue(ballots, args.limit)
+        result = build_serp_queue(ballots, args.limit, args.max_per_project)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
