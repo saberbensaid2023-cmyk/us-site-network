@@ -151,6 +151,25 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
                         errors.append(f"{epfx}: source_type must be primary or secondary")
                     if record.get("evidence_kind") not in {"observed", "estimate", "hypothesis"}:
                         errors.append(f"{epfx}: evidence_kind must be observed, estimate, or hypothesis")
+                    if record.get("evidence_role") not in {"google_serp", "search_demand", "competitor_test", "market_data", "user_problem", "other"}:
+                        errors.append(f"{epfx}: evidence_role must classify the evidence purpose")
+                    if record.get("collection_method") not in {"manual_google_check", "seo_tool", "official_source", "direct_product_test", "community_source", "other"}:
+                        errors.append(f"{epfx}: collection_method must identify how evidence was collected")
+                    if record.get("evidence_role") == "google_serp":
+                        if record.get("evidence_kind") != "observed" or record.get("collection_method") != "manual_google_check":
+                            errors.append(f"{epfx}: Google SERP evidence must be an observed manual Google check")
+                        if isinstance(record.get("serp_position"), bool) or not isinstance(record.get("serp_position"), int) or not 1 <= record["serp_position"] <= 10:
+                            errors.append(f"{epfx}: Google SERP evidence requires organic position 1 to 10")
+                        if record.get("serp_country") != "US" or record.get("serp_language") != "en-US":
+                            errors.append(f"{epfx}: Google SERP evidence must use US and en-US settings")
+                        if not isinstance(record.get("serp_query"), str) or not record["serp_query"].strip():
+                            errors.append(f"{epfx}: Google SERP evidence requires the exact query")
+                        try:
+                            date.fromisoformat(record.get("serp_observed_on", ""))
+                        except (TypeError, ValueError):
+                            errors.append(f"{epfx}: Google SERP evidence requires serp_observed_on as an ISO date")
+                    elif any(key in record for key in ("serp_position", "serp_country", "serp_language", "serp_query", "serp_observed_on")):
+                        errors.append(f"{epfx}: SERP observation fields are only valid for google_serp evidence")
         if len(project_ids) != len(set(project_ids)):
             errors.append(f"{prefix}: a project may appear only once per ballot")
     return errors
@@ -196,7 +215,11 @@ def validate_evidence_approval(ballots: list[dict], approval: dict) -> list[str]
         for nomination in ballot.get("nominations", []):
             for record in nomination.get("evidence", []):
                 key = (ballot.get("agent_id"), nomination.get("project_id"),
-                       normalize_evidence_url(record.get("url", "")), record.get("claim"))
+                       normalize_evidence_url(record.get("url", "")), record.get("claim"),
+                       record.get("evidence_role"), record.get("collection_method"),
+                       record.get("serp_query"), record.get("serp_position"),
+                       record.get("serp_country"), record.get("serp_language"),
+                       record.get("serp_observed_on"))
                 if key not in approved:
                     errors.append(f"unapproved or unmatched evidence claim: agent={key[0]} project={key[1]} url={key[2]}")
     return errors
