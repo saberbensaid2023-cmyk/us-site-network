@@ -140,7 +140,7 @@ def verify_capture_files(report: dict, capture_root: Path | None) -> list[str]:
             errors.append(f"{prefix}: capture SHA-256 does not match the archived file")
             continue
         media_type = capture.get("media_type")
-        signatures = {"image/png": b"\\x89PNG\\r\\n\\x1a\\n", "image/jpeg": b"\\xff\\xd8\\xff", "application/pdf": b"%PDF-"}
+        signatures = {"image/png": b"\x89PNG\r\n\x1a\n", "image/jpeg": b"\xff\xd8\xff", "application/pdf": b"%PDF-"}
         if media_type not in signatures or not payload.startswith(signatures[media_type]):
             errors.append(f"{prefix}: capture file signature does not match its declared media type")
     return errors
