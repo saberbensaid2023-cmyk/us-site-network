@@ -187,7 +187,7 @@ class VoteAggregationTests(unittest.TestCase):
         item = ballot("a", "project-x")
         item["nominations"][0]["evidence"] = [evidence_record("https://example.com:notaport/path")]
         errors = MODULE.validate_ballots([item])
-        self.assertTrue(any("valid http(s) URLs" in error for error in errors))
+        self.assertTrue(any("url must be a valid http(s) URL" in error for error in errors))
 
 
     def test_cross_agent_shared_domains_are_reported(self):
