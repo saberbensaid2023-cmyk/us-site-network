@@ -140,3 +140,42 @@ Change the search strategy before another build:
 5. Reject markets where incumbents already own the core dataset, where safety/legal advice is central, or where the tool's output cannot be verified.
 
 No winner is approved from this wave. The next research round should explore underserved information workflows and document/data explainers, not produce another list of generic calculators.
+
+
+## Fourth screening wave — real admin workflows and fragmented information
+
+The research method changed from generic calculators to repetitive workflows. Recent US surveys support the existence of administrative friction: Xero's December 10, 2026 survey of 1,000 US small-business owners reported 77% use spreadsheets for at least part of the business, 11.9 hours per week in spreadsheets on average, and an estimated $449 monthly loss from spreadsheet mistakes, inefficiencies or admin time. A Datos Insights Q1 2026 survey of 1,014 US SMB decision-makers found high fees (30%), delayed customer payments (29%), manual data entry (24%) and disconnected platforms (22%) among leading cash-flow/invoicing/payment pain points. These are survey findings sponsored/published by commercial vendors, not independent proof of willingness to pay for a new website.
+
+| Candidate workflow | Evidence / direct competition | Decision |
+|---|---|---|
+| Small-business permit/license discovery and renewal calendar | LegalZoom's 2026 survey reports 46% say compliance workload is heavier than a year earlier and 23% often/always feel unclear about obligations. But PermitDue already lists 1,100+ permits across 50 states and 330+ cities, with direct government links; PermitSentry AI, SmallBizGuard, PermitWatchdog, RenewalLog, Renady and ExpiryGuard also target discovery/tracking/reminders. | Reject as first site. The problem is real, but a crowded new wave of near-identical entrants and constant jurisdictional maintenance undermine differentiation. |
+| Supplier invoice vs purchase-order / receipt discrepancy checker | Several live products now offer free three-way matching, CSV/paste or PDF upload, discrepancy detection and local/private processing: InvoiceDrift, AP Exception Desk, eCom Lightspeed, InvoiceSpotter and OrderSync. | Reject generic checker. It is an exact, active competitor cluster; business financial documents also raise privacy and reliability expectations. |
+| Consumer finance complaint pattern explorer | CFPB publishes a free, generally daily-updated database and API, but explicitly warns complaints are not a representative statistical sample and raw counts must be interpreted with company size/market share. | Do not build a generic explorer. Official product already exists; financial YMYL context and misleading interpretation risk are high. |
+| Small-business back-office spreadsheet cleanup / reconciliation | Surveys indicate meaningful manual work, but this is a broad pain point rather than one defined search task. Many accounting, invoicing and workflow platforms compete at product level. | Not a first-site concept yet. Narrow to a specific, file-based task only if query research proves a gap and data can remain local to the browser. |
+| Compliance burden explainer by business type | US Chamber and LegalZoom surveys document burdens, while the OECD describes licensing, permits, inspections, reporting and documentation as recurring administrative pain points. | Research signal only, not a build approval. Avoid telling a business which legal permits it must obtain without verified jurisdictional primary sources and legal review. |
+
+### Sources surfaced in fourth-wave discovery
+
+- Xero, *The Spreadsheet Tax*, December 10, 2026: https://www.xero.com/us/media-releases/spreadsheet-tax/
+- Datos Insights / Fiserv, *Too Many Tools, Not Enough Bank* (2026): https://www.fiserv.com/content/dam/fiserv-ent/final-files/marketing-collateral/white-papers/datos-smb-case-study-0726.pdf
+- 8am, *2026 Admin Misery Index*, August 31, 2026: https://www.8am.com/press-releases/admin-work-makes-professionals-miserable/
+- LegalZoom, *The State of Small Business Compliance* (2026): https://www.legalzoom.com/press-releases/the-state-of-small-business-compliance
+- OECD, *Smart Regulations, Strong Business* (2026): https://www.oecd.org/en/publications/smart-regulations-strong-business_93d38770-en/full-report/diagnostic-drivers-of-regulatory-burden-and-complexity_7296019b.html
+- Permit tracking competitors: https://permitdue.com/ ; https://www.permitsentry.com/ ; https://smallbizguard.com/ ; https://permitwatchdog.io/ ; https://renewallog.com/ ; https://www.renady.com/ ; https://expiryguard.app/
+- Invoice matching competitors: https://www.invoicedrift.com/ ; https://www.apexceptiondesk.com/ ; https://ecomlightspeed.com/tools/supplier-invoice-three-way-match-checker ; https://invoicespotter.com/ ; https://ordersync.io/tools/three-way-match
+- CFPB public data and caveats: https://www.consumerfinance.gov/data-research/consumer-complaints/
+
+## Fourth-wave conclusion and strategic adjustment
+
+This wave found real, quantified user pain, but the obvious products are already being targeted by multiple recent entrants. A pain point alone does not establish a viable first-site opportunity. We need both a narrow search task and a gap in the current result set.
+
+The strongest general signal is that small organizations need help turning their own documents/spreadsheets into a clear, verifiable action list. However, generic invoice matching and permit tracking are already crowded. Do not build a broad AI document assistant. If exploring document workflows further, choose one low-risk, non-sensitive document type, process locally in the browser, show exact source excerpts for every finding, and avoid giving legal/financial conclusions.
+
+Before approving any candidate, record:
+- exact US search queries and actual Google top-10 results captured for each;
+- the user's task and what competing pages fail to do;
+- reliable data sources, update frequency, and a named maintenance owner;
+- privacy/safety boundary and how output is independently verified;
+- a concrete traffic and monetization hypothesis that does not assume AdSense acceptance.
+
+No project is approved by this wave.
