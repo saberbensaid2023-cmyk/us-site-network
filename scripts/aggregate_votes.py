@@ -169,7 +169,7 @@ def validate_evidence_approval(ballots: list[dict], approval: dict) -> list[str]
         checks = source.get("review_checks", {})
         if not isinstance(checks, dict):
             continue
-        required = ("page_reachable_and_correct_destination", "publication_or_data_date_checked",
+        required = ("page_reachable_and_correct_destination", "page_content_supports_each_linked_claim", "publication_or_data_date_checked",
                     "us_market_relevance_confirmed", "source_type_confirmed")
         if any(checks.get(key) != "pass" for key in required):
             continue
