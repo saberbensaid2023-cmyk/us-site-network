@@ -53,6 +53,9 @@ def aggregate_for_test(ballots):
                     "url": MODULE.normalize_evidence_url(record["url"]),
                     "review_status": "approved",
                     "review_decision": "approved",
+                    "reviewer": "test-reviewer",
+                    "reviewed_on": "2026-12-30",
+                    "review_rationale": "Test fixture records an explicit human-review decision for this synthetic source.",
                     "review_checks": {
                         "page_reachable_and_correct_destination": "pass",
                         "page_content_supports_each_linked_claim": "pass",
