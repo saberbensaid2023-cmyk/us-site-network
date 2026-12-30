@@ -82,6 +82,8 @@ class VoteAggregationTests(unittest.TestCase):
         row = report["ranked_projects"][0]
         self.assertEqual(row["median_top10_probability_pct"], 65)
         self.assertEqual(row["median_top3_probability_pct"], 20)
+        self.assertEqual(row["median_top10_low_pct"], 40)
+        self.assertEqual(row["median_top10_high_pct"], 80)
 
     def test_probability_ranges_must_contain_base_estimate(self):
         item = ballot("a", "x")
