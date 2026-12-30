@@ -18,8 +18,10 @@
         "confidence": "low",
         "evidence": [
           "https://example.com/synthetic-evidence"
-        ]
+        ],
+        "top10_probability_pct": 35,
+        "top3_probability_pct": 8
       }
     ]
   }
-]
+]\n
