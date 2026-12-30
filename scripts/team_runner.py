@@ -34,6 +34,13 @@ CREATE TABLE IF NOT EXISTS ballots (
  payload_json TEXT NOT NULL, sha256 TEXT NOT NULL, locked_at TEXT NOT NULL,
  PRIMARY KEY(task_id, agent_id)
 );
+CREATE TABLE IF NOT EXISTS agent_responses (
+ task_id TEXT NOT NULL REFERENCES tasks(task_id), agent_id TEXT NOT NULL,
+ response_json TEXT NOT NULL, sha256 TEXT NOT NULL, provider TEXT NOT NULL,
+ model TEXT NOT NULL, execution_id TEXT, started_at TEXT NOT NULL,
+ completed_at TEXT NOT NULL, usage_json TEXT NOT NULL,
+ PRIMARY KEY(task_id, agent_id)
+);
 CREATE TABLE IF NOT EXISTS events (
  event_id INTEGER PRIMARY KEY AUTOINCREMENT, task_id TEXT NOT NULL,
  job_id TEXT, event_type TEXT NOT NULL, from_status TEXT, to_status TEXT,
