@@ -120,7 +120,8 @@
                 "source_type",
                 "evidence_kind",
                 "evidence_role",
-                "collection_method"
+                "collection_method",
+                "serp_capture_url"
               ],
               "properties": {
                 "url": {
@@ -187,6 +188,11 @@
                 "serp_observed_on": {
                   "type": "string",
                   "format": "date"
+                },
+                "serp_capture_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https?://"
                 }
               },
               "allOf": [
