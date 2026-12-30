@@ -159,6 +159,58 @@
     const result = root.document.getElementById("result");
     const reset = root.document.getElementById("reset-button");
     if (form && result) {
+      // Guided, one-question-at-a-time flow: reduce the initial cognitive load on mobile.
+      const steps = Array.from(form.querySelectorAll("fieldset"));
+      const locationStep = steps[0];
+      const timingStep = steps[1];
+      const progress = root.document.createElement("div");
+      progress.className = "diagnostic-progress";
+      progress.setAttribute("aria-live", "polite");
+      progress.innerHTML = '<div class="progress-copy"><strong>Step 1 of 2</strong><span>First, tell us where you noticed water.</span></div><div class="progress-track"><span></span></div>';
+      form.insertBefore(progress, form.firstChild);
+      const stepControls = root.document.createElement("div");
+      stepControls.className = "step-controls";
+      const backButton = root.document.createElement("button");
+      backButton.type = "button";
+      backButton.className = "step-back";
+      backButton.textContent = "Back";
+      backButton.hidden = true;
+      const nextButton = root.document.createElement("button");
+      nextButton.type = "button";
+      nextButton.className = "diagnose-button step-next";
+      nextButton.textContent = "Continue to timing →";
+      nextButton.disabled = true;
+      stepControls.append(backButton, nextButton);
+      form.insertBefore(stepControls, timingStep);
+      timingStep.hidden = true;
+      const submitButton = form.querySelector('button[type="submit"]');
+      function showStep(number) {
+        const first = number === 1;
+        locationStep.hidden = !first;
+        timingStep.hidden = first;
+        progress.querySelector(".progress-copy strong").textContent = first ? "Step 1 of 2" : "Step 2 of 2";
+        progress.querySelector(".progress-copy span").textContent = first ? "First, tell us where you noticed water." : "Now, when does the leak happen?";
+        progress.querySelector(".progress-track span").style.width = first ? "50%" : "100%";
+        backButton.hidden = first;
+        nextButton.hidden = !first;
+        submitButton.hidden = first;
+      }
+      form.addEventListener("change", function (event) {
+        if (event.target.name === "location") nextButton.disabled = !form.querySelector('input[name="location"]:checked');
+      });
+      nextButton.addEventListener("click", function () {
+        if (form.querySelector('input[name="location"]:checked')) {
+          showStep(2);
+          const legend = timingStep.querySelector("legend");
+          if (legend) legend.setAttribute("tabindex", "-1"), legend.focus();
+        }
+      });
+      backButton.addEventListener("click", function () {
+        showStep(1);
+        const legend = locationStep.querySelector("legend");
+        if (legend) legend.setAttribute("tabindex", "-1"), legend.focus();
+      });
+      showStep(1);
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         const data = new FormData(form);
@@ -183,6 +235,8 @@
       if (reset) reset.addEventListener("click", function () {
         form.reset();
         result.hidden = true;
+        nextButton.disabled = true;
+        showStep(1);
         form.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
