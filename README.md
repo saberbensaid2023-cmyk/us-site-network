@@ -21,7 +21,9 @@ This repository is the foundation, not a production platform. The first niche is
 - `sites/`: registry of independently managed sites.
 - `schemas/`: machine-readable configuration contracts.
 - `docs/`: architecture, roadmap, and release gates.
-- `research/`: niche validation, evidence log, agent ballot schema and synthetic example.
+- `research/`: niche validation, independent-agent task template, execution plan, ballot protocol and synthetic-only example.
+- `schemas/agent-job.schema.json` and `schemas/campaign-manifest.schema.json`: contracts for auditable queued research jobs and campaigns.
+- `scripts/aggregate_votes.py`: validates and aggregates locked ballots, including top-10/top-3 forecast ranges; it does not call an AI provider.
 - `scripts/aggregate_votes.py`: validates and aggregates locked independent-agent ballots.
 - `tests/`: regression tests for configuration and vote aggregation.
 - `docs/agent-voting.md`: ballot format, aggregation and Google-ranking opportunity requirements.
