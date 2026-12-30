@@ -56,3 +56,22 @@ main{padding:0 17px 42px}.hero{display:flex;flex-direction:column;align-items:st
 .trust-section{grid-template-columns:1fr;gap:15px;padding-top:28px}.trust-section h2{font-size:27px}.site-footer{padding:24px 17px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Guided diagnostic: focused steps with visible progress and generous touch targets. */
+.diagnostic-progress{display:flex;flex-direction:column;gap:9px;margin:0 0 20px}
+.progress-copy{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#53675d;font-size:12px}
+.progress-copy strong{color:var(--green);font-weight:850;white-space:nowrap}
+.progress-track{height:5px;border-radius:99px;background:#e8eee9;overflow:hidden}
+.progress-track span{display:block;width:50%;height:100%;border-radius:99px;background:var(--green);transition:width .2s ease}
+.step-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 0}
+.step-next{margin:0;min-width:190px}
+.step-back{border:1px solid #d5e1d8;background:#fff;color:var(--green-dark);border-radius:9px;padding:12px 17px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.step-next:disabled{opacity:.45;cursor:not-allowed}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ .diagnostic-progress{margin-bottom:16px}
+ .progress-copy{align-items:flex-start;flex-direction:column;gap:3px}
+ .step-controls{margin-top:18px}
+ .step-next{min-width:0;flex:1}
+}
