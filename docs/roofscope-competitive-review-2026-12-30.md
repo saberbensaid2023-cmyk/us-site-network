@@ -16,6 +16,10 @@ This is an exploratory public-web competitor scan for the US English roof replac
 | Satellite Reports — https://satellitereports.com/roof-measurement-tool | Address-based roof outline measurement, pitch and downloadable report; paid professional report option. | Address/satellite measurement is an established competing workflow. |
 | Roof Compass — https://roof-compass.com/roof-measurement-calculator/ | Footprint/pitch/waste roof area and material quantities. | Basic area/squares calculation is highly commoditized. |
 
+| Signature Exteriors — https://signatureext.com/trust | Interactive two-bid worksheet with 8 scope questions, included/unclear tracking, prices, no contact details required. | Direct functional overlap with RoofScope's quote checker; its workflow is simpler and already homeowner-facing. |
+| BidList — https://www.bidlist.io/ | Roofing quote marketplace, local contractor bids and California historical bid comparisons. | Competes on the larger homeowner job of comparing quotes, not just arithmetic. |
+| Angi — https://www.angi.com/articles/what-information-should-be-roofing-estimate.htm | Homeowner guidance on itemized costs, materials, decking, warranties and payment terms. | Informational intent is served by a large established publisher; generic checklist content is weak differentiation. |
+
 ## Current RoofScope position
 
 RoofScope currently provides:
@@ -34,7 +38,7 @@ It does **not** currently provide:
 
 ## Assessment
 
-**Current differentiation: weak.** The area calculator is a commodity feature, and the quote worksheet overlaps closely with an existing dedicated worksheet that has richer notes and printable output. Adding more generic calculator features alone is unlikely to create a durable SEO advantage.
+**Current differentiation: very weak.** The area calculator is a commodity feature, and the quote worksheet overlaps closely with an existing dedicated worksheet that has richer notes and printable output. Adding more generic calculator features alone is unlikely to create a durable SEO advantage.
 
 Do not scale to a second site or spend on a domain, hosting, APIs or advertising based on this evidence.
 
@@ -56,4 +60,4 @@ Potential differentiators to investigate (not yet approved): a transparent apple
 - Global Roofing: https://getglobalroofing.com/tools/compare-roofing-quotes
 - RoofCompare: https://www.comparemyroofingquote.com/
 - Satellite Reports: https://satellitereports.com/roof-measurement-tool
-- Roof Compass: https://roof-compass.com/roof-measurement-calculator/
+- Roof Compass: https://roof-compass.com/roof-measurement-calculator/\n- Signature Exteriors: https://signatureext.com/trust\n- BidList: https://www.bidlist.io/\n- Angi: https://www.angi.com/articles/what-information-should-be-roofing-estimate.htm
