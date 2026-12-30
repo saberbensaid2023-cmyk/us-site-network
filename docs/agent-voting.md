@@ -13,9 +13,9 @@ python -m unittest discover -s tests -v
 
 ## Ballot contract
 
-Each independent agent submits one locked ballot with a unique `agent_id`, up to ten ranked exact project proposals, eight scores from 0–10, a confidence label, and at least one valid evidence URL per nomination. See `research/agent-ballot.schema.json` and the example ballot file.
+Each independent agent submits one locked ballot with a unique `agent_id`, up to ten ranked exact project proposals, nine scores from 0–10, a confidence label, and at least one valid evidence URL per nomination. See `research/agent-ballot.schema.json` and the example ballot file.
 
-The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence URLs, malformed nominations, and impossible probability pairs. It also reports how many agents placed a project anywhere in their top ten. It reports first-choice share, top-three share, median weighted score, median agent rank, median estimated Google top-10/top-3 probabilities, confidence counts, and unique evidence URLs.
+The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence URLs, malformed nominations, and impossible probability pairs. It also reports how many agents placed a project anywhere in their top ten. It reports first-choice share, top-three share, median weighted score, median agent rank, median estimated Google top-10/top-3 probabilities and their low/high ranges, confidence counts, and unique evidence URLs.
 
 ## Important limits
 
@@ -34,3 +34,6 @@ Each nomination must score realistic rankability separately from raw search dema
 ## Top-10 ranked project list and Google probability estimates
 
 Each agent ranks up to ten specific projects and supplies two evidence-backed forecasts: the estimated chance of reaching Google top 10 within 12 months and top 3 within 18 months for a defined query cluster. Both are percentages from 0–100; top-3 cannot exceed top-10. The aggregator reports medians, not false precision. These forecasts are not guarantees and must be calibrated later against actual Search Console/rank-tracking outcomes. Do not pad the list with weak ideas just to reach ten.
+
+
+Every forecast must identify 3–15 exact target queries and explain the SERP evidence. Low/high bounds are mandatory; the base estimate must fall inside its range. The report aggregates the medians of these bounds as well as the base estimates.
