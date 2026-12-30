@@ -41,6 +41,9 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
     seen_agents: set[str] = set()
     for index, ballot in enumerate(ballots):
         prefix = f"ballot[{index}]"
+        if not isinstance(ballot, dict):
+            errors.append(f"{prefix}: ballot must be an object")
+            continue
         agent = ballot.get("agent_id")
         if not isinstance(agent, str) or not agent.strip():
             errors.append(f"{prefix}: agent_id is required")
@@ -68,6 +71,9 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
             if not isinstance(scores, dict):
                 errors.append(f"{pfx}: scores object is required")
             else:
+                extra_dimensions = set(scores) - set(WEIGHTS)
+                if extra_dimensions:
+                    errors.append(f"{pfx}: unexpected score dimensions: {sorted(extra_dimensions)}")
                 for dimension, weight in WEIGHTS.items():
                     value = scores.get(dimension)
                     if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 10:
