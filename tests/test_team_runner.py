@@ -55,8 +55,19 @@ class TeamLedgerTests(unittest.TestCase):
         LEDGER.transition_job(self.db, "task-one--us-researcher-000001", "submitted")
         digest = LEDGER.lock_ballot(self.db, "task-one", item)
         self.assertEqual(len(digest), 64)
+        self.assertEqual(self.db.execute("SELECT status FROM jobs WHERE task_id='task-one' AND agent_id='us-researcher-000001'").fetchone()["status"], "validated")
         with self.assertRaisesRegex(ValueError, "already locked"):
             LEDGER.lock_ballot(self.db, "task-one", item)
+
+    def test_finalize_requires_all_jobs_terminal(self):
+        with self.assertRaisesRegex(ValueError, "unfinished"):
+            LEDGER.finalize_task(self.db, "task-one")
+        for agent in ("us-researcher-000001", "us-researcher-000002"):
+            job = f"task-one--{agent}"
+            for state in ("queued", "leased", "running", "failed"):
+                LEDGER.transition_job(self.db, job, state)
+        LEDGER.finalize_task(self.db, "task-one")
+        self.assertEqual(self.db.execute("SELECT status FROM tasks WHERE task_id='task-one'").fetchone()["status"], "completed")
 
     def test_report_counts_only_real_locked_ballots(self):
         report = LEDGER.task_report(self.db, "task-one")
