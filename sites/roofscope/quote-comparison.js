@@ -13,8 +13,10 @@
       if (item.amount !== null && (!Number.isFinite(item.amount) || item.amount < 0)) throw new RangeError("Separate item amounts must be valid non-negative numbers.");
     }
   }
-  function compareQuotes({ quoteA, quoteB, roofingSquares, categories }) {
-    if (!Number.isFinite(roofingSquares) || roofingSquares <= 0) throw new RangeError("Roofing squares must be greater than zero.");
+  function compareQuotes({ quoteA, quoteB, roofingSquares, roofingSquaresA, roofingSquaresB, categories }) {
+    const squaresA = roofingSquaresA === undefined ? roofingSquares : roofingSquaresA;
+    const squaresB = roofingSquaresB === undefined ? roofingSquares : roofingSquaresB;
+    if (!Number.isFinite(squaresA) || squaresA <= 0 || !Number.isFinite(squaresB) || squaresB <= 0) throw new RangeError("Each quote needs a valid roofing-square quantity greater than zero.");
     validateQuote(quoteA);
     validateQuote(quoteB);
     if (!Array.isArray(categories) || !categories.length) throw new TypeError("At least one comparison category is required.");
@@ -33,8 +35,10 @@
       };
     });
     return {
-      pricePerSquareA: quoteA.total / roofingSquares,
-      pricePerSquareB: quoteB.total / roofingSquares,
+      roofingSquaresA: squaresA,
+      roofingSquaresB: squaresB,
+      pricePerSquareA: quoteA.total / squaresA,
+      pricePerSquareB: quoteB.total / squaresB,
       totalDifference: quoteA.total - quoteB.total,
       differences
     };
