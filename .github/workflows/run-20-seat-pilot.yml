@@ -47,10 +47,10 @@ jobs:
           task = json.loads(Path("tasks/us-opportunity-discovery-2026-12-30-01.json").read_text(encoding="utf-8"))
           task["task_id"] = task["task_id"] + "-run-" + os.environ["RUN_ID"]
           task["created_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-          Path(".state/task.json").write_text(json.dumps(task, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          Path(".state/task.json").write_text(json.dumps(task, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print("task_id=" + task["task_id"])
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("task_id=" + task["task_id"] + "\\n")
+              output.write("task_id=" + task["task_id"] + "\n")
           PY
           python scripts/team_runner.py create-task .state/task.json
 
