@@ -218,6 +218,10 @@ def aggregate(ballots: list[dict], evidence_approval: dict | None = None) -> dic
         "evidence_url_agents": defaultdict(set),
         "agent_evidence_urls": defaultdict(set),
         "total_evidence_citations": 0,
+        "source_type_counts": defaultdict(int),
+        "evidence_kind_counts": defaultdict(int),
+        "primary_evidence_domains": set(),
+        "observed_evidence_domains": set(),
         "evidence_domains": set(),
         "domain_agents": defaultdict(set),
     })
@@ -251,7 +255,13 @@ def aggregate(ballots: list[dict], evidence_approval: dict | None = None) -> dic
                 item["evidence_url_agents"][normalized_url].add(agent_id)
                 item["agent_evidence_urls"][agent_id].add(normalized_url)
                 item["total_evidence_citations"] += 1
+                item["source_type_counts"][evidence_record["source_type"]] += 1
+                item["evidence_kind_counts"][evidence_record["evidence_kind"]] += 1
                 domain = (urlparse(normalized_url).hostname or "").lower()
+                if evidence_record["source_type"] == "primary":
+                    item["primary_evidence_domains"].add(domain)
+                if evidence_record["evidence_kind"] == "observed":
+                    item["observed_evidence_domains"].add(domain)
                 item["evidence_domains"].add(domain)
                 item["domain_agents"][domain].add(agent_id)
 
@@ -277,6 +287,14 @@ def aggregate(ballots: list[dict], evidence_approval: dict | None = None) -> dic
             "confidence": dict(item["confidence"]),
             "unique_evidence_urls": len(item["evidence_urls"]),
             "total_evidence_citations": item["total_evidence_citations"],
+            "source_type_counts": dict(item["source_type_counts"]),
+            "primary_source_citation_share_pct": round(100 * item["source_type_counts"]["primary"] / item["total_evidence_citations"], 2) if item["total_evidence_citations"] else 0,
+            "evidence_kind_counts": dict(item["evidence_kind_counts"]),
+            "observed_claim_share_pct": round(100 * item["evidence_kind_counts"]["observed"] / item["total_evidence_citations"], 2) if item["total_evidence_citations"] else 0,
+            "estimate_claim_share_pct": round(100 * item["evidence_kind_counts"]["estimate"] / item["total_evidence_citations"], 2) if item["total_evidence_citations"] else 0,
+            "hypothesis_claim_share_pct": round(100 * item["evidence_kind_counts"]["hypothesis"] / item["total_evidence_citations"], 2) if item["total_evidence_citations"] else 0,
+            "unique_primary_evidence_domains": len(item["primary_evidence_domains"]),
+            "unique_observed_evidence_domains": len(item["observed_evidence_domains"]),
             "evidence_url_duplicate_citation_rate_pct": round(100 * (1 - len(item["evidence_urls"]) / item["total_evidence_citations"]), 2) if item["total_evidence_citations"] else 0,
             "agents_with_at_least_one_exclusive_url": sum(1 for urls in item["agent_evidence_urls"].values() if any(len(item["evidence_url_agents"][url]) == 1 for url in urls)),
             "agents_with_exclusive_url_share_pct": round(100 * sum(1 for urls in item["agent_evidence_urls"].values() if any(len(item["evidence_url_agents"][url]) == 1 for url in urls)) / len(item["agent_evidence_urls"]), 2) if item["agent_evidence_urls"] else 0,
