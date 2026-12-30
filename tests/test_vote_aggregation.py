@@ -16,6 +16,8 @@ def ballot(agent, project, score=8, confidence="high"):
             "project_id": project,
             "scores": {key: score for key in MODULE.WEIGHTS},
             "confidence": confidence,
+            "top10_probability_pct": 65,
+            "top3_probability_pct": 20,
             "evidence": ["https://example.com/evidence"],
         }],
     }
