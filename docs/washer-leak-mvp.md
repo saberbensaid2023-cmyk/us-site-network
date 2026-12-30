@@ -412,3 +412,30 @@ A narrower renter/landlord evidence workflow could still solve a different job: 
 - Before any further product build, validate a specific underserved user and task using independent evidence: exact US query demand, real user complaints that existing manufacturer/repair resources fail to resolve, and a credible monetization route.
 - If no distinct gap and viable acquisition route can be demonstrated cheaply, stop the Washer Leak experiment and choose a different niche rather than forcing this one to work.
 
+
+
+## Renter incident-report hypothesis review — 30 December 2026
+
+A focused review of US tenant-maintenance products does **not** support building a generic renter leak-reporting or landlord evidence tool as a differentiated product at this stage.
+
+Existing tenant-facing systems already cover the core proposed workflow:
+- Avail lets renters submit maintenance requests, attach photos, message landlords, and track request history: https://www.avail.com/tenants/maintenance-portal
+- TenantCloud supports photo/video requests, issue categories, priority, property location, preferred visit time, and downloadable request PDFs: https://www.tenantcloud.com/tenant
+- Apartments.com supports online maintenance requests, messages, notes, receipts, and request history: https://www.apartments.com/rental-manager/maintenance
+- TurboTenant describes an AI intake flow that gathers photos, location, and a clear issue description before presenting an organized maintenance request: https://www.turbotenant.com/rental-property-maintenance/
+- Apartmatic markets a renter-first maintenance record, including photo documentation and status tracking, without requiring the landlord to use the platform: https://www.apartmatic.com/tenants/
+
+This means a generic “document the washer leak and send it to the landlord” workflow would duplicate existing products. A washer-specific incident record might still be useful as a free utility, but there is currently no evidence that renters would seek it independently, switch from their existing portal, pay for it, or generate enough search traffic to support a €2,000/month business.
+
+One public Reddit discussion about a landlord refusing a washer repair shows that appliance responsibility disputes can occur, but it is anecdotal and does not establish market size or willingness to pay: https://www.reddit.com/r/Renters/comments/1opst7m/landlord_refused_to_fix_washing_machine_tells_us/
+
+### Decision after this review
+
+- Do not build a standalone renter/landlord incident-report product.
+- Do not add a generic report generator to the current site and call it a competitive advantage.
+- Preserve the existing five guides and diagnostic prototype.
+- The current site's biggest unresolved commercial blocker remains proven US search demand and a reproducible Google US SERP review, not a lack of features.
+- Google's official Keyword Planner documentation says basic keyword-idea access requires completing account setup with billing information; no ad spend is required once access is available, but this user has not authorized entering billing details: https://support.google.com/google-ads/answer/7337243
+- Semrush's free volume checker describes its numbers as estimates based on its own data, not official Google counts; any such figures must be labeled estimates and should not be mistaken for Google Keyword Planner data: https://www.semrush.com/free-tools/keyword-search-volume-checker/
+
+**Conclusion:** the renter-reporting wedge is not validated and is rejected as a standalone product. No new feature or article should be built from this hypothesis. The next valid step is to obtain a no-cost, evidence-backed query and SERP dataset without entering payment details or claiming unverified search volume.
