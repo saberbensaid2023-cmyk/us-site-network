@@ -93,6 +93,6 @@ test("technician summary can be printed or saved as a PDF without an added libra
   assert.match(script, /Print \/ Save as PDF/);
   assert.match(script, /root\.print\(\)/);
   assert.match(styles, /@media print/);
-  assert.match(styles, /#result, #result \*/);
+  assert.match(styles, /#result,#result \*/);
   assert.match(styles, /#print-report/);
 });
