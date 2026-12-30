@@ -38,17 +38,17 @@ class VoteAggregationTests(unittest.TestCase):
         item["nominations"][0]["evidence"] = []
         self.assertTrue(any("evidence URL" in error for error in MODULE.validate_ballots([item])))
 
-    def test_more_than_three_nominations_is_rejected(self):
+    def test_more_than_ten_nominations_is_rejected(self):
         item = ballot("a", "x")
-        item["nominations"] *= 4
-        self.assertTrue(any("1 to 3 projects" in error for error in MODULE.validate_ballots([item])))
+        item["nominations"] *= 11
+        self.assertTrue(any("1 to 10 ranked projects" in error for error in MODULE.validate_ballots([item])))
 
     def test_weighted_dimensions_must_be_complete_and_bounded(self):
         item = ballot("a", "x")
         item["nominations"][0]["scores"]["demand"] = 11
         self.assertTrue(any("demand" in error for error in MODULE.validate_ballots([item])))
 
-    def test_top_three_share_is_distinct_from_first_choice(self):
+    def test_google_ranking_probability_is_aggregated(self):\n        report = MODULE.aggregate([ballot("a", "project-x"), ballot("b", "project-x")])\n        row = report["ranked_projects"][0]\n        self.assertEqual(row["median_top10_probability_pct"], 65)\n        self.assertEqual(row["median_top3_probability_pct"], 20)\n\n    def test_top3_probability_cannot_exceed_top10(self):\n        item = ballot("a", "x")\n        item["nominations"][0]["top3_probability_pct"] = 80\n        self.assertTrue(any("top3 probability cannot exceed top10" in error for error in MODULE.validate_ballots([item])))\n\n    def test_top_three_share_is_distinct_from_first_choice(self):
         first = ballot("a", "x")
         second = {"agent_id": "b", "nominations": [
             {**ballot("b", "y")["nominations"][0]},
