@@ -156,6 +156,8 @@ def aggregate(ballots: list[dict]) -> dict:
         "evidence_urls": set(),
         "evidence_url_uses": defaultdict(int),
         "evidence_url_agents": defaultdict(set),
+        "agent_evidence_urls": defaultdict(set),
+        "total_evidence_citations": 0,
         "evidence_domains": set(),
         "domain_agents": defaultdict(set),
     })
@@ -186,6 +188,8 @@ def aggregate(ballots: list[dict]) -> dict:
                 item["evidence_urls"].add(normalized_url)
                 item["evidence_url_uses"][normalized_url] += 1
                 item["evidence_url_agents"][normalized_url].add(agent_id)
+                item["agent_evidence_urls"][agent_id].add(normalized_url)
+                item["total_evidence_citations"] += 1
                 domain = (urlparse(normalized_url).hostname or "").lower()
                 item["evidence_domains"].add(domain)
                 item["domain_agents"][domain].add(agent_id)
@@ -211,6 +215,10 @@ def aggregate(ballots: list[dict]) -> dict:
             "ballots_scored": len(item["scores"]),
             "confidence": dict(item["confidence"]),
             "unique_evidence_urls": len(item["evidence_urls"]),
+            "total_evidence_citations": item["total_evidence_citations"],
+            "evidence_url_duplicate_citation_rate_pct": round(100 * (1 - len(item["evidence_urls"]) / item["total_evidence_citations"]), 2) if item["total_evidence_citations"] else 0,
+            "agents_with_at_least_one_exclusive_url": sum(1 for urls in item["agent_evidence_urls"].values() if any(len(item["evidence_url_agents"][url]) == 1 for url in urls)),
+            "agents_with_exclusive_url_share_pct": round(100 * sum(1 for urls in item["agent_evidence_urls"].values() if any(len(item["evidence_url_agents"][url]) == 1 for url in urls)) / len(item["agent_evidence_urls"]), 2) if item["agent_evidence_urls"] else 0,
             "unique_evidence_domains": len(item["evidence_domains"]),
             "shared_evidence_domains": sum(1 for agents in item["domain_agents"].values() if len(agents) > 1),
             "single_agent_evidence_domains": sum(1 for agents in item["domain_agents"].values() if len(agents) == 1),
