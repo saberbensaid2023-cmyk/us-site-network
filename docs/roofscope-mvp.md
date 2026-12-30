@@ -37,6 +37,7 @@ All calculations run locally in the browser. No account, analytics, cookies, ext
 3. Add a more detailed roof-shape / multi-plane workflow only if user testing shows it is needed.
 4. Research defensible, dated US regional price sources before adding any cost ranges.
 5. Complete accessibility, mobile, privacy, structured data and content review.
+6. Validate the quote-comparison workflow with homeowners; it must distinguish included, excluded, unclear and not-applicable scope without judging contractor fairness.
 6. Deploy only to a free preview environment after the repository's build/test path is verified. No paid domain, hosting, ads or API without explicit approval.
 
 ## Initial keyword cluster to validate

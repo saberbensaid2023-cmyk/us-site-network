@@ -38,7 +38,7 @@ The first site is now in MVP development: **RoofScope**, a roof-replacement plan
 
 ## First site: RoofScope
 
-RoofScope starts with roof-surface and roofing-square calculations plus transparent quote arithmetic. It deliberately does not publish unsupported local price benchmarks. Regional material/labor ranges require dated, credible sources and a maintenance process before they can be added. See [the MVP specification](docs/roofscope-mvp.md).
+RoofScope starts with roof-surface and roofing-square calculations plus a side-by-side contractor quote comparison that highlights scope differences and unclear items. It deliberately does not publish unsupported local price benchmarks. Regional material/labor ranges require dated, credible sources and a maintenance process before they can be added. See [the MVP specification](docs/roofscope-mvp.md).
 
 ## Reusable research team
 
