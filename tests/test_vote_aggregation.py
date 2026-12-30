@@ -14,6 +14,9 @@ sys.path.insert(0, str(SCRIPT.parent))
 REVIEW_SPEC = importlib.util.spec_from_file_location("build_evidence_review", SCRIPT.parent / "build_evidence_review.py")
 REVIEW = importlib.util.module_from_spec(REVIEW_SPEC)
 REVIEW_SPEC.loader.exec_module(REVIEW)
+FINALIZE_SPEC = importlib.util.spec_from_file_location("finalize_evidence_review", SCRIPT.parent / "finalize_evidence_review.py")
+FINALIZE = importlib.util.module_from_spec(FINALIZE_SPEC)
+FINALIZE_SPEC.loader.exec_module(FINALIZE)
 
 
 def evidence_record(url, claim="This source supports a specific, dated research claim for this project.", accessed_on="2026-12-30", source_type="secondary", evidence_kind="observed"):
@@ -256,6 +259,29 @@ class EvidenceReviewQueueTests(unittest.TestCase):
         self.assertTrue(any(item["stale_access_flag"] for item in flags))
         self.assertTrue(any(item["future_access_date_flag"] for item in flags))
         self.assertIn("not automated fact-checking", report["warning"])
+
+
+    def test_finalizer_accepts_only_fully_approved_human_review(self):
+        report = REVIEW.build_review_queue([ballot("agent-a", "project-a")], date(2026, 12, 30))
+        source = report["sources"][0]
+        source["review_status"] = "approved"
+        source["review_decision"] = "approved"
+        source["reviewer"] = "reviewer-1"
+        source["reviewed_on"] = "2026-12-30"
+        source["review_rationale"] = "Inspected the cited page and confirmed the linked statement against the visible source data."
+        for key in source["review_checks"]:
+            source["review_checks"][key] = "pass"
+        source["review_checks"]["google_serp_claim_verified_if_applicable"] = "not_applicable"
+        source["citations"][0]["claim_review_status"] = "approved"
+        source["citations"][0]["us_market_relevance_status"] = "pass"
+        self.assertEqual(FINALIZE.review_errors(report), [])
+
+    def test_finalizer_rejects_pending_claims_and_unverified_sources(self):
+        report = REVIEW.build_review_queue([ballot("agent-a", "project-a")], date(2026, 12, 30))
+        errors = FINALIZE.review_errors(report)
+        self.assertTrue(any("source review is not approved" in error for error in errors))
+        self.assertTrue(any("claim_review_status must be approved" in error for error in errors))
+        self.assertTrue(any("us_market_relevance_status must be pass" in error for error in errors))
 
     def test_queue_rejects_invalid_ballots(self):
         item = ballot("agent-a", "project-a")
