@@ -179,3 +179,41 @@ Before approving any candidate, record:
 - a concrete traffic and monetization hypothesis that does not assume AdSense acceptance.
 
 No project is approved by this wave.
+
+
+## Fifth screening wave — official public data products and opportunity discovery
+
+This wave looked for opportunities to turn government datasets into simpler consumer or business workflows. The presence of an official free dataset/API is a cost advantage, but it does not itself create a moat: incumbents can use the same source, and some official portals already solve the task.
+
+| Candidate | Official source / user value | Competition found | Decision |
+|---|---|---|---|
+| Vehicle recall and complaint explainer by make/model/year | NHTSA provides daily recall and complaint datasets and documented APIs for recalls by model year/make/model. | NHTSA itself has a recall lookup; Recall24 aggregates multi-agency recalls; VIN/recall API products and Apify actors surfaced. Some explainers note important API limitations: model-level recall lists do not establish whether an individual VIN's recall was repaired. | Reject as first site. Strong free data but official tool and several aggregators already exist; safety claims and VIN-level ambiguity make trust critical. |
+| Unified consumer product/food/drug recall search | CPSC updates its recall data weekly (remedy data may change daily); FDA publishes downloadable XML datasets; Recalls.gov routes to agency sources. | CPSC has its own recall search/app; Recalls24 already aggregates official recall sources. | Reject generic aggregator. Official sources and direct aggregators occupy the core value proposition. |
+| Federal contract opportunity discovery for small businesses | SAM.gov is a free centralized source; GSA's forecast tool exposes planned procurement information and set-aside details before solicitations. | A new, active cluster appeared: BidCamel, FedReady and Lotmatiq, alongside SAM.gov and agency resources. They provide plain-language fit, alerts, proposal help, compliance matrices and multi-level bid aggregation. | Reject broad federal opportunity finder. New entrants are already converging on the same underserved workflow; stale/deadline errors could be costly. |
+| Broadband provider availability and price comparison | FCC National Broadband Map provides address-level reported provider, technology and speed availability; users can challenge incorrect provider reports. | BroadbandNow provides address/ZIP provider comparison and claims a national map including pricing; the FCC map is already a strong free official tool. | Reject generic availability lookup. A distinct provider-bill analysis or address data-quality workflow would need separate evidence. |
+| Property zoning, permit, flood and environmental records explainer | Government public records are fragmented by jurisdiction; a unified source-backed address report could save research time. | PropertyShark, RealReports, Locus and Parceled already aggregate many property datasets, with paid reports or field-level data products. | Reject as first site: nationwide coverage is uneven, data licensing/refresh is complex, and incumbents have substantial data aggregation assets. |
+| Electricity / energy data explainer | EIA provides a free open-data API and extensive state/sector/time-series data. | Official EIA tools and commercial comparison products already exist; a generic dashboard would add little. | Not approved. Need a specific user decision and transparent rate/bill data beyond macro energy statistics. |
+
+### Sources surfaced in fifth-wave discovery
+
+- NHTSA data/API documentation and daily dataset: https://www.nhtsa.gov/nhtsa-datasets-and-apis
+- CPSC recall search/data update frequency: https://www.cpsc.gov/Recalls ; https://www.cpsc.gov/Data
+- FDA recall datasets: https://www.fda.gov/about-fda/open-government-fda-data-sets/recalls-data-sets
+- Recalls.gov agency directory: https://www.recalls.gov/search.html
+- Recall24 aggregator: https://www.recalls24.com/about
+- NHTSA recall API implementation/limitations discussion: https://plainvin.com/guides/nhtsa-recall-lookup-how-to-use/
+- SAM.gov contract search: https://alpha.sam.gov/find-contract-opportunities
+- GSA forecast of contracting opportunities: https://www.gsa.gov/small-business/find-opportunities
+- BidCamel: https://bidcamel.com/
+- FedReady: https://www.fedready.us/
+- Lotmatiq: https://www.lotmatiq.com/us/
+- FCC broadband map guidance: https://help.bdc.fcc.gov/hc/en-us/articles/10467446103579-How-to-Use-the-FCC-s-National-Broadband-Map
+- BroadbandNow: https://broadbandnow.com/
+- Property data competitors: https://www.propertyshark.com/property-data/development-and-permits/ ; https://www.realreports.com/ ; https://locus.report/zoning-permit-flood-checks/ ; https://www.parceled.ai/
+- EIA open data: https://www.eia.gov/opendata/
+
+## Fifth-wave conclusion
+
+No candidate is approved. Official public data creates a cheap technical starting point, but in the categories tested it is already repackaged by official portals and/or new commercial aggregators. The most important competitive test is now whether an entrant can do a clearly better job for one narrowly defined user task—not whether the raw data is available.
+
+The next wave should look at less obvious public-data workflows where the user needs a decision-ready explanation, reconciliation or change alert, while avoiding safety-critical advice, high-stakes eligibility determinations, and nationwide data aggregation that requires expensive coverage.
