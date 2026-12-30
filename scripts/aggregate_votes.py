@@ -168,6 +168,8 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
                             date.fromisoformat(record.get("serp_observed_on", ""))
                         except (TypeError, ValueError):
                             errors.append(f"{epfx}: Google SERP evidence requires serp_observed_on as an ISO date")
+                        if not isinstance(record.get("serp_capture_url"), str) or not _valid_http_url(record["serp_capture_url"]):
+                            errors.append(f"{epfx}: Google SERP evidence requires a durable HTTP(S) SERP capture URL")
                     elif any(key in record for key in ("serp_position", "serp_country", "serp_language", "serp_query", "serp_observed_on")):
                         errors.append(f"{epfx}: SERP observation fields are only valid for google_serp evidence")
         if len(project_ids) != len(set(project_ids)):
