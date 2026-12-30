@@ -12,15 +12,18 @@ Every nomination must use this exact structure:
 2. **Target user** — a specific US audience, not "everyone".
 3. **Problem/job-to-be-done** — one recurring task or pain point.
 4. **Exact website product** — what the visitor can do or get on the site.
-5. **Primary search intents** — 5–15 exact queries, grouped by intent.
-6. **Why existing results fail** — evidence from actual competing pages, reviews, forums or product tests.
-7. **Differentiator** — a feature, workflow, dataset or explanation that is meaningfully better.
-8. **Traffic strategy** — how non-branded organic visits can realistically be earned.
-9. **Ad fit** — likely advertiser categories and page formats; do not equate CPC with publisher RPM.
-10. **Content/data burden** — what must be researched and updated, and how often.
-11. **MVP** — the smallest genuinely useful version.
-12. **Risks and disproof** — strongest reasons the idea may fail.
-13. **Evidence links and collection dates**.
+5. **Primary search intents** — 5–15 exact US queries, grouped by intent.
+6. **Google ranking opportunity** — for each query, inspect the actual top 10 organic results, identify weak/outdated/thin results, forums, small/new domains, content formats, SERP features, and the authority gap. Estimate a realistic path to top 10 and top 3; never promise #1.
+7. **Competitor strength** — record ranking domain, page URL, page type, approximate domain/page authority where independently available, backlinks if verified, freshness, content depth and unique functionality. Mark unavailable metrics as unknown.
+8. **Specific rankable pages** — map each proposed page to one distinct intent and explain why it deserves to outrank current results.
+9. **Why existing results fail** — evidence from actual competing pages, reviews, forums or product tests.
+10. **Differentiator** — a feature, workflow, dataset or explanation that is meaningfully better.
+11. **Traffic strategy** — how non-branded organic visits can realistically be earned.
+12. **Ad fit** — likely advertiser categories and page formats; do not equate CPC with publisher RPM.
+13. **Content/data burden** — what must be researched and updated, and how often.
+14. **MVP** — the smallest genuinely useful version.
+15. **Risks and disproof** — strongest reasons the idea may fail.
+16. **Evidence links and collection dates**.
 
 Proposals that only say "build a calculator site", "finance niche", or "home improvement" are invalid.
 
@@ -39,7 +42,8 @@ Each research agent should:
 
 - User pain and frequency: 15
 - Search demand quality and durability: 15
-- Organic SERP opportunity for a new entrant: 20
+- Realistic ability to reach Google top 10/top 3 for target queries: 25
+- Organic SERP weakness and competitor gap: 15
 - Proven competitor weakness / product gap: 15
 - Clear usefulness and repeat/return potential: 10
 - Ad suitability and monetization plausibility: 10
@@ -63,12 +67,14 @@ Do not interpret the vote share as the probability of commercial success. Agents
 ## Final selection gates
 
 A project cannot win on votes alone. It must pass:
-1. Manual review of the actual top 10 Google results for its most important queries.
-2. Hands-on testing of at least five direct competitors where available.
-3. Demand verification using dated US data and historical trend comparisons.
-4. A defensible product gap demonstrated by evidence.
-5. An MVP scope that can be built and maintained without unapproved paid services.
-6. A conservative traffic and ad-revenue scenario with assumptions clearly stated.
+1. Manual review of the actual top 10 Google results for at least 15–20 target queries, using US location/language settings.
+2. A documented ranking-opportunity matrix: query, intent, top-10 URLs, domain/page strength evidence, result type, weakness, proposed page, and reason a new site could outperform them.
+3. Evidence that at least some priority queries are realistically contestable by a new domain; do not choose a niche where every valuable query is dominated by entrenched authorities unless a credible wedge exists.
+4. Hands-on testing of at least five direct competitors where available.
+5. Demand verification using dated US data and historical trend comparisons.
+6. A defensible product gap demonstrated by evidence.
+7. An MVP scope that can be built and maintained without unapproved paid services.
+8. A conservative traffic and ad-revenue scenario with assumptions clearly stated.
 
 ## Candidate status
 
@@ -77,3 +83,8 @@ No exact project has been selected yet. Roofing, deck, asphalt and seller calcul
 ## Integrity statement
 
 A large number of agents is not automatically equivalent to independent research. The system should deduplicate sources and near-identical proposals, track evidence lineage, use blind voting, and include a red-team stage. Do not claim that 10,000 or 20,000 agents ran unless execution logs prove the actual count.
+
+
+## Non-negotiable Google ranking objective
+
+The goal is not merely to enter a market with search demand. We must choose an exact product and initial page set where a new independent site has a defensible, evidence-based chance to earn top-10 rankings and, for selected long-tail queries, top-3 rankings. No agent may state that first place is guaranteed. Penalize SERPs dominated by official authorities, major brands, strong marketplaces, local packs, or highly developed specialist tools unless a narrow underserved query cluster exists. Separate ranking probability from business value: high demand with near-zero rankability is not a good first project.
