@@ -135,6 +135,43 @@ class VoteAggregationTests(unittest.TestCase):
         self.assertTrue(any("observed manual Google check" in error for error in errors))
         self.assertTrue(any("US and en-US" in error for error in errors))
 
+
+    def test_report_separates_manual_google_serp_observations_from_seo_estimates(self):
+        item = ballot("agent-a", "project-serp-audit")
+        item["nominations"][0]["evidence"] = [
+            evidence_record("https://ranked.example/page", evidence_role="google_serp",
+                collection_method="manual_google_check", serp_query="exact US query",
+                serp_position=3, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30"),
+            evidence_record("https://seo-tool.example/metrics", evidence_kind="estimate",
+                evidence_role="search_demand", collection_method="seo_tool"),
+        ]
+        row = aggregate_for_test([item])["ranked_projects"][0]
+        self.assertEqual(row["manual_google_serp_observations"], 1)
+        self.assertEqual(row["unique_google_serp_queries"], 1)
+        self.assertEqual(row["seo_tool_estimate_citations"], 1)
+        self.assertEqual(row["evidence_role_counts"], {"google_serp": 1, "search_demand": 1})
+
+    def test_serp_claim_cannot_be_approved_as_not_applicable(self):
+        item = ballot("serp-agent", "serp-project")
+        item["nominations"][0]["evidence"] = [evidence_record(
+            "https://competitor.example/tool", evidence_role="google_serp",
+            collection_method="manual_google_check", serp_query="exact query",
+            serp_position=2, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30")]
+        queue = REVIEW.build_review_queue([item], date(2026, 12, 30))
+        source = queue["sources"][0]
+        source["review_status"] = "approved"
+        source["review_decision"] = "approved"
+        source["reviewer"] = "reviewer"
+        source["reviewed_on"] = "2026-12-30"
+        source["review_rationale"] = "Checked the actual Google results page and confirmed this query and ranking URL."
+        for key in source["review_checks"]:
+            source["review_checks"][key] = "pass"
+        source["review_checks"]["google_serp_claim_verified_if_applicable"] = "not_applicable"
+        source["citations"][0]["claim_review_status"] = "approved"
+        source["citations"][0]["us_market_relevance_status"] = "pass"
+        errors = FINALIZE.review_errors(queue)
+        self.assertTrue(any("Google SERP review must be pass" in error for error in errors))
+
     def test_final_ranking_refuses_to_run_without_approved_evidence(self):
         item = ballot("a", "project-x")
         with self.assertRaisesRegex(ValueError, "approved evidence review is required"):
