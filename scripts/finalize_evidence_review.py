@@ -87,43 +87,42 @@ def review_errors(report: dict) -> list[str]:
 def verify_capture_files(report: dict, capture_root: Path | None) -> list[str]:
     """Verify every referenced private SERP capture exists and matches its SHA-256."""
     errors = []
-    has_serp = any(
-        isinstance(citation, dict) and citation.get("evidence_role") == "google_serp"
-        for source in report.get("sources", []) if isinstance(source, dict)
-        for citation in source.get("citations", []) if isinstance(source.get("citations"), list)
-    ) if isinstance(report, dict) else False
-    if has_serp and capture_root is None:
+    serp_items = []
+    if isinstance(report, dict) and isinstance(report.get("sources"), list):
+        for source_index, source in enumerate(report["sources"]):
+            if not isinstance(source, dict) or not isinstance(source.get("citations"), list):
+                continue
+            for citation_index, citation in enumerate(source["citations"]):
+                if isinstance(citation, dict) and citation.get("evidence_role") == "google_serp":
+                    serp_items.append((source_index, citation_index, citation))
+    if serp_items and capture_root is None:
         return ["--capture-root is required when the review contains Google SERP evidence"]
-    if not has_serp:
+    if not serp_items:
         return errors
     root = capture_root.expanduser().resolve()
-    for source_index, source in enumerate(report.get("sources", [])):
-        if not isinstance(source, dict):
+    for source_index, citation_index, citation in serp_items:
+        capture = citation.get("serp_capture")
+        prefix = f"sources[{source_index}].citations[{citation_index}]"
+        if not isinstance(capture, dict):
+            errors.append(f"{prefix}: private capture manifest is missing")
             continue
-        for citation_index, citation in enumerate(source.get("citations", [])):
-            if not isinstance(citation, dict) or citation.get("evidence_role") != "google_serp":
-                continue
-            capture = citation.get("serp_capture")
-            if not isinstance(capture, dict):
-                continue
-            relative = capture.get("relative_path")
-            prefix = f"sources[{source_index}].citations[{citation_index}]"
-            if not isinstance(relative, str) or not relative.strip() or Path(relative).is_absolute() or ".." in Path(relative).parts:
-                errors.append(f"{prefix}: unsafe capture path")
-                continue
-            path = (root / relative).resolve()
-            if root not in path.parents:
-                errors.append(f"{prefix}: capture path escapes capture root")
-                continue
-            if not path.is_file():
-                errors.append(f"{prefix}: capture file is missing: {relative}")
-                continue
-            if path.stat().st_size <= 0 or path.stat().st_size > 25 * 1024 * 1024:
-                errors.append(f"{prefix}: capture file must be between 1 byte and 25 MiB")
-                continue
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            if digest != capture.get("sha256"):
-                errors.append(f"{prefix}: capture SHA-256 does not match the archived file")
+        relative = capture.get("relative_path")
+        if not isinstance(relative, str) or not relative.strip() or Path(relative).is_absolute() or ".." in Path(relative).parts:
+            errors.append(f"{prefix}: unsafe capture path")
+            continue
+        path = (root / relative).resolve()
+        if root not in path.parents:
+            errors.append(f"{prefix}: capture path escapes capture root")
+            continue
+        if not path.is_file():
+            errors.append(f"{prefix}: capture file is missing: {relative}")
+            continue
+        if path.stat().st_size <= 0 or path.stat().st_size > 25 * 1024 * 1024:
+            errors.append(f"{prefix}: capture file must be between 1 byte and 25 MiB")
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != capture.get("sha256"):
+            errors.append(f"{prefix}: capture SHA-256 does not match the archived file")
     return errors
 
 
