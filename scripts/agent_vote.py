@@ -96,7 +96,7 @@ def aggregate(data: dict[str, Any]) -> dict[str, Any]:
             "project_title": top["project_title"],
             "nomination_count": len(nominations),
             "nomination_share_percent": round(100 * len(nominations) / valid_ballots, 2) if valid_ballots else 0,
-            "top_three_share_percent": round(100 * sum(any(x["project_id"] == project_id for x in b["nominations"]) for b in []), 2),
+            "top_three_share_percent": round(100 * len(nominations) / valid_ballots, 2) if valid_ballots else 0,
             "median_weighted_score": round(statistics.median(scores), 2),
             "mean_weighted_score": round(statistics.mean(scores), 2),
             "confidence_counts": confidence_counts,
