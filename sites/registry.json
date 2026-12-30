@@ -5,11 +5,13 @@
       "id": "site-001",
       "slug": "roofscope",
       "name": "RoofScope — Roof Replacement Planner & Quote Checker",
-      "status": "building",
+      "status": "paused",
       "market": "US",
       "domain": null,
       "primaryLocale": "en-US",
-      "enabledLocales": ["en-US"],
+      "enabledLocales": [
+        "en-US"
+      ],
       "niche": "Roof replacement planning, roof area and material quantity estimation, contractor quote arithmetic",
       "analyticsProperty": null,
       "adConfiguration": {
@@ -20,7 +22,7 @@
         "provider": null,
         "environment": "not-created"
       },
-      "notes": "First-site MVP in progress. Candidate selected for implementation, not yet validated as a final SEO winner. No domain, paid service, ad account, analytics or production deployment is configured."
+      "notes": "Prototype retained, but commercial/SEO validation is insufficient to proceed. Direct competitors already provide roof cost calculators and contractor quote comparison. Resume only after actual US Google SERP capture identifies a defensible underserved task and a validated differentiation. No domain, paid service, ad account, analytics or production deployment is configured."
     }
   ]
 }
