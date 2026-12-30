@@ -61,3 +61,44 @@ Potential differentiators to investigate (not yet approved): a transparent apple
 - RoofCompare: https://www.comparemyroofingquote.com/
 - Satellite Reports: https://satellitereports.com/roof-measurement-tool
 - Roof Compass: https://roof-compass.com/roof-measurement-calculator/\n- Signature Exteriors: https://signatureext.com/trust\n- BidList: https://www.bidlist.io/\n- Angi: https://www.angi.com/articles/what-information-should-be-roofing-estimate.htm
+
+
+## Follow-up scan — document comparison and insurance-claim scope (2026-12-30)
+
+### New direct competition
+
+A further search found that document-based contractor-quote comparison is not a defensible gap by itself:
+
+| Product | Publicly described workflow | Implication |
+|---|---|---|
+| RoofCompare — https://www.comparemyroofingquote.com/ | Roofing-specific PDF/JPG/PNG upload or manual entry; AI compares inclusions, omissions, materials and warranty. | Direct roofing-specific overlap with a proposed PDF import feature. |
+| EstimateHawk — https://estimatehawk.com/for/roofing/ | Roofing PDF/Excel/CSV extraction, normalized line items, quantities, prices and confidence scores; paid project comparison. | Specialized line-item extraction already exists. |
+| DocGlue — https://docglue.com/compare-bids | General contractor bid PDF comparison, line matching, quantity/unit-price/total comparison and missing-scope flags. | Generic document parsing and quote normalization are established. |
+| RenoFiz — https://www.renofiz.com/tool/contractor-quote-checker | Free session-only comparison of two or three contractor quotes from PDFs/images/text, with no account. | Even a free no-account workflow exists beyond manual entry. |
+| HomeownerCostLab — https://homeownercostlab.com/tools/contractor-quote-comparison/ | Multi-trade comparison including roofing, browser-only privacy, up to three quotes and scope-gap checks. | A general homeowner tool already covers much of the same job. |
+
+### Insurance-estimate discrepancy: real problem, poor first niche
+
+Public sources describe meaningful differences between insurer and contractor estimates, including quantities, operations, materials, roof measurements, decking, flashing and code-related work. State insurance consumer guidance also explains that payment depends on policy wording, covered cause, limits, deductible and settlement method. An insurer estimate is not interchangeable with a contractor's total or the amount paid to the homeowner.
+
+This suggests a potentially useful *document explanation / discrepancy organizer*, but not an automated coverage verdict, claim-value predictor, or promise that an insurer owes more. State-specific rules, policy language, damage causation, licensing boundaries and high user stakes make this a materially riskier product than a simple calculator. Existing estimating firms already sell Xactimate estimate and supplement services, so the gap is not empty.
+
+Sources:
+- Maryland Insurance Administration consumer advisory: https://insurance.maryland.gov/Consumer/Pages/roof-replacement.aspx
+- Alabama Department of Insurance storm-damage FAQs: https://www.insurance.alabama.gov/PDF/Consumers/StormDamageFAQs.pdf
+- Utah Insurance Department, *Proving Your Loss*: https://insurance.utah.gov/wp-content/uploads/5ProvingYourLoss.pdf
+- Nextron Xactimate estimating services: https://nextronestimating.com/estimating-services/xactimate-estimating-services/
+- Apex Estimators Xactimate services: https://apexestimators.com/xactimate-estimate-services/
+
+### Updated decision
+
+1. Do not add PDF upload/AI extraction to RoofScope as a supposed unique differentiator; direct roofing and general-purpose competitors already advertise it.
+2. Do not pivot into insurance coverage advice or claim negotiation automation. At most, investigate a neutral organizer that extracts and labels what two documents explicitly state, preserves source references, marks uncertainty, and prepares questions for a licensed professional or insurer—without coverage conclusions or pricing promises.
+3. Keep the product paused at the current low-cost prototype until actual US Google SERPs and a specific underserved query/task are validated. The searches in this review are discovery evidence, not Google rank observations.
+
+Additional sources reviewed:
+- RoofCompare: https://www.comparemyroofingquote.com/
+- EstimateHawk: https://estimatehawk.com/for/roofing/
+- DocGlue: https://docglue.com/compare-bids
+- RenoFiz: https://www.renofiz.com/tool/contractor-quote-checker
+- HomeownerCostLab: https://homeownercostlab.com/tools/contractor-quote-comparison/
