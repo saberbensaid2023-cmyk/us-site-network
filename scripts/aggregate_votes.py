@@ -119,6 +119,10 @@ def aggregate(ballots: list[dict]) -> dict:
         "scores": [],
         "top10_probabilities": [],
         "top3_probabilities": [],
+        "top10_low": [],
+        "top10_high": [],
+        "top3_low": [],
+        "top3_high": [],
         "rank_positions": [],
         "confidence": defaultdict(int),
         "evidence_urls": set(),
@@ -139,6 +143,10 @@ def aggregate(ballots: list[dict]) -> dict:
             item["scores"].append(weighted)
             item["top10_probabilities"].append(nomination["top10_probability_pct"])
             item["top3_probabilities"].append(nomination["top3_probability_pct"])
+            item["top10_low"].append(nomination["top10_probability_low_pct"])
+            item["top10_high"].append(nomination["top10_probability_high_pct"])
+            item["top3_low"].append(nomination["top3_probability_low_pct"])
+            item["top3_high"].append(nomination["top3_probability_high_pct"])
             item["rank_positions"].append(rank)
             item["confidence"][nomination["confidence"]] += 1
             item["evidence_urls"].update(nomination["evidence"])
@@ -156,6 +164,10 @@ def aggregate(ballots: list[dict]) -> dict:
             "median_weighted_score": round(statistics.median(item["scores"]), 2),
             "median_top10_probability_pct": round(statistics.median(item["top10_probabilities"]), 2),
             "median_top3_probability_pct": round(statistics.median(item["top3_probabilities"]), 2),
+            "median_top10_low_pct": round(statistics.median(item["top10_low"]), 2),
+            "median_top10_high_pct": round(statistics.median(item["top10_high"]), 2),
+            "median_top3_low_pct": round(statistics.median(item["top3_low"]), 2),
+            "median_top3_high_pct": round(statistics.median(item["top3_high"]), 2),
             "median_agent_rank": round(statistics.median(item["rank_positions"]), 2),
             "ballots_scored": len(item["scores"]),
             "confidence": dict(item["confidence"]),
