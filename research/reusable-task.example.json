@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/research-task.schema.json",
+  "task_id": "example-us-niche-discovery-001",
+  "team_id": "us-market-research-core",
+  "created_at": "2026-12-30T12:00:00Z",
+  "title": "Find the strongest exact US website opportunity",
+  "prompt": "Independently identify and rank up to ten exact US website products with defensible Google top-10 and top-3 opportunities. Inspect actual organic SERPs for 5–15 exact queries per nomination, document competing URLs, identify a specific unmet need, and submit evidence-backed forecasts and counterarguments. Do not copy other agents' ballots or interim results.",
+  "market": "US",
+  "task_version": "v1",
+  "ballot_schema_version": "v1",
+  "target_agents": 20,
+  "status": "draft",
+  "blind_voting": true,
+  "paid_budget_usd": 0,
+  "prior_task_context_policy": "summaries_only",
+  "research_scope": [
+    "All US market categories; do not constrain discovery to calculators or previously discussed niches.",
+    "Google ranking feasibility is a hard selection criterion."
+  ]
+}
