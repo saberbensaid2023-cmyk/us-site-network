@@ -17,7 +17,13 @@
         },
         "confidence": "low",
         "evidence": [
-          "https://example.com/synthetic-evidence"
+          {
+            "url": "https://example.com/synthetic-evidence",
+            "accessed_on": "2026-12-30",
+            "claim": "Synthetic placeholder source claim used only to demonstrate the evidence record format.",
+            "source_type": "secondary",
+            "evidence_kind": "observed"
+          }
         ],
         "top10_probability_pct": 35,
         "top3_probability_pct": 8,
