@@ -111,6 +111,23 @@ class VoteAggregationTests(unittest.TestCase):
         item["nominations"][0]["top3_probability_pct"] = 80
         self.assertTrue(any("top3 probability cannot exceed top10" in error for error in MODULE.validate_ballots([item])))
 
+
+    def test_evidence_url_variants_are_normalized_and_overlap_counted(self):
+        first = ballot("a", "project-x")
+        second = ballot("b", "project-x")
+        first["nominations"][0]["evidence"] = ["https://Example.com/report?utm_source=agent#section"]
+        second["nominations"][0]["evidence"] = ["https://example.com/report"]
+        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        self.assertEqual(row["unique_evidence_urls"], 1)
+        self.assertEqual(row["unique_evidence_domains"], 1)
+        self.assertEqual(row["reused_evidence_urls"], 1)
+        self.assertEqual(list(row["evidence_url_use_counts"].values()), [2])
+
+    def test_evidence_normalization_preserves_distinct_query_parameters(self):
+        a = MODULE.normalize_evidence_url("https://example.com/tool?mode=roof&utm_campaign=x#top")
+        b = MODULE.normalize_evidence_url("https://example.com/tool?mode=deck")
+        self.assertNotEqual(a, b)
+
     def test_top_three_share_is_distinct_from_first_choice(self):
         first = ballot("a", "x")
         second = {"agent_id": "b", "nominations": [
