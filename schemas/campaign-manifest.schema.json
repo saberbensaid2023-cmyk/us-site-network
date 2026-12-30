@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent research campaign manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "campaign_id",
+    "created_at",
+    "market",
+    "task_version",
+    "ballot_schema_version",
+    "target_jobs",
+    "max_concurrency",
+    "max_cost_usd",
+    "blind_voting",
+    "status"
+  ],
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "market": {
+      "const": "US"
+    },
+    "task_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ballot_schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_jobs": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_concurrency": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "blind_voting": {
+      "const": true
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "approved",
+        "running",
+        "paused",
+        "completed",
+        "cancelled"
+      ]
+    },
+    "provider_allowlist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
