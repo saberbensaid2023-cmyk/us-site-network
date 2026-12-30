@@ -25,6 +25,7 @@ class PageAudit(HTMLParser):
         self.description = False
         self.viewport = False
         self.canonical = False
+        self.favicon = False
         self.ids = set()
         self.duplicate_ids = []
         self.links = []
@@ -45,8 +46,12 @@ class PageAudit(HTMLParser):
                 self.description = True
             if name == "viewport" and attrs.get("content", "").strip():
                 self.viewport = True
-        elif tag == "link" and (attrs.get("rel") or "").lower() == "canonical":
-            self.canonical = bool(attrs.get("href"))
+        elif tag == "link":
+            rel = (attrs.get("rel") or "").lower()
+            if rel == "canonical":
+                self.canonical = bool(attrs.get("href"))
+            if rel == "icon" and attrs.get("href"):
+                self.favicon = True
         elif tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
         elif tag == "img" and "alt" not in attrs:
@@ -87,6 +92,8 @@ def audit_page(path, all_pages):
         errors.append("missing viewport meta")
     if not parser.canonical:
         errors.append("missing canonical link")
+    if not parser.favicon:
+        errors.append("missing favicon link")
     if parser.duplicate_ids:
         errors.append("duplicate IDs: " + ", ".join(sorted(set(parser.duplicate_ids))))
     if parser.images_without_alt:
