@@ -251,7 +251,7 @@
                 "Safe observations: " + answer.checks.join(" "),
                 "Safety note: " + answer.caution,
                 "This is a symptom summary, not a confirmed diagnosis or parts recommendation."
-              ].join("\\n\\n");
+              ].join("\n\n");
               try {
                 if (!root.navigator.clipboard || !root.navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
                 await root.navigator.clipboard.writeText(report);
