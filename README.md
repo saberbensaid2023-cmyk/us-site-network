@@ -25,9 +25,10 @@ This repository is the foundation, not a production platform. The first niche is
 - `schemas/agent-job.schema.json` and `schemas/campaign-manifest.schema.json`: contracts for auditable queued research jobs and campaigns.
 - `scripts/aggregate_votes.py`: validates and aggregates ballots; it does not call an AI provider.
 - `config/research-team.json`: persistent logical research roster with stable seat IDs and a 20-seat pilot default.
-- `schemas/research-task.schema.json` and `schemas/research-team.schema.json`: contracts for repeatable questions and the persistent team.
+- `schemas/research-task.schema.json`, `schemas/research-team.schema.json` and `schemas/agent-response.schema.json`: contracts for repeatable questions, the persistent team, and each agent's research-notes-plus-ballot response.
 - `scripts/create_team_task.py`: prepares a fresh task batch using the same stable agent-seat IDs; it does not dispatch jobs or run agents.
-- `scripts/team_runner.py`: stores tasks, jobs, lifecycle events and locked ballot hashes in a persistent SQLite ledger; it enforces legal job-state transitions, validates/locks ballot imports, finalizes tasks and produces per-task reports, but does not call an AI provider.
+- `scripts/team_runner.py`: stores tasks, jobs, full responses, lifecycle events and locked ballot hashes in a persistent SQLite ledger; it enforces legal job-state transitions, validates/locks ballot imports, finalizes tasks and produces per-task reports.
+- `scripts/groq_agent.py`: optional, explicitly gated Groq Free-plan adapter using GPT-OSS-120B and built-in browser search; requires a user-supplied environment key and explicit free-tier acknowledgement, and does not run unless invoked.
 - `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records from a campaign manifest; it does not dispatch jobs or run agents.
 - `tests/`: regression tests for configuration, vote aggregation, and job-batch generation.
 - `docs/agent-voting.md`: ballot format, aggregation and Google-ranking opportunity requirements.
@@ -52,3 +53,8 @@ The same logical research roster can receive a new versioned question repeatedly
 ## Security
 
 Never commit API keys, passwords, private customer data, ad-network credentials, or production environment files. See [SECURITY.md](SECURITY.md).
+
+
+## Optional free-tier agent adapter
+
+The Groq adapter is opt-in and is not active by default. It requires a Groq API key stored only in the `GROQ_API_KEY` environment variable and `GROQ_FREE_TIER_ACK=YES` after the account owner verifies that the account is still on the Free plan. It applies conservative local limits of 8 requests/minute and 90 requests/UTC day. Never upgrade or add billing to bypass those caps without separate approval. Groq browser search is Exa-powered; it does not establish Google's exact organic top-ten results. Final Google SERP checks remain a separate evidence gate. See [the provider and ledger guide](docs/persistent-research-team.md).
