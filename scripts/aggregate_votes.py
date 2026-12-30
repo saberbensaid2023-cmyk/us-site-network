@@ -169,6 +169,19 @@ def validate_evidence_approval(ballots: list[dict], approval: dict) -> list[str]
         checks = source.get("review_checks", {})
         if not isinstance(checks, dict):
             continue
+        if not isinstance(source.get("reviewer"), str) or not source["reviewer"].strip():
+            continue
+        if not isinstance(source.get("review_rationale"), str) or len(source["review_rationale"].strip()) < 20:
+            continue
+        try:
+            reviewed_on = date.fromisoformat(source.get("reviewed_on", ""))
+            if reviewed_on > date.today():
+                continue
+        except (TypeError, ValueError):
+            continue
+        source_url = source.get("url")
+        if not isinstance(source_url, str) or not _valid_http_url(source_url):
+            continue
         required = ("page_reachable_and_correct_destination", "page_content_supports_each_linked_claim", "publication_or_data_date_checked",
                     "us_market_relevance_confirmed", "source_type_confirmed")
         if any(checks.get(key) != "pass" for key in required):
@@ -178,7 +191,7 @@ def validate_evidence_approval(ballots: list[dict], approval: dict) -> list[str]
         for citation in source.get("citations", []):
             if isinstance(citation, dict) and citation.get("claim_review_status") == "approved" and citation.get("us_market_relevance_status") == "pass":
                 approved.add((citation.get("agent_id"), citation.get("project_id"),
-                              normalize_evidence_url(source.get("url", "")), citation.get("claim")))
+                              normalize_evidence_url(source_url), citation.get("claim")))
     for ballot in ballots:
         for nomination in ballot.get("nominations", []):
             for record in nomination.get("evidence", []):
