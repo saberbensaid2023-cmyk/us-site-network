@@ -57,7 +57,7 @@
   comparisonCategories.forEach(category=>{
     const row=document.createElement("tr"), heading=document.createElement("th");heading.scope="row";heading.textContent=category.label;row.appendChild(heading);
     ["a","b"].forEach(side=>{
-      const cell=document.createElement("td"),status=document.createElement("select");
+      const cell=document.createElement("td"),status=document.createElement("select");cell.dataset.label=side==="a"?"Quote A":"Quote B";
       status.id="item-"+side+"-"+category.id+"-status";status.setAttribute("aria-label",category.label+" status in quote "+side.toUpperCase());
       statusOptions.forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;status.appendChild(option);});
       const amount=document.createElement("input");amount.id="item-"+side+"-"+category.id+"-amount";amount.type="number";amount.min="0";amount.max="100000000";amount.step="0.01";amount.placeholder="Separate $";amount.setAttribute("aria-label",category.label+" separately listed amount in quote "+side.toUpperCase());
