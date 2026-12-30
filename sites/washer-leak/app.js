@@ -165,8 +165,13 @@
       const timingStep = steps[1];
       const progress = root.document.createElement("div");
       progress.className = "diagnostic-progress";
-      progress.setAttribute("aria-live", "polite");
-      progress.innerHTML = '<div class="progress-copy"><strong>Step 1 of 2</strong><span>First, tell us where you noticed water.</span></div><div class="progress-track"><span></span></div>';
+      progress.setAttribute("role", "progressbar");
+      progress.setAttribute("aria-label", "Diagnostic progress");
+      progress.setAttribute("aria-valuemin", "1");
+      progress.setAttribute("aria-valuemax", "2");
+      progress.setAttribute("aria-valuenow", "1");
+      progress.setAttribute("aria-valuetext", "Step 1 of 2");
+      progress.innerHTML = '<div class="progress-copy"><strong>Step 1 of 2</strong><span>First, tell us where you noticed water.</span></div><div class="progress-track" aria-hidden="true"><span></span></div>';
       form.insertBefore(progress, form.firstChild);
       const stepControls = root.document.createElement("div");
       stepControls.className = "step-controls";
@@ -174,11 +179,13 @@
       backButton.type = "button";
       backButton.className = "step-back";
       backButton.textContent = "Back";
+      backButton.setAttribute("aria-controls", "location-step");
       backButton.hidden = true;
       const nextButton = root.document.createElement("button");
       nextButton.type = "button";
       nextButton.className = "diagnose-button step-next";
       nextButton.textContent = "Continue to timing →";
+      nextButton.setAttribute("aria-controls", "timing-step");
       nextButton.disabled = true;
       stepControls.append(backButton, nextButton);
       form.insertBefore(stepControls, timingStep);
@@ -191,6 +198,8 @@
         progress.querySelector(".progress-copy strong").textContent = first ? "Step 1 of 2" : "Step 2 of 2";
         progress.querySelector(".progress-copy span").textContent = first ? "First, tell us where you noticed water." : "Now, when does the leak happen?";
         progress.querySelector(".progress-track span").style.width = first ? "50%" : "100%";
+        progress.setAttribute("aria-valuenow", first ? "1" : "2");
+        progress.setAttribute("aria-valuetext", first ? "Step 1 of 2" : "Step 2 of 2");
         backButton.hidden = first;
         nextButton.hidden = !first;
         submitButton.hidden = first;
@@ -277,6 +286,11 @@
           }
           reportStatus.textContent = "";
           result.hidden = false;
+          const resultTitle = root.document.getElementById("result-title");
+          if (resultTitle) {
+            resultTitle.setAttribute("tabindex", "-1");
+            resultTitle.focus();
+          }
           result.scrollIntoView({ behavior: "smooth", block: "start" });
         } catch (error) {
           root.document.getElementById("result-title").textContent = "Please answer both questions.";
@@ -288,6 +302,8 @@
         result.hidden = true;
         nextButton.disabled = true;
         showStep(1);
+        const firstLegend = locationStep.querySelector("legend");
+        if (firstLegend) firstLegend.focus();
         form.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
