@@ -206,3 +206,38 @@ Sources: https://callbridgeusa.com/terms-and-conditions ; https://callbridgeusa.
 3. Keep Lead Hole as the washer-specific alternative, but its advertiser-payment dependency remains a meaningful publisher risk.
 4. Do not build revenue forecasts using $30, $50 or any other advertised maximum. Until partner terms and actual call data exist, use the Lead Smart $7.36 appliance-repair median only as a rough scenario benchmark, with an explicit caveat that our own traffic, buyer ZIP coverage and approval may produce zero revenue.
 5. No applications, agreements, paid services, phone numbers or affiliate CTAs have been activated. No partner has approved this site.
+
+
+### Additional publisher-network screening — 30 December 2026
+
+#### Polyares — new high-priority candidate to qualify
+
+- Its official publisher page explicitly lists Appliance Repair among 20 high-competition home-service categories and says it supports content sites, directories and other publisher traffic. It offers a tracked number per campaign/placement/page, live billable status, call duration/disposition, recording and activity logs, plus a dispute process.
+- A call is billable when it connects beyond the category duration threshold and the caller is a homeowner or decision-maker with a real service need in a covered category and area. Wrong category, out-of-area, duplicate, early hang-up and existing-customer calls are not billable.
+- The actual rates are dynamic by category, state/metro, ZIP, competition and timing. Polyares says category rates are provided in writing after publisher review; payment frequency, net terms, methods and minimum threshold are in the publisher agreement before signing.
+- This is a strong structural fit for an editorial SEO site, but it does not publicly establish washer-specific rates, whether a new site with no traffic is accepted, or whether payment is unaffected by a caller declining a quote/no appointment. Ask for the appliance-repair rate card and written qualification/payment terms before any integration.
+- Official page: https://www.polyares.com/pay-per-call-affiliate-program
+
+#### Advertising Results, Inc. — new candidate, but payout claim needs verification
+
+- Its official site confirms a publisher/affiliate program, cost-per-call model and unique trackable phone numbers. It invites publishers to apply.
+- OfferVault lists an Appliance Repair inbound-call revenue-share offer categorized as SEO with an advertised 80% payout. This is a directory listing, not an official publisher rate card or signed agreement. The 80% basis (80% of what amount, after which deductions, and for which call dispositions) is not explained publicly; do not model it as 80% of a customer's repair bill or 80% of a fixed call price.
+- The offer is broad appliance repair; explicit washer leak coverage, accepted new-site SEO traffic, duration/intent/geography rules, call recordings, payment schedule and treatment of unbooked calls remain unverified.
+- Official site: https://advertisingresults.com/ ; offer listing: https://www.offervault.com/offer/971596594d46b14540b4c5c2716974e9/appliance-repair-or-inbound-calls-or-revshare
+
+#### ResultCalls — exclude from the initial shortlist despite attractive publisher headline
+
+- Its official page lists Appliance Repair as a vertical and promotes free signup, call tracking and rapid payment. However, its FAQ defines its publisher program primarily for agencies and call networks selling overflow/excess call inventory, distinguishing that from affiliates who promote campaigns to generate calls.
+- The official page therefore does not establish that a small editorial SEO site can join as a campaign-promoting affiliate. The public directory offer record also contains a mismatch: appliance-repair offer title, but plumbing-only qualification text. Do not rely on the $20–$45 directory payout or integrate this network unless it confirms the correct campaign and accepts our exact model in writing.
+- Official publisher page: https://resultcalls.com/publishers ; example directory listing with conflicting qualification copy: https://offervault.com/offer/4d09b7d62266717d75e747f8e206f667/appliance-repair-calls-nationwide-24-7-dollar15-dollar35
+
+#### Updated order for written pre-approval questions
+
+1. Lead Smart: specific Washing Machine Repair revenue-share campaign; verify the variable payout calculation, SEO eligibility for a new low-traffic content site, ZIP coverage, and whether a valid call pays without a booking or completed repair.
+2. Polyares: appliance-repair category rates in writing, content-site acceptance, new-publisher eligibility, call duration and intent rules, dispute access, payment threshold/net terms, and no-booking treatment.
+3. Advertising Results: clarify the 80% revenue-share denominator and deductions; confirm washer coverage, SEO eligibility, qualification rules and publisher payment schedule.
+4. Lead Hole: retain as explicit washer/dryer campaign alternative, but disclose the advertiser-payment dependency as a material risk.
+5. Ray Advertising and Service Direct: retain as secondary comparisons pending campaign-level details.
+6. ResultCalls: exclude for now because its publisher model appears designed for existing call inventory/overflow rather than an early-stage content publisher.
+
+No applications have been submitted, no accounts created, no terms accepted, and no tracking numbers or CTAs activated. These are research findings only.
