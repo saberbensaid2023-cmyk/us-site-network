@@ -77,7 +77,7 @@ class VoteAggregationTests(unittest.TestCase):
     def test_final_ranking_refuses_to_run_without_approved_evidence(self):
         item = ballot("a", "project-x")
         with self.assertRaisesRegex(ValueError, "approved evidence review is required"):
-            aggregate_for_test([item])
+            MODULE.aggregate([item])
 
     def test_final_ranking_rejects_review_for_different_claim_or_agent(self):
         item = ballot("a", "project-x")
