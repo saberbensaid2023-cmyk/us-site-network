@@ -70,7 +70,7 @@ def aggregate_for_test(ballots):
                         "claim": record["claim"],
                         "evidence_role": record["evidence_role"],
                         "collection_method": record["collection_method"],
-                        **{key: record[key] for key in ("serp_query", "serp_position", "serp_country", "serp_language", "serp_observed_on") if key in record},
+                        **{key: record[key] for key in ("serp_query", "serp_position", "serp_country", "serp_language", "serp_observed_on", "serp_capture_url") if key in record},
                         "claim_review_status": "approved",
                         "us_market_relevance_status": "pass",
                     }],
@@ -110,6 +110,7 @@ class VoteAggregationTests(unittest.TestCase):
             serp_country="US",
             serp_language="en-US",
             serp_observed_on="2026-12-30",
+            serp_capture_url="https://evidence.example/captures/query-2026-12-30.png",
         )]
         self.assertEqual(MODULE.validate_ballots([item]), [])
         report = REVIEW.build_review_queue([item], date(2026, 12, 30))
@@ -130,6 +131,7 @@ class VoteAggregationTests(unittest.TestCase):
             serp_country="UK",
             serp_language="en-GB",
             serp_observed_on="2026-12-30",
+            serp_capture_url="https://evidence.example/captures/query-2026-12-30.png",
         )]
         errors = MODULE.validate_ballots([item])
         self.assertTrue(any("observed manual Google check" in error for error in errors))
