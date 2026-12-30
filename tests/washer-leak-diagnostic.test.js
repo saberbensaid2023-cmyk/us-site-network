@@ -76,3 +76,13 @@ test("home diagnostic progressively reveals one question at a time", () => {
   assert.match(script, /showStep\(1\)/);
   assert.match(html, /id="diagnostic-form"/);
 });
+
+test("diagnostic provides a technician-ready observation summary", () => {
+  const script = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/app.js"), "utf8");
+  assert.match(script, /Copy summary for a technician/);
+  assert.match(script, /First noticed:/);
+  assert.match(script, /Timing:/);
+  assert.match(script, /not a confirmed diagnosis or parts recommendation/);
+  assert.match(script, /navigator\.clipboard\.writeText/);
+  assert.match(script, /Clipboard is unavailable|Copy is unavailable/);
+});
