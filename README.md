@@ -24,6 +24,7 @@ This repository is the foundation, not a production platform. The first niche is
 - `research/`: niche validation, independent-agent task template, execution plan, ballot protocol and synthetic-only example.
 - `schemas/agent-job.schema.json` and `schemas/campaign-manifest.schema.json`: contracts for auditable queued research jobs and campaigns.
 - `scripts/aggregate_votes.py`: validates and aggregates ballots; it does not call an AI provider.
+- `scripts/register_serp_capture.py`: registers manually captured Google results in a private local archive and returns a SHA-256 manifest; it does not scrape or upload screenshots.
 - `config/research-team.json`: persistent logical research roster with stable seat IDs and a 20-seat pilot default.
 - `schemas/research-task.schema.json`, `schemas/research-team.schema.json` and `schemas/agent-response.schema.json`: contracts for repeatable questions, the persistent team, and each agent's research-notes-plus-ballot response.
 - `scripts/create_team_task.py`: prepares a fresh task batch using the same stable agent-seat IDs; it does not dispatch jobs or run agents.
@@ -32,6 +33,7 @@ This repository is the foundation, not a production platform. The first niche is
 - `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records from a campaign manifest; it does not dispatch jobs or run agents.
 - `tests/`: regression tests for configuration, vote aggregation, and job-batch generation.
 - `docs/agent-voting.md`: ballot format, aggregation and Google-ranking opportunity requirements.
+- `docs/google-serp-capture-workflow.md`: human-operated Google SERP capture, private storage, and hash-verification procedure.
 - `docs/job-batch-generation.md`: how to prepare a one-off job batch without executing it.
 - `docs/persistent-research-team.md`: how one reusable team receives many separate tasks and records results in the local ledger.
 - `research/reusable-task.example.json`: example task definition; it is not an executed campaign.
