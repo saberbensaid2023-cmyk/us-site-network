@@ -1,5 +1,6 @@
 """Tests for repeatable tasks on a stable research-team roster."""
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,5 +63,4 @@ class PersistentTeamTaskTests(unittest.TestCase):
             self.assertIsInstance(json.loads(path.read_text()), dict)
 
 if __name__ == "__main__":
-    import json
     unittest.main()
