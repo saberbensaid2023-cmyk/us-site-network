@@ -13,10 +13,11 @@ Once genuine agent ballots have been locked and validated, create a manageable m
 ```bash
 python scripts/build_serp_capture_queue.py build/locked-ballots.json \\
   --limit 50 \\
+  --max-per-project 5 \\
   --output build/google-serp-pilot-queue.json
 ```
 
-The builder deduplicates query spelling/case/whitespace and prioritizes queries seen across more distinct agent IDs, then median rankability score and nomination rank. It records the associated agents and project IDs so the reviewer can deliberately sample across projects rather than inspect only one niche. This is a worklist heuristic, not a vote count, demand estimate, observed rank, or proof of independence. Do not generate a real queue from synthetic example ballots.
+The builder deduplicates query spelling/case/whitespace and prioritizes queries seen across more distinct agent IDs, then median rankability score and nomination rank. It records the associated agents and project IDs, and caps selected queries per project (five by default) so one popular nomination cannot consume the entire pilot. Adjust the cap only when there is a reason to allocate more SERP review to a project. This is a worklist heuristic, not a vote count, demand estimate, observed rank, or proof of independence. Do not generate a real queue from synthetic example ballots.
 
 ## 2. Capture the actual results page
 
