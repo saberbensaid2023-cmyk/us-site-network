@@ -38,6 +38,18 @@ class VoteAggregationTests(unittest.TestCase):
         self.assertEqual(row["median_weighted_score"], 70)
         self.assertEqual(row["unique_evidence_urls"], 1)
 
+    def test_ballot_must_be_an_object(self):
+        self.assertTrue(any("ballot must be an object" in error for error in MODULE.validate_ballots(["not-a-ballot"])))
+
+    def test_weight_dimensions_total_100(self):
+        self.assertEqual(sum(MODULE.WEIGHTS.values()), 100)
+
+    def test_all_research_schemas_are_valid_json(self):
+        root = Path(__file__).resolve().parents[1]
+        for path in [root / "research/agent-ballot.schema.json", root / "schemas/agent-job.schema.json", root / "schemas/campaign-manifest.schema.json"]:
+            with self.subTest(path=path.name):
+                self.assertIsInstance(json.loads(path.read_text(encoding="utf-8")), dict)
+
     def test_duplicate_agent_is_rejected(self):
         errors = MODULE.validate_ballots([ballot("same", "x"), ballot("same", "y")])
         self.assertTrue(any("duplicate agent_id" in error for error in errors))
