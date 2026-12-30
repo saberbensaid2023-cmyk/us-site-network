@@ -119,12 +119,16 @@ def build_report(db_path: Path, task_id: str) -> dict:
             x["top_three_share_pct"], x["median_weighted_score"],
         ), reverse=True)
         attempted = sum(n for status, n in job_counts.items() if status != "planned")
+        terminal_statuses = {"validated", "rejected", "timed_out", "failed", "cancelled"}
+        unfinished = {status: count for status, count in job_counts.items() if status not in terminal_statuses}
         return {
             "task_id": task_id,
             "task_status": task["status"],
             "target_agents": manifest["target_agents"],
             "attempted_jobs": attempted,
             "job_status_counts": job_counts,
+            "all_jobs_terminal": not unfinished,
+            "unfinished_job_status_counts": unfinished,
             "valid_locked_ballots": total,
             "vote_denominator": total,
             "unique_exact_project_ids": len(ranked),
