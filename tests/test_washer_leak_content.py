@@ -77,6 +77,14 @@ class WasherLeakContentTests(unittest.TestCase):
             titles.append(title)
         self.assertEqual(len(titles), len(set(titles)))
 
+    def test_every_article_has_consistent_navigation_to_site_sections(self):
+        for filename in ARTICLES:
+            html = (SITE / filename).read_text(encoding="utf-8")
+            self.assertIn('href="./index.html"', html, filename)
+            self.assertIn('<nav class="article-nav" aria-label="Main navigation">', html, filename)
+            for href in ('./index.html#guides', './faq.html', './about.html'):
+                self.assertIn(f'href="{href}"', html, filename)
+
     def test_internal_article_links_resolve(self):
         for path in [SITE / "index.html", SITE / "faq.html", SITE / "about.html"] + [SITE / name for name in ARTICLES]:
             parser = self.parse(path)
