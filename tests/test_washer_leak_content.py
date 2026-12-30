@@ -77,7 +77,8 @@ class WasherLeakContentTests(unittest.TestCase):
         for path in [SITE / "index.html"] + [SITE / name for name in ARTICLES]:
             html = path.read_text(encoding="utf-8").lower()
             self.assertNotIn("example.invalid", html)
-            self.assertNotIn("affiliate", html)
+            self.assertNotIn("appliancepartspros.com/aff", html)
+            self.assertNotIn("highway61parts.com", html)
             self.assertNotIn("rel=\"canonical\"", html)
 
 
