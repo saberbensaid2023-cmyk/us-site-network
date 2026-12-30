@@ -21,7 +21,10 @@ This repository is the foundation, not a production platform. The first niche is
 - `sites/`: registry of independently managed sites.
 - `schemas/`: machine-readable configuration contracts.
 - `docs/`: architecture, roadmap, and release gates.
-- `research/`: niche validation and evidence log.
+- `research/`: niche validation, evidence log, agent ballot schema and synthetic example.
+- `scripts/aggregate_votes.py`: validates and aggregates locked independent-agent ballots.
+- `tests/`: regression tests for configuration and vote aggregation.
+- `docs/agent-voting.md`: ballot format and aggregation instructions.
 - `admin-prototype/`: static concept only; not connected to production services.
 
 ## Start here
