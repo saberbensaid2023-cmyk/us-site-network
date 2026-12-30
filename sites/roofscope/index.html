@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Plan a roof replacement, estimate roof squares from your measurements, and check a contractor quote with transparent assumptions.">
   <title>RoofScope — Roof Replacement Planner & Quote Checker</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css">\n  <script src="quote-comparison.js" defer></script>
   <script src="calculator.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -45,6 +45,20 @@
         <p class="disclaimer">This is a planning estimate, not a roof inspection, material order, contractor bid, or guarantee. Valleys, dormers, hips, overhangs, multiple layers and local code requirements can change quantities and costs.</p>
       </section>
     </section>
+    <section class="quote-tool" id="compare-quotes" aria-labelledby="quote-title">
+<div class="section-heading"><p class="eyebrow">Compare contractor bids</p><h2 id="quote-title">Compare two roofing quotes side by side</h2><p>Enter the total and mark what each quote says about the same work. This tool highlights differences and unclear items; it does not rate contractors or decide which price is fair.</p></div>
+<div class="quote-input-grid">
+<label>First contractor / quote name<input id="quote-a-name" type="text" maxlength="80" value="Quote A" required></label>
+<label>First quote total <span class="unit">USD</span><input id="quote-a-total" type="number" min="0" max="100000000" step="0.01" placeholder="e.g. 14500" required></label>
+<label>Second contractor / quote name<input id="quote-b-name" type="text" maxlength="80" value="Quote B" required></label>
+<label>Second quote total <span class="unit">USD</span><input id="quote-b-total" type="number" min="0" max="100000000" step="0.01" placeholder="e.g. 16200" required></label>
+</div>
+<p class="comparison-hint">For each item, choose included, excluded, unclear, or not applicable. Add an amount only when the quote lists it separately.</p>
+<div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">Work item</th><th scope="col">Quote A</th><th scope="col">Quote B</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
+<button id="compare-button" type="button">Compare these quotes</button>
+<section id="comparison-results" class="comparison-results" aria-live="polite" hidden></section>
+<p class="disclaimer">A blank or unclear item is not proof that work is excluded. Ask the contractor to confirm the scope in writing. Compare like-for-like materials, quantities, warranties and payment terms before deciding.</p>
+</section>
     <section class="explain-section" id="how-it-works">
       <p class="eyebrow">Know what the numbers mean</p><h2>Three transparent steps</h2>
       <div class="steps"><article><b>01</b><h3>Convert footprint to roof surface</h3><p>The pitch multiplier is calculated from the rise/run geometry you enter.</p></article><article><b>02</b><h3>Add a waste allowance</h3><p>The allowance is visible and editable, so you can compare scenarios rather than trust a hidden default.</p></article><article><b>03</b><h3>Review a quote</h3><p>If you enter a quote total, the tool calculates the implied total per roofing square. It does not claim the quote is fair or unfair without local, current evidence.</p></article></div>

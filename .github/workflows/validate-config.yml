@@ -28,5 +28,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test RoofScope calculation engine
-        run: node --test tests/roofscope-calculator.test.js
+      - name: Test RoofScope calculation engines
+        run: node --test tests/roofscope-calculator.test.js tests/roofscope-quote-comparison.test.js
