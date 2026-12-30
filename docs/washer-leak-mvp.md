@@ -71,6 +71,15 @@ Search-result review also found broad content from Maytag, Sears PartsDirect, ma
 
 The opportunity is not "no competitors." The hypothesis is that a neutral, highly focused, observable-symptom-first experience can be easier to use than manufacturer support pages, service-company lead pages, and broad repair catalogs. This is not yet validated by Google top-10 captures or keyword-volume data.
 
+## Qualitative customer-problem evidence
+
+Public owner discussions show concrete cases worth addressing, but forum posts are anecdotal and cannot establish search volume:
+- A December 17, 2026 Reddit thread about a newly installed LG washer leaking from its detergent drawer attracted substantial discussion. Replies raised detergent suds, dispenser insert/assembly, and possible warranty/service paths: https://www.reddit.com/r/Appliances/comments/1ynh03z/new_washing_machine_leaking_from_detergent_drawer/
+- Another owner described intermittent water collecting beneath a washer despite visible supply and drain connections appearing dry; replies discussed water tracking along hidden hoses and intermittent leaks: https://www.reddit.com/r/appliancerepair/comments/1jngkds
+- A separate owner reported a slow detergent-drawer leak that eventually appeared at a lower cabinet seam, illustrating why the puddle location may not reveal the original source: https://www.reddit.com/r/Appliances/comments/1pzxfuj
+
+Product implication: pages should distinguish where water first escapes from where it eventually pools, and should cover newly installed machines, detergent dosing, dispenser inserts, and warranty-safe next steps. Do not copy forum repair instructions or present unverified user guesses as facts.
+
 ## Initial query map (intent hypotheses; volume not yet verified)
 
 | Query cluster | Primary page | Search intent |
