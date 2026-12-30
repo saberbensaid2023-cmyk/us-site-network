@@ -1,0 +1,37 @@
+name: Washer Leak Help browser and accessibility audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sites/washer-leak/**"
+      - "tests/washer-leak-browser.test.cjs"
+      - ".github/workflows/washer-leak-browser.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser audit tools
+        run: npm install --prefix /tmp/washer-audit --no-save playwright@1.58.2 axe-core@4.10.3
+      - name: Install Chromium
+        run: /tmp/washer-audit/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test real mobile and desktop browser flows
+        env:
+          NODE_PATH: /tmp/washer-audit/node_modules
+        run: node tests/washer-leak-browser.test.cjs
