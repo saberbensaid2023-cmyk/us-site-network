@@ -33,3 +33,6 @@ One-time setup:
 The workflow uses one request per minute and a 2,000-token completion cap. The run is expected to take at least about 20 minutes. It records only genuine provider executions and validated ballots; failed seats remain failures and do not enter the vote denominator. The artifact and workflow summary are published only after the blind phase is closed. The vote report is provisional: it counts exact project IDs and does not replace semantic deduplication, manual Google-US SERP captures, or human evidence approval.
 
 No workflow is automatically dispatched by a commit. No paid TinyFish wallet calls, Groq Developer billing, or auto-reload are used by this workflow.
+
+
+**Public-repository visibility warning:** this repository is currently public. Anyone with read access can download workflow artifacts. The pilot archive contains locked ballots and research notes, and it is uploaded only after the blind phase is closed, but it will still be publicly downloadable for seven days. Do not trigger the workflow if you want those materials kept confidential; in that case, first use a private repository or replace the archive step with encrypted storage.
