@@ -72,3 +72,12 @@ python scripts/build_evidence_review.py ballots.json --output build/evidence-rev
 The queue groups normalized URLs to reduce duplicate review work, but preserves every agent/project/claim citation separately. It flags old or future access dates and creates explicit pending checks for page reachability, claim support, publication/data dates, US-market relevance, source classification, and any claimed Google SERP observation.
 
 This command does not fetch websites and does not mark evidence verified. A reviewer must inspect the source and each linked claim, then record a decision. A stale access date is a review prompt, not proof that the underlying data is stale. Never use a pending queue as verified evidence.
+
+
+Only after a reviewer edits the queue should it be finalized:
+
+```bash
+python scripts/finalize_evidence_review.py build/evidence-review-reviewed.json --output build/evidence-approved.json
+```
+
+The finalizer fails closed unless each source has an identified reviewer, review date and rationale; required source checks pass; every linked claim is approved individually; US relevance is confirmed; and any claimed Google SERP observation is either verified or explicitly marked not applicable. A pending or rejected item blocks finalization. This gate records human review decisions; it does not automate or guarantee their correctness.
