@@ -77,7 +77,7 @@ class VoteAggregationTests(unittest.TestCase):
     def test_final_ranking_refuses_to_run_without_approved_evidence(self):
         item = ballot("a", "project-x")
         with self.assertRaisesRegex(ValueError, "approved evidence review is required"):
-            MODULE.aggregate([item])
+            aggregate_for_test([item])
 
     def test_final_ranking_rejects_review_for_different_claim_or_agent(self):
         item = ballot("a", "project-x")
@@ -108,7 +108,7 @@ class VoteAggregationTests(unittest.TestCase):
         self.assertIn("unapproved or unmatched evidence claim", errors[0])
 
     def test_exact_project_share_and_score(self):
-        report = MODULE.aggregate([ballot("a", "project-x"), ballot("b", "project-x", 6)])
+        report = aggregate_for_test([ballot("a", "project-x"), ballot("b", "project-x", 6)])
         row = report["ranked_projects"][0]
         self.assertEqual(row["first_choice_share_pct"], 100)
         self.assertEqual(row["median_weighted_score"], 70)
@@ -167,7 +167,7 @@ class VoteAggregationTests(unittest.TestCase):
             nomination["top3_probability_low_pct"] = max(0, nomination["top3_probability_pct"] - 5)
             nomination["top3_probability_high_pct"] = min(100, nomination["top3_probability_pct"] + 5)
             item["nominations"].append(nomination)
-        report = MODULE.aggregate([item])
+        report = aggregate_for_test([item])
         self.assertEqual(report["unique_projects"], 10)
         self.assertEqual(report["ranked_projects"][0]["project_id"], "project-0")
         self.assertEqual(report["ranked_projects"][0]["median_agent_rank"], 1)
@@ -185,7 +185,7 @@ class VoteAggregationTests(unittest.TestCase):
         self.assertTrue(any("demand" in error for error in MODULE.validate_ballots([item])))
 
     def test_google_ranking_probability_is_aggregated(self):
-        report = MODULE.aggregate([ballot("a", "project-x"), ballot("b", "project-x")])
+        report = aggregate_for_test([ballot("a", "project-x"), ballot("b", "project-x")])
         row = report["ranked_projects"][0]
         self.assertEqual(row["median_top10_probability_pct"], 65)
         self.assertEqual(row["median_top3_probability_pct"], 20)
@@ -208,7 +208,7 @@ class VoteAggregationTests(unittest.TestCase):
         second = ballot("b", "project-x")
         first["nominations"][0]["evidence"] = [evidence_record("https://Example.com/report?utm_source=agent#section")]
         second["nominations"][0]["evidence"] = [evidence_record("https://example.com/report")]
-        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        row = aggregate_for_test([first, second])["ranked_projects"][0]
         self.assertEqual(row["unique_evidence_urls"], 1)
         self.assertEqual(row["unique_evidence_domains"], 1)
         self.assertEqual(row["reused_evidence_urls"], 1)
@@ -219,7 +219,7 @@ class VoteAggregationTests(unittest.TestCase):
         second = ballot("b", "project-x")
         first["nominations"][0]["evidence"] = [evidence_record("https://Example.com/shared?utm_source=one#part")]
         second["nominations"][0]["evidence"] = [evidence_record("https://example.com/shared")]
-        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        row = aggregate_for_test([first, second])["ranked_projects"][0]
         self.assertEqual(row["shared_evidence_url_count"], 1)
         self.assertEqual(row["max_agent_share_on_one_url_pct"], 100.0)
         self.assertEqual(row["shared_evidence_url_details"][0]["agents"], ["a", "b"])
@@ -229,7 +229,7 @@ class VoteAggregationTests(unittest.TestCase):
         second = ballot("b", "project-x")
         first["nominations"][0]["evidence"] = [evidence_record("https://one.example/report")]
         second["nominations"][0]["evidence"] = [evidence_record("https://two.example/report")]
-        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        row = aggregate_for_test([first, second])["ranked_projects"][0]
         self.assertEqual(row["shared_evidence_url_count"], 0)
         self.assertEqual(row["shared_evidence_url_details"], [])
 
@@ -242,7 +242,7 @@ class VoteAggregationTests(unittest.TestCase):
         ]
         second["nominations"][0]["evidence"] = [evidence_record("https://shared.example/report")]
         third["nominations"][0]["evidence"] = [evidence_record("https://unique-c.example/report")]
-        row = MODULE.aggregate([first, second, third])["ranked_projects"][0]
+        row = aggregate_for_test([first, second, third])["ranked_projects"][0]
         self.assertEqual(row["total_evidence_citations"], 4)
         self.assertEqual(row["unique_evidence_urls"], 3)
         self.assertEqual(row["evidence_url_duplicate_citation_rate_pct"], 25.0)
@@ -267,7 +267,7 @@ class VoteAggregationTests(unittest.TestCase):
         second = ballot("b", "project-x")
         first["nominations"][0]["evidence"] = [evidence_record("https://source-one.example/report")]
         second["nominations"][0]["evidence"] = [evidence_record("https://source-one.example/another-report")]
-        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        row = aggregate_for_test([first, second])["ranked_projects"][0]
         self.assertEqual(row["shared_evidence_domains"], 1)
         self.assertEqual(row["single_agent_evidence_domains"], 0)
         self.assertEqual(row["max_agent_share_on_one_domain_pct"], 100.0)
@@ -277,7 +277,7 @@ class VoteAggregationTests(unittest.TestCase):
         second = ballot("b", "project-x")
         first["nominations"][0]["evidence"] = [evidence_record("https://source-one.example/report")]
         second["nominations"][0]["evidence"] = [evidence_record("https://source-two.example/report")]
-        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        row = aggregate_for_test([first, second])["ranked_projects"][0]
         self.assertEqual(row["shared_evidence_domains"], 0)
         self.assertEqual(row["single_agent_evidence_domains"], 2)
         self.assertEqual(row["max_agent_share_on_one_domain_pct"], 50.0)
@@ -288,7 +288,7 @@ class VoteAggregationTests(unittest.TestCase):
             {**ballot("b", "y")["nominations"][0]},
             {**ballot("b", "x")["nominations"][0]},
         ]}
-        report = MODULE.aggregate([first, second])
+        report = aggregate_for_test([first, second])
         row = next(item for item in report["ranked_projects"] if item["project_id"] == "x")
         self.assertEqual(row["first_choice_votes"], 1)
         self.assertEqual(row["top_three_votes"], 2)
