@@ -113,7 +113,8 @@ def aggregate(ballots: list[dict]) -> dict:
         for rank, nomination in enumerate(ballot["nominations"], start=1):
             item = projects[nomination["project_id"]]
             item["project_id"] = nomination["project_id"]
-            item["top_three"].add(agent_id)
+            if rank <= 3:
+                item["top_three"].add(agent_id)
             if rank == 1:
                 item["nominators"].add(agent_id)
             scores = nomination["scores"]
@@ -136,7 +137,7 @@ def aggregate(ballots: list[dict]) -> dict:
             "median_weighted_score": round(statistics.median(item["scores"]), 2),
             "median_top10_probability_pct": round(statistics.median(item["top10_probabilities"]), 2),
             "median_top3_probability_pct": round(statistics.median(item["top3_probabilities"]), 2),
-            "median_agent_rank": round(statistics.median(item["rank_positions"]), 2),\n            "median_top10_probability_pct": round(statistics.median(item["top10_probabilities"]), 2),\n            "median_top3_probability_pct": round(statistics.median(item["top3_probabilities"]), 2),\n            "median_agent_rank": round(statistics.median(item["rank_positions"]), 2),
+            "median_agent_rank": round(statistics.median(item["rank_positions"]), 2),
             "ballots_scored": len(item["scores"]),
             "confidence": dict(item["confidence"]),
             "unique_evidence_urls": len(item["evidence_urls"]),
