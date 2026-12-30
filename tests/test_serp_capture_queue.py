@@ -70,7 +70,7 @@ class SerpCaptureQueueTests(unittest.TestCase):
             ["same target query", "SAME TARGET QUERY", " same   target query "],
             rankability=9,
         )
-        other_agent = make_ballot("agent-b", "project-b", ["same target query"], rankability=5)
+        other_agent = make_ballot("agent-b", "project-b", ["same target query", "another query b", "third query b"], rankability=5)
         result = MODULE.build_serp_queue([one_agent, other_agent])
         row = result["queries"][0]
         self.assertEqual(row["agent_count"], 2)
