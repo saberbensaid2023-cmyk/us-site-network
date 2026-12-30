@@ -4,6 +4,10 @@
 
 The repository currently contains a ballot contract and deterministic aggregation code. It does **not** contain a live agent runner, queue, provider credentials, or completed independent agent executions. Synthetic ballots are test fixtures only. No agent count or vote result may be claimed without immutable run logs and validated ballots.
 
+## Persistent team and recurring tasks
+
+The team registry is long-lived; tasks are short-lived, versioned assignments. Stable logical seat IDs recur across task runs, while job IDs, prompts, ballots, outcomes and aggregates are unique to each task. Earlier ballot contents and interim vote totals remain hidden from later tasks. A task may receive prior-task summaries only when explicitly configured. Stable seat IDs are not evidence of persistent model memory or provider-level independence.
+
 ## Execution architecture
 
 Use a provider-neutral control plane with these components:
