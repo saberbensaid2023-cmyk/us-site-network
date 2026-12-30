@@ -53,10 +53,10 @@
 <label>First quote total <span class="unit">USD</span><input id="quote-a-total" type="number" min="0" max="100000000" step="0.01" placeholder="e.g. 14500" required></label>
 <label>Second contractor / quote name<input id="quote-b-name" type="text" maxlength="80" value="Quote B" required></label>
 <label>Second quote total <span class="unit">USD</span><input id="quote-b-total" type="number" min="0" max="100000000" step="0.01" placeholder="e.g. 16200" required></label>
-<label>First quote roof quantity <span class="unit">roofing squares · optional</span><input id="quote-a-squares" type="number" min="0.01" max="1000000" step="0.01" placeholder="Use calculator result"></label>
-<label>Second quote roof quantity <span class="unit">roofing squares · optional</span><input id="quote-b-squares" type="number" min="0.01" max="1000000" step="0.01" placeholder="Use calculator result"></label>
+<label>First quote roof quantity <span class="unit">roofing squares · optional</span><input id="quote-a-squares" type="number" min="0.01" max="1000000" step="0.01" placeholder="Use calculator result"><small>Enter the quantity stated in this contractor's quote. Confirm whether it includes waste.</small></label>
+<label>Second quote roof quantity <span class="unit">roofing squares · optional</span><input id="quote-b-squares" type="number" min="0.01" max="1000000" step="0.01" placeholder="Use calculator result"><small>Enter the quantity stated in this contractor's quote. Confirm whether it includes waste.</small></label>
 </div>
-<p class="comparison-hint">For each item, choose included, excluded, unclear, or not applicable. Add an amount only when the quote lists it separately.</p>
+<p class="comparison-hint">For each item, choose included, excluded, unclear, or not applicable. Add an amount only when the quote lists it separately. For a meaningful per-square comparison, check that both contractors use the same roof measurement and waste-allowance basis.</p>
 <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">Work item</th><th scope="col">Quote A</th><th scope="col">Quote B</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
 <button id="compare-button" type="button">Compare these quotes</button>
 <section id="comparison-results" class="comparison-results" aria-live="polite" hidden></section>
