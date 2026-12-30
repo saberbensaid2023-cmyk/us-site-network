@@ -50,8 +50,8 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
             seen_agents.add(agent)
 
         nominations = ballot.get("nominations")
-        if not isinstance(nominations, list) or not 1 <= len(nominations) <= 3:
-            errors.append(f"{prefix}: nominations must contain 1 to 3 projects")
+        if not isinstance(nominations, list) or not 1 <= len(nominations) <= 10:
+            errors.append(f"{prefix}: nominations must contain 1 to 10 ranked projects")
             continue
         project_ids = []
         for n_index, nomination in enumerate(nominations):
@@ -72,7 +72,7 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
                     value = scores.get(dimension)
                     if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 10:
                         errors.append(f"{pfx}: {dimension} must be a number from 0 to 10")
-            confidence = nomination.get("confidence")
+            for probability in ("top10_probability_pct", "top3_probability_pct"):\n                value = nomination.get(probability)\n                if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 100:\n                    errors.append(f"{pfx}: {probability} must be a percentage from 0 to 100")\n            if isinstance(nomination.get("top10_probability_pct"), (int, float)) and isinstance(nomination.get("top3_probability_pct"), (int, float)) and nomination["top3_probability_pct"] > nomination["top10_probability_pct"]:\n                errors.append(f"{pfx}: top3 probability cannot exceed top10 probability")\n            confidence = nomination.get("confidence")
             if confidence not in CONFIDENCE:
                 errors.append(f"{pfx}: confidence must be low, medium, or high")
             evidence = nomination.get("evidence")
@@ -121,7 +121,7 @@ def aggregate(ballots: list[dict]) -> dict:
             "first_choice_share_pct": round(100 * len(item["nominators"]) / total_agents, 2) if total_agents else 0,
             "top_three_votes": len(item["top_three"]),
             "top_three_share_pct": round(100 * len(item["top_three"]) / total_agents, 2) if total_agents else 0,
-            "median_weighted_score": round(statistics.median(item["scores"]), 2),
+            "median_weighted_score": round(statistics.median(item["scores"]), 2),\n            "median_top10_probability_pct": round(statistics.median(item["top10_probabilities"]), 2),\n            "median_top3_probability_pct": round(statistics.median(item["top3_probabilities"]), 2),\n            "median_agent_rank": round(statistics.median(item["rank_positions"]), 2),
             "ballots_scored": len(item["scores"]),
             "confidence": dict(item["confidence"]),
             "unique_evidence_urls": len(item["evidence_urls"]),
@@ -136,7 +136,7 @@ def aggregate(ballots: list[dict]) -> dict:
         "total_valid_agents": total_agents,
         "unique_projects": len(results),
         "weights": WEIGHTS,
-        "warning": "Vote share is agent preference, not the probability of commercial success. Shared models or sources can create correlated votes.",
+        "warning": "Agent-estimated Google ranking probabilities are forecasts, not measured frequencies or guarantees. Vote share is agent preference, not commercial success probability. Track realized rankings to calibrate forecasts. Shared models or sources can create correlated votes.",
         "ranked_projects": results,
     }
 
