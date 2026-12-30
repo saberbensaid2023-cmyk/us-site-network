@@ -60,3 +60,40 @@ The approved pilot ceiling remains 20 logical seats. GitHub Actions runs #1 and 
 - Do not create dozens of thin, near-duplicate programmatic pages.
 - Do not claim traffic, rankings, revenue, AdSense approval or deployment without measurements.
 - Preserve the RoofScope prototype and tests for reuse; do not delete useful work merely because its current commercial direction is paused.
+
+
+## Second screening wave — specialist and small-business tasks
+
+This wave looked beyond home-improvement calculators into vehicle/towing, well-water systems, small-business operations, maker tools, and local-service pricing. It is still general web discovery, not a Google US SERP audit.
+
+| Candidate | Competition evidence found | Decision |
+|---|---|---|
+| Towing / trailer payload and fit checks | Several dedicated sites already offer overlapping suites: Tow Capacity Lab (15 tools), AxlePal (44), Tapeline, TowCheck, plus broader car-calculator sites. | Reject as a generic first site. Safety-critical outputs also require conservative assumptions and manufacturer-rating verification. |
+| Well-water diagnosis, treatment sizing and quote checks | Well Water Advisor and Well Water Insider already offer diagnostic, sizing, quote-check, cost and maintenance tools; coverage is sometimes geographically incomplete. | Potential narrow data opportunity only if a trustworthy, maintained county dataset can be built. Not approved: treatment guidance has health/safety implications and local water data is uneven. |
+| Small-business inventory / restaurant / contractor calculators | AccountantAnswer and smbcalc cover inventory, reorder points, food costs, menu pricing, contractor materials and shipping calculators. | Reject broad calculator hub; no defensible subtask established. |
+| 3D-print pricing and file-based quoting | Numerous current tools support STL/3MF/G-code inputs, browser-local processing, materials, labor, machine wear, fees and batch pricing. | Reject generic calculator; feature parity would be expensive and crowded. |
+| Marketplace seller fee / profit calculator | Multiple free tools compare Etsy, eBay and Amazon fees; official fee schedules change and require frequent maintenance. | Not approved. Possible only with a verified unique workflow and robust dated source monitoring. |
+| Mobile detailing pricing / job profitability | DetailTab, RinseHQ, ServicePro, DetailerMargin and other tools already calculate labor, travel, consumables, overhead and target margin. | Reject generic pricing tool. |
+| Pressure-washing estimates and pricing | Many dedicated calculators already cover surface types, square footage, height/soiling, production rates, labor, chemicals, travel, overhead and margins. | Reject generic pricing tool. |
+| Junk-removal load pricing | At least two dedicated products/tools surfaced, including Local Service Scale and TradeDeskKit; they already model truck fractions, material weight, dump fees and labor. | Weak possible wedge: transparent local disposal-fee and accepted-material lookup paired with load estimates. Not approved until county-by-county data source quality, SERPs and liability are checked. |
+| Tattoo studio / artist pricing | A free tattoo price estimator with size, complexity, placement, artist level and location inputs surfaced. | Reject broad consumer price estimator; market prices are subjective and difficult to validate. |
+| Restaurant menu pricing / food cost | Multiple independent tools cover plate cost, food-cost targets, menu price, contribution margin and vendor-cost changes. | Reject generic calculator; ongoing input-data maintenance and competition make it weak. |
+
+### Sources surfaced in second-wave discovery
+
+- Towing suites: https://www.towcapacitylab.com/calculators ; https://axlepal.com/ ; https://www.tapelinetools.com/vehicle-towing-calculators/ ; https://www.towcheck.ca/calculators
+- Well-water tools: https://wellwateradvisor.com/tools/ ; https://wellwaterinsider.com/tools
+- Small-business calculators: https://www.accountantanswer.com/ ; https://smbcalc.com/
+- 3D printing tools: https://3dprintpricecalculator.com/ ; https://www.printcost.site/ ; https://www.cloudslicer.io/ ; https://3d-price.com/ ; https://www.3dprintcostcalc.com/
+- Marketplace fee tool: https://feefellow.com/
+- Mobile detailing: https://detailtab.com/mobile-detailing-pricing-calculator/ ; https://www.rinsehq.com/tools/pricing-calculator ; https://detailermargin.com/mobile-detailing-pricing-calculator
+- Pressure washing: https://www.axiviotech.com/tools/pressure-washing-estimate-calculator ; https://fieldwynn.com/tools/field-service/pressure-washing-estimate-calculator ; https://myquoteiq.com/free-tools/pressure-washing-cost-calculator/
+- Junk removal: https://www.localservicescale.com/junk-removal-pricing-calculator ; https://tradedeskkit.com/products/junk-removal-pricing-calculator/
+- Restaurant menu pricing: https://www.restops.co/tools/menu-pricing-calculator ; https://pricetheplate.com/menu-pricing-calculator/
+- Tattoo pricing: https://swaytattooer.com/tattoo-price-calculator/
+
+## Updated conclusion
+
+The second wave did not produce a sufficiently proven winner. A narrow junk-removal/local-disposal data product is only a hypothesis, not a recommendation: the apparent wedge depends on collecting accurate, current public disposal fees and material acceptance rules across local jurisdictions. Well-water data tools are another hypothesis but carry more health/safety and source-quality risk.
+
+Do not build either yet. The next step is to identify 3–5 more distinct problem categories, then perform actual US Google SERP checks for narrowly defined query clusters. If actual SERP inspection is unavailable, state that limitation and do not infer ranking opportunity from ordinary web search snippets.
