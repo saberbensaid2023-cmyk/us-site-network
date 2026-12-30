@@ -88,6 +88,9 @@
     },
     "notes": {
       "type": "string"
+    },
+    "$schema": {
+      "type": "string"
     }
   }
 }
