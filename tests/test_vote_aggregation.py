@@ -75,6 +75,23 @@ def aggregate_for_test(ballots):
 
 class VoteAggregationTests(unittest.TestCase):
 
+
+    def test_report_exposes_evidence_strength_and_diversity_without_conflating_them_with_votes(self):
+        item = ballot("agent-a", "project-evidence")
+        item["nominations"][0]["evidence"] = [
+            evidence_record("https://primary.example/data", source_type="primary", evidence_kind="observed"),
+            evidence_record("https://secondary.example/report", source_type="secondary", evidence_kind="estimate"),
+            evidence_record("https://secondary.example/hypothesis", source_type="secondary", evidence_kind="hypothesis"),
+        ]
+        result = aggregate_for_test([item])["ranked_projects"][0]
+        self.assertEqual(result["source_type_counts"], {"primary": 1, "secondary": 2})
+        self.assertEqual(result["evidence_kind_counts"], {"observed": 1, "estimate": 1, "hypothesis": 1})
+        self.assertEqual(result["primary_source_citation_share_pct"], 33.33)
+        self.assertEqual(result["observed_claim_share_pct"], 33.33)
+        self.assertEqual(result["unique_primary_evidence_domains"], 1)
+        self.assertEqual(result["unique_observed_evidence_domains"], 1)
+        self.assertEqual(result["first_choice_votes"], 1)
+
     def test_final_ranking_refuses_to_run_without_approved_evidence(self):
         item = ballot("a", "project-x")
         with self.assertRaisesRegex(ValueError, "approved evidence review is required"):
