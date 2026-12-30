@@ -217,3 +217,29 @@ This wave looked for opportunities to turn government datasets into simpler cons
 No candidate is approved. Official public data creates a cheap technical starting point, but in the categories tested it is already repackaged by official portals and/or new commercial aggregators. The most important competitive test is now whether an entrant can do a clearly better job for one narrowly defined user task—not whether the raw data is available.
 
 The next wave should look at less obvious public-data workflows where the user needs a decision-ready explanation, reconciliation or change alert, while avoiding safety-critical advice, high-stakes eligibility determinations, and nationwide data aggregation that requires expensive coverage.
+
+
+## Sixth screening wave — narrow workflow products and fresh entrant density
+
+This wave tested three concrete workflows suggested by earlier evidence of administrative friction. Discovery used public web search and direct competitor pages; it did **not** capture Google US top-10 SERPs, keyword volumes, conversion rates, or customer interviews. Therefore these are screening decisions, not validated demand estimates.
+
+| Candidate workflow | Evidence / direct competition found | Decision |
+|---|---|---|
+| Homeowners insurance renewal change detector (compare last year's declarations page with the renewal, flag premium/limit/deductible/endorsement changes and generate questions) | The user task is concrete and recurring at renewal. Existing pages include InsurerVine's renewal-diff comparator, 4HomeownersInsurance's quote-comparison worksheet and coverage-gap checker, CapCenter's policy comparison lead funnel, plus insurance agencies offering document review. The market has fresh entrants and high trust/accuracy expectations; policy forms vary by carrier and state. | Reject as first site for now. A local-only document diff might be buildable, but there is not yet evidence that search demand or a content gap is large enough to overcome incumbents and insurance/YMYL liability. |
+| Renter security-deposit move-in/move-out evidence and deadline organizer | Moovproof already offers a 50-state renter product with free deadline calculator, demand-letter generator and inspection checklist, and is developing timestamped evidence reports. Obligo is building AI move-out documentation/compliance workflows for property managers. State-specific rules and legal-advice boundaries add ongoing maintenance. | Reject as first site. A direct entrant already packages the exact consumer workflow, and the legal variation makes a thin content site risky. |
+| Owner-operator trucking accessorial revenue / detention evidence and invoice follow-up | The problem is directly monetizable: detention, layover, TONU and lumper claims require timestamps, contracts and supporting paperwork. However, the current field is dense: Hauliner ($15.99/month solo offer), ChargeGuard (rate-con terms + driver evidence + payment tracking), HaulBeam, DockChron, Fintruck, Alogix, Freight Claim Recovery and larger freight-audit products. | Reject broad tool. The pain is strong and buyer value is measurable, but a new generic tracker would enter a crowded product cluster with integration/data advantages held by incumbents. Only a narrowly different sub-task merits more research. |
+| Contractor change-order / extra-work approval record | Recent entrants include ConvoRally, JustSignOff, ExtraApprove, ChangeProof and BreezeDoc. Their offers converge on mobile approval links, signatures, timestamped PDFs, photos and reminders; several advertise free starts and roughly $49/month plans. | Reject as first site. Clear willingness-to-pay signals exist, but product competition is active and feature convergence is rapid. A content/SEO-only version would not solve the core workflow. |
+
+### Sources surfaced in sixth-wave discovery
+
+- Home policy renewal comparison: https://insurervine.com/tools/renewal-diff-comparator/ ; https://www.4homeownersinsurance.com/tools/quote-comparison-worksheet/ ; https://www.4homeownersinsurance.com/tools/coverage-gap-checker/ ; https://www.capcenter.com/insurance/compare-my-policy
+- Renter deposit workflows: https://moovproof.com/ ; https://www.obligo.com/blog/how-obligo-is-applying-ai-to-security-deposit-compliance
+- Trucking accessorial and detention tools: https://hauliner.com/ ; https://chargeguard.net/faq ; https://www.haulbeam.com/ ; https://dockchron.com/ ; https://www.fintruck.io/blog/detention-pay-trucking ; https://alogix.info/software/trucking-invoicing-software ; https://freightclaimrecovery.com/
+- Contractor approval tools: https://www.convorally.com/ ; https://justsignoff.com/ ; https://extraapprove.com/ ; https://getchangeproof.com/ ; https://breezedoc.com/for/contractors
+- SMB administrative pain survey (sponsored research; directional only): https://www.fiserv.com/content/dam/fiserv-ent/final-files/marketing-collateral/white-papers/datos-smb-case-study-0726.pdf
+
+## Sixth-wave conclusion
+
+No candidate is approved. This is a useful negative result: the most obvious monetizable workflows have attracted multiple new entrants, often with nearly identical free-to-paid funnels. We should not build a shallow clone or mistake a competitor's marketing claims for verified customer demand.
+
+**Next research move:** stop broad category brainstorming. Identify a narrowly defined underserved task from first-person complaints and operational communities, then verify its exact query set and actual US Google SERPs. Prioritize a small, browser-local utility that produces a verifiable output, has a clear audience, and can be supported with stable public or user-supplied data. Do not select a winner until that evidence exists.
