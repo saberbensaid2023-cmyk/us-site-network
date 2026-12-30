@@ -133,9 +133,36 @@ def lock_ballot(db: sqlite3.Connection, task_id: str, ballot: dict) -> str:
                 task_id, "ballot_locked", None, "locked", timestamp,
                 json.dumps({"agent_id": agent_id, "sha256": digest})
             ))
+            if job["status"] == "submitted":
+                db.execute("UPDATE jobs SET status='validated' WHERE task_id=? AND agent_id=?", (task_id, agent_id))
+                db.execute("INSERT INTO events(task_id,event_type,from_status,to_status,occurred_at,detail_json) VALUES(?,?,?,?,?,?)", (
+                    task_id, "job_status_changed", "submitted", "validated", timestamp,
+                    json.dumps({"reason": "ballot passed validation and was locked", "agent_id": agent_id})
+                ))
     except sqlite3.IntegrityError as exc:
         raise ValueError("ballot already locked; locked ballots are immutable") from exc
     return digest
+
+
+def finalize_task(db: sqlite3.Connection, task_id: str) -> None:
+    terminal = {"validated", "rejected", "timed_out", "failed", "cancelled"}
+    rows = db.execute("SELECT status,COUNT(*) AS n FROM jobs WHERE task_id=? GROUP BY status", (task_id,)).fetchall()
+    if not rows:
+        raise ValueError("task has no jobs")
+    unfinished = {row["status"]: row["n"] for row in rows if row["status"] not in terminal}
+    if unfinished:
+        raise ValueError(f"cannot finalize task while jobs are unfinished: {unfinished}")
+    task = db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+    if task is None:
+        raise ValueError(f"unknown task_id: {task_id}")
+    if task["status"] == "completed":
+        raise ValueError("task is already completed")
+    timestamp = now()
+    with db:
+        db.execute("UPDATE tasks SET status='completed' WHERE task_id=?", (task_id,))
+        db.execute("INSERT INTO events(task_id,event_type,from_status,to_status,occurred_at,detail_json) VALUES(?,?,?,?,?,?)", (
+            task_id, "task_finalized", task["status"], "completed", timestamp, "{}"
+        ))
 
 
 def task_report(db: sqlite3.Connection, task_id: str) -> dict:
@@ -169,6 +196,11 @@ def main() -> int:
     transition = sub.add_parser("transition")
     transition.add_argument("job_id")
     transition.add_argument("new_status", choices=sorted({x for values in TRANSITIONS.values() for x in values}))
+    lock = sub.add_parser("lock-ballot")
+    lock.add_argument("task_id")
+    lock.add_argument("ballot", type=Path)
+    finalize = sub.add_parser("finalize")
+    finalize.add_argument("task_id")
     report = sub.add_parser("report")
     report.add_argument("task_id")
     args = parser.parse_args()
@@ -186,6 +218,13 @@ def main() -> int:
         elif args.command == "transition":
             transition_job(db, args.job_id, args.new_status)
             print(json.dumps({"job_id": args.job_id, "status": args.new_status}))
+        elif args.command == "lock-ballot":
+            ballot = _read(args.ballot)
+            digest = lock_ballot(db, args.task_id, ballot)
+            print(json.dumps({"task_id": args.task_id, "agent_id": ballot["agent_id"], "locked": True, "sha256": digest}))
+        elif args.command == "finalize":
+            finalize_task(db, args.task_id)
+            print(json.dumps({"task_id": args.task_id, "status": "completed"}))
         elif args.command == "report":
             print(json.dumps(task_report(db, args.task_id), ensure_ascii=False, indent=2))
     except (OSError, json.JSONDecodeError, ValueError, sqlite3.Error) as exc:
