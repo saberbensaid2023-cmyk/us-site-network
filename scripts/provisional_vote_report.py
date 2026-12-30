@@ -152,10 +152,10 @@ def main() -> int:
         rendered = json.dumps(report, ensure_ascii=False, indent=2)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(rendered + "\\n", encoding="utf-8")
+            args.output.write_text(rendered + "\n", encoding="utf-8")
         print(rendered)
     except (OSError, sqlite3.Error, json.JSONDecodeError, ValueError) as exc:
-        parser.exit(1, f"ERROR: {exc}\\n")
+        parser.exit(1, f"ERROR: {exc}\n")
     return 0
 
 
