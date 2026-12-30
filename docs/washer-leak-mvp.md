@@ -381,3 +381,34 @@ The tool must not instruct users to run another cycle, move/tip the washer, open
 - SEO opportunity validated: no.
 
 Decision remains: no additional articles, no paid SEO subscriptions, no domain purchase, no launch claim and no traffic/revenue forecast until query-level demand and a proper SERP audit are available. Next research should focus on a free, reproducible Google US SERP sample and actual Search Console/Keyword Planner evidence when available; do not represent general web search results as Google rankings.
+
+
+### Product differentiation re-check — 30 December 2026
+
+A further review tested whether the proposed technician-ready leak record is itself a defensible differentiator. It is not established as one.
+
+#### Existing adjacent products and competing experiences
+
+- **iFixit — Washing Machine Is Leaking:** an established interactive troubleshooting guide asks where and when the leak occurs, distinguishes supply-pressure leaks from running-cycle leaks, and discusses drain/household plumbing paths. This overlaps the MVP's core diagnostic logic: https://www.ifixit.com/Troubleshooting/Washing_Machine/Leaking/484423
+- **PartSelect — How to Fix a Leaking Washer:** symptom-to-part navigation, repair stories and step-by-step videos create a strong repair-intent experience: https://www.partselect.com/Repair/Washer/Leaking-Water/
+- **FieldLoom — Appliance Repair:** offers washer/dryer diagnostic checklists, model/serial capture, photos, findings, and customer-facing PDF reports. This directly overlaps the proposed technician-ready record: https://fieldloom.io/trades/appliance-repair/
+- **FieldLoom free appliance repair checklist:** offers a no-signup printable appliance checklist including washer/dryer service: https://fieldloom.io/checklists/appliance-repair-checklist/
+- **MAi Home Report — Diagnostic Triage Builder:** captures symptom, timing, leaks and other observations and generates a customer summary plus diagnostic plan: https://maihomereport.com/service-expert-tools/diagnostic-triage
+- **FixClue:** accepts appliance photos, brand/model and symptom descriptions and offers paid photo-based diagnosis guidance: https://fixclue.com/diagnose
+
+These are competitor/product discovery findings, not traffic, revenue, adoption or market-share evidence.
+
+#### Revised product judgment
+
+The original two-question diagnosis is not a moat. A technician-ready summary alone is also not a moat: adjacent products already provide interactive troubleshooting, structured intake, printable checklists, customer summaries or service reports.
+
+A narrower renter/landlord evidence workflow could still solve a different job: document the first observed leak, protect against unsafe troubleshooting, timestamp communications, and create a neutral incident report for a landlord/property manager or insurer. However, that idea is only a hypothesis. It has not yet been validated for US search demand, willingness to use, willingness to pay, legal/privacy requirements, or acquisition cost. Do not build it or claim differentiation before user/problem evidence.
+
+#### Decision gate
+
+- Keep the current static MVP and its regression tests intact.
+- Freeze new articles, diagnostic features, affiliate CTAs, domain purchase and paid launch.
+- Do not treat the technician-ready record as the next committed feature.
+- Before any further product build, validate a specific underserved user and task using independent evidence: exact US query demand, real user complaints that existing manufacturer/repair resources fail to resolve, and a credible monetization route.
+- If no distinct gap and viable acquisition route can be demonstrated cheaply, stop the Washer Leak experiment and choose a different niche rather than forcing this one to work.
+
