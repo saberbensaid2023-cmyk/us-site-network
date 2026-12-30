@@ -1,0 +1,78 @@
+"""Mocked tests for the Groq browser-search adapter; no API calls are made."""
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+ROOT = Path(__file__).resolve().parents[1]
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+load("create_team_task", ROOT / "scripts/create_team_task.py")
+load("aggregate_votes", ROOT / "scripts/aggregate_votes.py")
+LEDGER = load("team_runner", ROOT / "scripts/team_runner.py")
+GROQ = load("groq_agent", ROOT / "scripts/groq_agent.py")
+from test_team_tasks import TEAM, task
+from test_vote_aggregation import ballot
+
+class FakeResponse:
+    def __init__(self, value):
+        self.value = value
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        return False
+    def read(self):
+        return json.dumps(self.value).encode()
+
+class GroqAdapterTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.db = LEDGER.connect(Path(self.temp.name) / "ledger.sqlite3")
+        LEDGER.create_task(self.db, task("task-groq", target_agents=1), TEAM)
+
+    def tearDown(self):
+        self.db.close()
+        self.temp.cleanup()
+
+    def fake_payload(self, agent="us-researcher-000001"):
+        envelope = {"ballot": ballot(agent, "exact-project"), "research_notes": "Detailed mocked research notes. " * 12}
+        return {"id":"chatcmpl-mock-1","model":GROQ.MODEL,"choices":[{"finish_reason":"stop","message":{"content":json.dumps(envelope)}}],"usage":{"prompt_tokens":1200,"completion_tokens":900,"total_tokens":2100}}
+
+    def test_requires_explicit_free_tier_acknowledgement(self):
+        with self.assertRaisesRegex(ValueError, "GROQ_FREE_TIER_ACK"):
+            GROQ.run_one(self.db,"task-groq","us-researcher-000001",ROOT,"test-key","NO",0)
+
+    def test_successful_mock_call_locks_ballot_and_records_lineage(self):
+        with patch.object(GROQ, "urlopen", return_value=FakeResponse(self.fake_payload())) as mocked:
+            result = GROQ.run_one(self.db,"task-groq","us-researcher-000001",ROOT,"test-key","YES",0)
+        self.assertEqual(result["status"],"validated")
+        self.assertEqual(result["provider"],"groq")
+        self.assertEqual(self.db.execute("SELECT COUNT(*) AS n FROM ballots").fetchone()["n"],1)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) AS n FROM agent_responses").fetchone()["n"],1)
+        request = mocked.call_args.args[0]
+        body = json.loads(request.data)
+        self.assertEqual(body["model"],GROQ.MODEL)
+        self.assertEqual(body["tools"],[{"type":"browser_search"}])
+        self.assertNotIn("test-key",request.headers.values())
+
+    def test_wrong_agent_id_is_rejected(self):
+        with patch.object(GROQ, "urlopen", return_value=FakeResponse(self.fake_payload("other-agent"))):
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                GROQ.run_one(self.db,"task-groq","us-researcher-000001",ROOT,"test-key","YES",0)
+        self.assertEqual(self.db.execute("SELECT status FROM jobs").fetchone()["status"],"failed")
+
+    def test_no_response_is_not_counted_as_a_ballot(self):
+        bad = {"id":"x","model":GROQ.MODEL,"choices":[{"finish_reason":"length","message":{"content":"{}"}}],"usage":{}}
+        with patch.object(GROQ, "urlopen", return_value=FakeResponse(bad)):
+            with self.assertRaisesRegex(ValueError, "truncated"):
+                GROQ.run_one(self.db,"task-groq","us-researcher-000001",ROOT,"test-key","YES",0)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) AS n FROM ballots").fetchone()["n"],0)
+
+if __name__ == "__main__":
+    unittest.main()
