@@ -81,12 +81,16 @@
     const nameA=document.querySelector("#quote-a-name").value.trim(),nameB=document.querySelector("#quote-b-name").value.trim();
     const rawA=document.querySelector("#quote-a-total").value,rawB=document.querySelector("#quote-b-total").value;
     const totalA=Number(rawA),totalB=Number(rawB),squares=window.lastRoofingSquares;
-    if(!nameA||!nameB||rawA===""||rawB===""||!Number.isFinite(squares)||squares<=0){comparisonResults.hidden=false;comparisonResults.textContent="Enter both quote names and totals, then calculate your roof quantity above before comparing.";return;}
+    const rawSquaresA=document.querySelector("#quote-a-squares").value.trim();
+    const rawSquaresB=document.querySelector("#quote-b-squares").value.trim();
+    const squaresA=rawSquaresA===""?squares:Number(rawSquaresA);
+    const squaresB=rawSquaresB===""?squares:Number(rawSquaresB);
+    if(!nameA||!nameB||rawA===""||rawB===""||!Number.isFinite(squaresA)||squaresA<=0||!Number.isFinite(squaresB)||squaresB<=0){comparisonResults.hidden=false;comparisonResults.textContent="Enter both quote names and totals, calculate the roof quantity above, and use valid positive roofing-square quantities for each quote.";return;}
     const makeItems=side=>comparisonCategories.map(category=>{const raw=document.querySelector("#item-"+side+"-"+category.id+"-amount").value;return{id:category.id,status:document.querySelector("#item-"+side+"-"+category.id+"-status").value,amount:raw===""?null:Number(raw)};});
-    let result;try{result=window.RoofScopeQuoteComparison.compareQuotes({quoteA:{name:nameA,total:totalA,items:makeItems("a")},quoteB:{name:nameB,total:totalB,items:makeItems("b")},roofingSquares:squares,categories:comparisonCategories});}
+    let result;try{result=window.RoofScopeQuoteComparison.compareQuotes({quoteA:{name:nameA,total:totalA,items:makeItems("a")},quoteB:{name:nameB,total:totalB,items:makeItems("b")},roofingSquares:squares,roofingSquaresA:squaresA,roofingSquaresB:squaresB,categories:comparisonCategories});}
     catch(error){comparisonResults.hidden=false;comparisonResults.textContent="Please check that both quote totals and item amounts are valid non-negative numbers.";return;}
     comparisonResults.replaceChildren();const summary=document.createElement("div");summary.className="comparison-summary";
-    [[nameA,result.pricePerSquareA],[nameB,result.pricePerSquareB]].forEach(([name,value])=>{const card=document.createElement("article"),title=document.createElement("strong"),amount=document.createElement("span");title.textContent=name;amount.textContent="$"+fmt(value,2)+" per roofing square";card.append(title,amount);summary.appendChild(card);});
+    [[nameA,result.pricePerSquareA],[nameB,result.pricePerSquareB]].forEach(([name,value])=>{const card=document.createElement("article"),title=document.createElement("strong"),amount=document.createElement("span");title.textContent=name;amount.textContent="$"+fmt(value,2)+" per roofing square ("+fmt(name===nameA?result.roofingSquaresA:result.roofingSquaresB,2)+" squares)";card.append(title,amount);summary.appendChild(card);});
     comparisonResults.appendChild(summary);const heading=document.createElement("h3");heading.textContent="Items that need a closer look";comparisonResults.appendChild(heading);
     const changed=result.differences.filter(item=>item.statusDiffers||item.amountDiffers),unclear=result.differences.filter(item=>item.statusA==="unclear"||item.statusB==="unclear");
     if(!changed.length){const note=document.createElement("p");note.textContent="No differences were entered for the listed work items. Check the original written quotes to confirm each detail.";comparisonResults.appendChild(note);}
