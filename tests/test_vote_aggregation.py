@@ -1,5 +1,6 @@
 """Tests for independent ballot validation and ranking."""
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -44,6 +45,26 @@ class VoteAggregationTests(unittest.TestCase):
         item = ballot("a", "x")
         item["nominations"] *= 11
         self.assertTrue(any("1 to 10 ranked projects" in error for error in MODULE.validate_ballots([item])))
+
+    def test_ten_ranked_projects_are_accepted_and_rank_is_reported(self):
+        item = ballot("a", "project-0")
+        item["nominations"] = []
+        for index in range(10):
+            nomination = ballot("a", f"project-{index}")["nominations"][0]
+            nomination["top10_probability_pct"] = 90 - index * 5
+            nomination["top3_probability_pct"] = 30 - index * 2
+            item["nominations"].append(nomination)
+        report = MODULE.aggregate([item])
+        self.assertEqual(report["unique_projects"], 10)
+        self.assertEqual(report["ranked_projects"][0]["project_id"], "project-0")
+        self.assertEqual(report["ranked_projects"][0]["median_agent_rank"], 1)
+
+    def test_schema_and_example_ballot_are_valid_json(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads((root / "research/agent-ballot.schema.json").read_text(encoding="utf-8"))
+        example = json.loads((root / "research/agent-ballots.example.json").read_text(encoding="utf-8"))
+        self.assertEqual(schema["properties"]["nominations"]["maxItems"], 10)
+        self.assertEqual(MODULE.validate_ballots(example), [])
 
     def test_weighted_dimensions_must_be_complete_and_bounded(self):
         item = ballot("a", "x")
