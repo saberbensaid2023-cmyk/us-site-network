@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a roof replacement, estimate roof squares from your measurements, and check a contractor quote with transparent assumptions.">
+  <title>RoofScope — Roof Replacement Planner & Quote Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="calculator.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="RoofScope home">Roof<span>Scope</span></a>
+    <nav aria-label="Main navigation"><a href="#calculator">Calculator</a><a href="#how-it-works">How it works</a><a href="#limits">Accuracy</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">A clearer way to plan your roof project</p>
+      <h1>Understand your roof before you sign a quote.</h1>
+      <p class="intro">Estimate roof area and material quantity, then check what a contractor's quote means per roofing square. No hidden price averages or unexplained assumptions.</p>
+      <a class="primary-link" href="#calculator">Start your estimate <span aria-hidden="true">↓</span></a>
+      <p class="trust-note">Free planning tool · No account required · Your entries stay in this browser</p>
+    </section>
+    <section class="tool-section" id="calculator" aria-labelledby="calc-title">
+      <div class="section-heading"><p class="eyebrow">Roof planning calculator</p><h2 id="calc-title">Calculate your roof area</h2><p>Enter the horizontal footprint, roof pitch and a waste allowance. If you already know the actual roof surface area, use a 0/12 pitch and enter that area.</p></div>
+      <form id="roof-form" class="calculator">
+        <div class="fields">
+          <label>Horizontal roof footprint <span class="unit">sq ft</span><input id="footprint" name="footprint" type="number" min="1" max="1000000" step="1" value="2000" required><small>Use the plan or measurement of the building's roof footprint, not the lot size.</small></label>
+          <label>Roof pitch <span class="unit">rise per 12 in</span><select id="pitch" name="pitch"><option value="0">Already know roof surface area</option><option value="2">2/12 — low slope</option><option value="3">3/12</option><option value="4">4/12</option><option value="5">5/12</option><option value="6" selected>6/12 — moderate</option><option value="7">7/12</option><option value="8">8/12</option><option value="9">9/12 — steep</option><option value="10">10/12</option><option value="11">11/12</option><option value="12">12/12 — very steep</option></select><small>Pitch changes the surface area. Complex roof shapes need professional measurement.</small></label>
+          <label>Material / cutting waste <span class="unit">%</span><input id="waste" name="waste" type="number" min="0" max="30" step="1" value="10" required><small>10% is an editable planning allowance, not a universal rule.</small></label>
+          <label>Contractor quote total <span class="unit">USD · optional</span><input id="quote" name="quote" type="number" min="0" max="100000000" step="0.01" placeholder="e.g. 14500"><small>Enter the full quote amount to calculate its implied price per roofing square.</small></label>
+        </div>
+        <button type="submit">Calculate my roof</button>
+      </form>
+      <section id="results" class="results" aria-live="polite" hidden>
+        <div class="results-head"><div><p class="eyebrow">Your planning result</p><h3>Roof quantity summary</h3></div><button id="reset" class="secondary-button" type="button">Reset</button></div>
+        <div class="result-grid">
+          <article><span>Estimated roof surface</span><strong id="surface">—</strong><small>sq ft, before waste</small></article>
+          <article><span>Area including waste</span><strong id="adjusted">—</strong><small>sq ft</small></article>
+          <article><span>Roofing squares to plan for</span><strong id="squares">—</strong><small>1 square = 100 sq ft</small></article>
+        </div>
+        <p id="quote-result" class="quote-result" hidden></p>
+        <p class="formula" id="formula"></p>
+        <p class="disclaimer">This is a planning estimate, not a roof inspection, material order, contractor bid, or guarantee. Valleys, dormers, hips, overhangs, multiple layers and local code requirements can change quantities and costs.</p>
+      </section>
+    </section>
+    <section class="explain-section" id="how-it-works">
+      <p class="eyebrow">Know what the numbers mean</p><h2>Three transparent steps</h2>
+      <div class="steps"><article><b>01</b><h3>Convert footprint to roof surface</h3><p>The pitch multiplier is calculated from the rise/run geometry you enter.</p></article><article><b>02</b><h3>Add a waste allowance</h3><p>The allowance is visible and editable, so you can compare scenarios rather than trust a hidden default.</p></article><article><b>03</b><h3>Review a quote</h3><p>If you enter a quote total, the tool calculates the implied total per roofing square. It does not claim the quote is fair or unfair without local, current evidence.</p></article></div>
+    </section>
+    <section class="limits" id="limits"><h2>What this tool does — and does not — tell you</h2><p>RoofScope helps organize measurements and understand quote math. It does not yet provide regional labor or material price benchmarks. Those will only be added after source verification, geographic coverage checks and a dated update process.</p></section>
+  </main>
+  <footer><span>RoofScope · Early planning tool</span><span>Independent estimates. Verify measurements with a qualified roofing professional.</span></footer>
+</body>
+</html>

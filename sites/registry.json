@@ -3,14 +3,14 @@
   "sites": [
     {
       "id": "site-001",
-      "slug": "first-site-undecided",
-      "name": "First site (not selected)",
-      "status": "research",
+      "slug": "roofscope",
+      "name": "RoofScope — Roof Replacement Planner & Quote Checker",
+      "status": "building",
       "market": "US",
       "domain": null,
       "primaryLocale": "en-US",
       "enabledLocales": ["en-US"],
-      "niche": null,
+      "niche": "Roof replacement planning, roof area and material quantity estimation, contractor quote arithmetic",
       "analyticsProperty": null,
       "adConfiguration": {
         "provider": null,
@@ -20,7 +20,7 @@
         "provider": null,
         "environment": "not-created"
       },
-      "notes": "Do not build the production site until niche validation and differentiation review are complete."
+      "notes": "First-site MVP in progress. Candidate selected for implementation, not yet validated as a final SEO winner. No domain, paid service, ad account, analytics or production deployment is configured."
     }
   ]
 }

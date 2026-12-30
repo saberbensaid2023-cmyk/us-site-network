@@ -24,3 +24,9 @@ jobs:
         run: python scripts/validate_config.py
       - name: Run regression tests
         run: python -m unittest discover -s tests -v
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test RoofScope calculation engine
+        run: node --test tests/roofscope-calculator.test.js

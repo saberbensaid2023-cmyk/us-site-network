@@ -4,7 +4,7 @@ An extensible network of independent, useful websites for the US market, operate
 
 ## Current status
 
-This repository is the foundation, not a production platform. The first niche is **not yet approved**; roofing calculators and seller-profit calculators remain research candidates. No domain, paid service, ad account, or production deployment has been purchased or configured.
+The first site is now in MVP development: **RoofScope**, a roof-replacement planning and contractor-quote arithmetic tool. This is an implementation candidate, not a proven SEO winner. The project has no purchased domain, paid service, ad account, analytics property or production deployment.
 
 ## Principles
 
@@ -18,46 +18,32 @@ This repository is the foundation, not a production platform. The first niche is
 ## Repository map
 
 - `config/`: network-wide defaults and locale catalogue.
-- `sites/`: registry of independently managed sites.
+- `sites/`: registry of independently managed sites; `sites/roofscope/` contains the first static MVP.
 - `schemas/`: machine-readable configuration contracts.
-- `docs/`: architecture, roadmap, release gates, and job-batch guidance.
+- `docs/`: architecture, roadmap, release gates, and MVP specifications.
 - `research/`: niche validation, independent-agent task template, execution plan, ballot protocol and synthetic-only example.
-- `schemas/agent-job.schema.json` and `schemas/campaign-manifest.schema.json`: contracts for auditable queued research jobs and campaigns.
 - `scripts/aggregate_votes.py`: validates and aggregates ballots; it does not call an AI provider.
 - `scripts/register_serp_capture.py`: registers manually captured Google results in a private local archive and returns a SHA-256 manifest; it does not scrape or upload screenshots.
 - `scripts/build_serp_capture_queue.py`: deduplicates candidate query clusters from locked ballots into a limited manual Google SERP pilot worklist; it does not collect rankings.
-- `config/research-team.json`: persistent logical research roster with stable seat IDs and a 20-seat pilot default.
+- `config/research-team.json`: persistent logical research roster with a 20-seat pilot default.
 - `schemas/research-task.schema.json`, `schemas/research-team.schema.json` and `schemas/agent-response.schema.json`: contracts for repeatable questions, the persistent team, and each agent's research-notes-plus-ballot response.
 - `scripts/create_team_task.py`: prepares a fresh task batch using the same stable agent-seat IDs; it does not dispatch jobs or run agents.
-- `scripts/team_runner.py`: stores tasks, jobs, full responses, lifecycle events and locked ballot hashes in a persistent SQLite ledger; it enforces legal job-state transitions, validates/locks ballot imports, finalizes tasks and produces per-task reports.
-- `scripts/groq_agent.py`: optional, explicitly gated Groq Free-plan adapter using GPT-OSS-120B and built-in browser search; requires a user-supplied environment key and explicit free-tier acknowledgement, and does not run unless invoked.
-- `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records from a campaign manifest; it does not dispatch jobs or run agents.
-- `tests/`: regression tests for configuration, vote aggregation, and job-batch generation.
-- `docs/agent-voting.md`: ballot format, aggregation and Google-ranking opportunity requirements.
-- `docs/google-serp-capture-workflow.md`: human-operated Google SERP capture, private storage, and hash-verification procedure.
-- `docs/job-batch-generation.md`: how to prepare a one-off job batch without executing it.
-- `docs/persistent-research-team.md`: how one reusable team receives many separate tasks and records results in the local ledger.
-- `research/reusable-task.example.json`: example task definition; it is not an executed campaign.
-- `admin-prototype/`: static concept only; not connected to production services.
+- `scripts/team_runner.py`: stores tasks, jobs, full responses, lifecycle events and locked ballot hashes in a persistent SQLite ledger.
+- `scripts/groq_agent.py`: optional, explicitly gated Groq Free-plan adapter; requires a user-supplied environment key and explicit free-tier acknowledgement.
+- `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records; it does not dispatch jobs or run agents.
+- `tests/`: regression tests for network configuration, vote aggregation, job batches and the RoofScope calculation engine.
+- `docs/roofscope-mvp.md`: first-site product scope, calculation assumptions and release gates.
 
 **Selection priority:** choose an exact US website product with a credible, evidence-backed chance to reach Google's top 10 and selected top 3 results. No ranking is guaranteed; demand without rankability is insufficient.
 
+## First site: RoofScope
+
+RoofScope starts with roof-surface and roofing-square calculations plus transparent quote arithmetic. It deliberately does not publish unsupported local price benchmarks. Regional material/labor ranges require dated, credible sources and a maintenance process before they can be added. See [the MVP specification](docs/roofscope-mvp.md).
+
 ## Reusable research team
 
-The same logical research roster can receive a new versioned question repeatedly. Each task has separate job IDs, ballots, errors and results; prior ballots stay blind and are never mixed into a later task. Stable roster IDs are orchestration seats, not proof of persistent model instances or independent agents. Provider execution is not configured yet; generated jobs remain planned.
-
-## Start here
-
-1. Read [the architecture](docs/architecture.md).
-2. Review [the roadmap and release gates](docs/roadmap.md).
-3. Review [the niche decision record](research/niche-selection.md).
-4. Treat all configuration as proposed until validated by tests and real market research.
+The same logical research roster can receive a new versioned question repeatedly. Each task has separate job IDs, ballots, errors and results; prior ballots stay blind and are never mixed into a later task. Stable roster IDs are orchestration seats, not proof of persistent model instances or independent agents. Provider execution remains subject to a verified free provider path and user-supplied credentials.
 
 ## Security
 
 Never commit API keys, passwords, private customer data, ad-network credentials, or production environment files. See [SECURITY.md](SECURITY.md).
-
-
-## Optional free-tier agent adapter
-
-The Groq adapter is opt-in and is not active by default. It requires a Groq API key stored only in the `GROQ_API_KEY` environment variable and `GROQ_FREE_TIER_ACK=YES` after the account owner verifies that the account is still on the Free plan. It applies conservative local limits of 8 requests/minute and 90 requests/UTC day. Never upgrade or add billing to bypass those caps without separate approval. Groq browser search is Exa-powered; it does not establish Google's exact organic top-ten results. Final Google SERP checks remain a separate evidence gate. See [the provider and ledger guide](docs/persistent-research-team.md).
