@@ -1,0 +1,97 @@
+const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const root = path.resolve(__dirname, "..");
+const site = path.join(root, "sites", "washer-leak");
+const axePath = require.resolve("axe-core/axe.min.js");
+const server = spawn("python", ["-m", "http.server", "4173", "--bind", "127.0.0.1", "--directory", site], {
+  cwd: root,
+  stdio: "ignore"
+});
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function waitForServer() {
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    try {
+      const response = await fetch("http://127.0.0.1:4173/");
+      if (response.ok) return;
+    } catch {}
+    await sleep(250);
+  }
+  throw new Error("Local site server did not become ready.");
+}
+
+async function auditAccessibility(page, label) {
+  await page.addScriptTag({ path: axePath });
+  const result = await page.evaluate(async () => window.axe.run(document, {
+    runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }
+  }));
+  const serious = result.violations.filter((item) => ["critical", "serious"].includes(item.impact));
+  if (serious.length) {
+    const details = serious.map((item) => item.id + ": " + item.nodes.map((node) => node.target.join(", ")).join("; ")).join("\\n");
+    throw new Error(label + " has serious accessibility violations:\\n" + details);
+  }
+  console.log("Accessibility " + label + ": " + result.violations.length + " total violations; none critical/serious.");
+}
+
+(async () => {
+  let browser;
+  try {
+    await waitForServer();
+    browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+    await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+    assert.match(await page.title(), /Washer Leak Help/i);
+    assert.equal(await page.locator("#timing-step").isVisible(), false);
+    assert.equal(await page.locator(".step-next").isDisabled(), true);
+    assert.equal(await page.locator('[role="progressbar"]').getAttribute("aria-valuenow"), "1");
+
+    await page.locator('input[name="location"][value="front"]').check();
+    assert.equal(await page.locator(".step-next").isDisabled(), false);
+    await page.locator(".step-next").click();
+    assert.equal(await page.locator("#location-step").isVisible(), false);
+    assert.equal(await page.locator("#timing-step").isVisible(), true);
+    assert.equal(await page.locator('[role="progressbar"]').getAttribute("aria-valuenow"), "2");
+
+    await page.locator(".step-back").click();
+    assert.equal(await page.locator("#location-step").isVisible(), true);
+    assert.equal(await page.locator("#timing-step").isVisible(), false);
+    await page.locator(".step-next").click();
+    await page.locator('input[name="timing"][value="drain"]').check();
+    await page.locator('#diagnostic-form button[type="submit"]').click();
+    assert.equal(await page.locator("#result").isVisible(), true);
+    assert.notEqual((await page.locator("#result-title").innerText()).trim(), "");
+    assert.equal(await page.locator("#copy-report").isVisible(), true);
+    assert.equal(await page.locator("#print-report").isVisible(), true);
+    await page.locator("#reset-button").click();
+    assert.equal(await page.locator("#result").isVisible(), false);
+    assert.equal(await page.locator('[role="progressbar"]').getAttribute("aria-valuenow"), "1");
+    console.log("Mobile diagnostic flow: PASS (step navigation, back, result, report controls, reset).");
+
+    const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert.equal(mobileOverflow, false, "Mobile homepage has horizontal overflow.");
+    await auditAccessibility(page, "mobile homepage");
+
+    await page.setViewportSize({ width: 1365, height: 900 });
+    await page.reload({ waitUntil: "networkidle" });
+    const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert.equal(desktopOverflow, false, "Desktop homepage has horizontal overflow.");
+    await auditAccessibility(page, "desktop homepage");
+
+    for (const article of ["washer-leaking-from-bottom.html", "washer-leaking-from-door.html", "faq.html", "about.html"]) {
+      await page.goto("http://127.0.0.1:4173/" + article, { waitUntil: "networkidle" });
+      assert.ok((await page.title()).length > 10, article + " title missing.");
+      await auditAccessibility(page, article);
+    }
+    console.log("Browser audit completed successfully.");
+  } catch (error) {
+    console.error(error);
+    process.exitCode = 1;
+  } finally {
+    if (browser) await browser.close();
+    server.kill();
+  }
+})();
