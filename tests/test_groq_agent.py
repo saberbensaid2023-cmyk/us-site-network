@@ -44,6 +44,20 @@ class GroqAdapterTests(unittest.TestCase):
         envelope = {"ballot": ballot(agent, "exact-project"), "research_notes": "Detailed mocked research notes. " * 12}
         return {"id":"chatcmpl-mock-1","model":GROQ.MODEL,"choices":[{"finish_reason":"stop","message":{"content":json.dumps(envelope)}}],"usage":{"prompt_tokens":1200,"completion_tokens":900,"total_tokens":2100}}
 
+    def test_prior_task_context_uses_notes_without_revealing_ballots(self):
+        old = task("task-old", target_agents=1)
+        LEDGER.create_task(self.db, old, TEAM)
+        self.db.execute("UPDATE tasks SET status='completed' WHERE task_id='task-old'")
+        envelope = {"ballot":{"agent_id":"us-researcher-000001","nominations":[{"project_id":"hidden-vote"}]},"research_notes":"Prior verified research finding. " * 10}
+        self.db.execute("INSERT INTO agent_responses VALUES(?,?,?,?,?,?,?,?,?,?)", (
+            "task-old","us-researcher-000001",json.dumps(envelope),"a"*64,"groq",GROQ.MODEL,
+            "execution-old","2026-12-30T12:00:00+00:00","2026-12-30T12:01:00+00:00","{}"
+        ))
+        summaries = GROQ.prior_task_summaries(self.db,"us-market-research-core","task-groq")
+        self.assertEqual(len(summaries),1)
+        self.assertIn("Prior verified research finding",summaries[0]["research_notes"][0]["notes"])
+        self.assertNotIn("hidden-vote",json.dumps(summaries))
+
     def test_response_schema_contract_exists(self):
         schema = json.loads((ROOT / "schemas/agent-response.schema.json").read_text())
         self.assertEqual(schema["required"], ["ballot", "research_notes"])
