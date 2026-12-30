@@ -102,7 +102,7 @@ def build_prompt(task: dict, agent_id: str, template: str) -> str:
         f"Task question: {task['prompt']}\n"
         f"Research scope: {json.dumps(task.get('research_scope', []), ensure_ascii=False)}\n"
         + prior_text +
-        "You must use browser search to inspect real current US web results. Browser search is powered by Exa and is NOT proof of Google's exact organic SERP. Never describe Exa results as Google's top ten. Only claim a Google SERP was inspected if you actually accessed the Google results page with US location/language context; otherwise mark exact Google SERP evidence unavailable, disclose the limitation and lower confidence. Clearly distinguish "
+        "You must use browser search to inspect real current US web results. Browser search is powered by Exa and is NOT proof of Google's exact organic SERP. Never describe Exa results as Google's top ten. This adapter cannot create or archive a Google screenshot, so do not submit any evidence item with evidence_role=google_serp. Record exact target queries and candidate competitor URLs as unverified leads in research_notes for a separate human Google check after ballots are locked. Clearly distinguish "
         "observed URLs from estimates. If you cannot inspect a required SERP, disclose the gap and "
         "lower confidence; never invent URLs, search volumes, CPC, backlinks or metrics.\n\n"
         "RESEARCH PROTOCOL:\n" + template + "\n\n"
