@@ -71,11 +71,13 @@ def review_errors(report: dict) -> list[str]:
             if citation.get("us_market_relevance_status") != "pass":
                 errors.append(f"{cp}: us_market_relevance_status must be pass")
             if citation.get("evidence_role") == "google_serp":
-                capture = citation.get("serp_capture_url")
-                if not isinstance(capture, str) or not capture.startswith(("http://", "https://")):
-                    errors.append(f"{cp}: Google SERP claim requires a durable capture URL")
-            elif "serp_capture_url" in citation:
-                errors.append(f"{cp}: SERP capture URL is only valid for Google SERP evidence")
+                capture = citation.get("serp_capture")
+                if not isinstance(capture, dict) or not isinstance(capture.get("sha256"), str) or len(capture["sha256"]) != 64:
+                    errors.append(f"{cp}: Google SERP claim requires a private SHA-256 capture manifest")
+                elif not isinstance(capture.get("relative_path"), str) or capture["relative_path"].startswith("/") or ".." in capture["relative_path"].split("/"):
+                    errors.append(f"{cp}: SERP capture path must be safe and relative")
+            elif "serp_capture" in citation:
+                errors.append(f"{cp}: SERP capture manifest is only valid for Google SERP evidence")
             if citation.get("future_access_date_flag"):
                 errors.append(f"{cp}: access date is in the future")
     return errors
