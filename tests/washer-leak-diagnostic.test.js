@@ -86,3 +86,13 @@ test("diagnostic provides a technician-ready observation summary", () => {
   assert.match(script, /navigator\.clipboard\.writeText/);
   assert.match(script, /Clipboard is unavailable|Copy is unavailable/);
 });
+
+test("technician summary can be printed or saved as a PDF without an added library", () => {
+  const script = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/app.js"), "utf8");
+  const styles = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/styles.css"), "utf8");
+  assert.match(script, /Print \/ Save as PDF/);
+  assert.match(script, /root\.print\(\)/);
+  assert.match(styles, /@media print/);
+  assert.match(styles, /#result, #result \*/);
+  assert.match(styles, /#print-report/);
+});
