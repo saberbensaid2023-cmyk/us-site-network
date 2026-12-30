@@ -29,4 +29,4 @@ jobs:
         with:
           node-version: '22'
       - name: Test RoofScope calculation engines
-        run: node --test tests/roofscope-calculator.test.js tests/roofscope-quote-comparison.test.js
+        run: node --test tests/roofscope-calculator.test.js tests/roofscope-quote-comparison.test.js tests/washer-leak-diagnostic.test.js
