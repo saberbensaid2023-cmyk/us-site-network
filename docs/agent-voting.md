@@ -13,9 +13,9 @@ python -m unittest discover -s tests -v
 
 ## Ballot contract
 
-Each independent agent submits one locked ballot with a unique `agent_id`, one to three exact project proposals, eight scores from 0–10, a confidence label, and at least one valid evidence URL per nomination. See `research/agent-ballot.schema.json` and the example ballot file.
+Each independent agent submits one locked ballot with a unique `agent_id`, up to ten ranked exact project proposals, eight scores from 0–10, a confidence label, and at least one valid evidence URL per nomination. See `research/agent-ballot.schema.json` and the example ballot file.
 
-The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence URLs, and malformed nominations. It reports first-choice share, top-three share, median weighted score, confidence counts, and unique evidence URLs.
+The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence URLs, and malformed nominations. It reports first-choice share, top-three share, median weighted score, median agent rank, median estimated Google top-10/top-3 probabilities, confidence counts, and unique evidence URLs.
 
 ## Important limits
 
@@ -29,3 +29,4 @@ The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence
 ## Google ranking is a first-class decision criterion
 
 Each nomination must score realistic rankability separately from raw search demand. Agents must inspect real US top-10 organic results for target queries, record ranking URLs and result types, identify small/new domains and weak pages, and explain a credible route to top 10/top 3. No first-place guarantee is allowed. The score weights rankability at 25/100 and SERP opportunity at 15/100.
+\n\n## Top-10 ranked project list and Google probability estimates\n\nEach agent ranks up to ten specific projects and supplies two evidence-backed forecasts: the estimated chance of reaching Google top 10 within 12 months and top 3 within 18 months for a defined query cluster. Both are percentages from 0–100; top-3 cannot exceed top-10. The aggregator reports medians, not false precision. These forecasts are not guarantees and must be calibrated later against actual Search Console/rank-tracking outcomes. Do not pad the list with weak ideas just to reach ten.\n
