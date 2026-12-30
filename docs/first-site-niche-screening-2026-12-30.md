@@ -300,3 +300,45 @@ Direct competition is dense:
 ### Eighth-wave conclusion
 
 Neither candidate is approved. These findings reinforce that commercially valuable arithmetic workflows attract rapid tool duplication. A viable first site needs a distinct audience or data/workflow advantage that competitors do not already provide. Do not treat community complaints as demand validation, and do not claim Google ranking or keyword-volume evidence from ordinary web-search results.
+
+## Ninth screening wave — specialist field-service documentation
+
+This wave examined three narrow US field-service workflows where small operators produce recurring reports. The evidence supports operational pain in general, but direct competitors already serve each exact task. Public search was used; no Google US top-10 capture, keyword-volume measurement, customer interviews, or willingness-to-pay test was performed.
+
+### Commercial kitchen exhaust / hood-cleaning service reports
+
+The workflow includes documenting serviced areas, before/after photos, inaccessible areas, deficiencies, and a dated customer report. Industry guidance describes service documentation and photo evidence as useful records for facility managers and inspectors: https://blog.hoodfilters.com/2026/10/04/choose-right-hood-cleaning-company/
+
+Direct competitor:
+- Ventfolio is specifically an iPhone reporting product for commercial kitchen hood-cleaning companies. It offers service details, scope, before/after photos, observations, dated PDF reports and client links, plus a free blank template and sample report: https://ventfolio.com/hood-cleaning-reports?lang=en
+
+Adjacent substitutes include companies bundling photo documentation and deficiency reports with the cleaning service itself: https://www.pressurekleen.com/services/kitchen-hood-and-exhaust-system-cleaning/ ; https://facilitec-sw.com/our-services/kitchen-hood-cleaning/
+
+**Decision: reject as first site.** The exact reporting workflow already has a purpose-built entrant. A template-only site would be easy to copy and has weak monetization; a full mobile workflow would require support and industry validation.
+
+### Septic inspection reporting
+
+There is a clear paperwork workflow: field inspection, photos/video, signatures, state or county forms, and customer-ready PDF reports. Direct products include:
+- Onsite Inspector: offline field inspections and branded reports, $99/user/month: https://www.owpnc.com/septic-inspection-app
+- Septic Pro Connect: property-transfer inspection workflow, state report support and $79/month/company: https://septicproconnect.com/
+- SepticCycle: broader septic business workflow at $149/month: https://www.septiccycle.com/
+- Septic Management Solutions and Septic RX provide digital forms, records, and report automation: https://www.septicmanagementsolutions.com/septic-business-software/ ; https://www.septicinspectionform.com/design.html
+
+**Decision: reject as first site.** Competitors are established and specialized; state/county form maintenance and liability-sensitive inspection records raise ongoing support costs. A generic report generator would not be enough.
+
+### Backflow testing reports and annual retest workflow
+
+The workflow can combine device records, test readings, authority-specific forms, report submission, annual reminders and invoicing. Pricing confirms commercial spend exists, but competition is particularly dense:
+- Backflow Solutions, Inc. lists annual packages plus per-report fees: https://backflow.com/sales/
+- R2 Utility starts at $25/month for independent testers: https://r2utility.com/subscriptions/service-subscription/
+- FlowCert offers free use up to 25 devices and a $9/month Growth plan: https://flowcert.co/backflow-testing-business-software
+- BackflowPass has a free offline test/report workflow and paid plans: https://www.backflowpass.com/pricing
+- Probatus starts at $19/month with free trial and automated filing/reminders: https://getprobatus.com/backflow-testing-software
+- BackflowCore starts at $125/month: https://backflowcore.com/
+- Other incumbents include BackflowTestReport and Weston & Sampson's wsOne: https://backflowtestreport.com/ ; https://www.westonandsampson.com/backflow-software
+
+**Decision: reject as first site.** This is a validated business software category with multiple direct products, including low-cost and free tiers. Jurisdiction-specific submission rules create significant maintenance requirements, and entering now would be a direct product fight.
+
+### Ninth-wave conclusion
+
+All three niches have repeated, operationally important documentation workflows, but none offers a defensible low-cost entry based on current public evidence. Do not build a generic form/PDF generator or another industry CRM. The next search should focus on a narrow information gap that can be solved with public, stable data and a distinct user task—not a workflow already served by multiple specialist SaaS products.
