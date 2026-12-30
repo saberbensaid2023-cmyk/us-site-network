@@ -128,7 +128,7 @@ class WasherLeakContentTests(unittest.TestCase):
             self.assertGreaterEqual(len(external_sources), 2, filename)
 
     def test_seo_metadata_canonicals_and_crawl_files(self):
-        base = "https://saberbensaid2023-cmyk.github.io/us-site-network"
+        base = "https://washerleakhelp.com"
         pages = [("index.html", "/")] + [(name, f"/{name}") for name in ARTICLES] + [("faq.html", "/faq.html"), ("about.html", "/about.html")]
         for filename, suffix in pages:
             html = (SITE / filename).read_text(encoding="utf-8")
