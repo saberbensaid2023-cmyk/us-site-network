@@ -243,3 +243,27 @@ This wave tested three concrete workflows suggested by earlier evidence of admin
 No candidate is approved. This is a useful negative result: the most obvious monetizable workflows have attracted multiple new entrants, often with nearly identical free-to-paid funnels. We should not build a shallow clone or mistake a competitor's marketing claims for verified customer demand.
 
 **Next research move:** stop broad category brainstorming. Identify a narrowly defined underserved task from first-person complaints and operational communities, then verify its exact query set and actual US Google SERPs. Prioritize a small, browser-local utility that produces a verifiable output, has a clear audience, and can be supported with stable public or user-supplied data. Do not select a winner until that evidence exists.
+
+
+## Seventh screening wave — lump-sum invoice payment allocation
+
+### User problem signal
+
+A small-business owner described spending four hours matching 47 invoices to bank deposits because customers sometimes combined several invoice payments into one transfer without useful references. The owner was looking for a simpler workflow than a full accounting suite. Source: https://www.reddit.com/r/smallbusiness/comments/1qat837/spent_my_saturday_manually_matching_47_invoices/ (Reddit post dated January 12, 2026; 66 points at the time surfaced).
+
+This is a concrete, measurable administrative task. It suggests search concepts such as "one bank payment covers multiple invoices", "lump sum invoice matcher", and "allocate bank transfer to invoices". However, the discovery results show that the exact tool already exists:
+
+- InvoiceReconcile offers a free, no-signup lump-sum invoice matcher for up to 20 balances, processed locally in the browser: https://invoicereconcile.com/tools/lump-sum-invoice-matcher
+- Invoice Office documents direct allocation of one bank transaction to multiple invoices: https://www.invoiceoffice.com/support/allocate-bank-transaction-multiple-invoices
+- Numra provides cash allocation for multi-invoice and cross-customer lump sums, including remittance processing and Xero integration: https://numrahq.com/cash-allocation
+- Bilbee supports bank CSV import and splitting one payment across multiple invoices, with a free plan for Australian sole traders: https://getbilbee.com/bank-import/
+- Reconscribe and F20 FinanceOps offer supplier-statement reconciliation tools, showing adjacent free browser utilities: https://reconscribe.com/tools/vendor-reconciliation/ ; https://finops.focus20labs.com/tools/vendor-reconciliation/
+- A Google Sheets tutorial already covers lump-sum receipt allocation with formulas: https://infoinspired.com/google-docs/spreadsheet/allocate-payment-receipts-google-sheets/
+
+### Decision
+
+Reject this as the first site. The complaint is credible and the task is technically feasible, but a direct free tool already targets the exact amount-combination query. Broader payment allocation is built into accounting and cash-application products. A small variant (more invoices, partial payments, multi-currency or CSV import) would be feature competition, not a proven underserved wedge. The Reddit post is one qualitative signal, not market-size or keyword-volume evidence.
+
+### Seventh-wave conclusion
+
+This wave reinforces the screening rule: a clear pain point plus a feasible browser tool is not enough. Before building, search the exact task phrase and close variants, inspect direct tools (including free utilities), and establish a distribution or workflow advantage. Do not approve the invoice-allocation idea without evidence of a distinct user segment or unmet requirement.
