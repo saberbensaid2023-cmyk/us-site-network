@@ -12,7 +12,7 @@ import statistics
 import sys
 from collections import defaultdict
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 WEIGHTS = {
     "user_pain": 10,
@@ -34,6 +34,25 @@ def _valid_http_url(value: str) -> bool:
         return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
     except (TypeError, ValueError):
         return False
+
+
+def normalize_evidence_url(value: str) -> str:
+    """Normalize URL variants for overlap auditing, not page equivalence."""
+    parsed = urlparse(value.strip())
+    host = (parsed.hostname or "").lower()
+    if not host:
+        return value.strip()
+    if parsed.port:
+        host = f"{host}:{parsed.port}"
+    ignored = {"fbclid", "gclid", "mc_cid", "mc_eid"}
+    query = urlencode(sorted(
+        (key, val) for key, val in parse_qsl(parsed.query, keep_blank_values=True)
+        if not key.lower().startswith("utm_") and key.lower() not in ignored
+    ))
+    path = parsed.path or "/"
+    if path != "/":
+        path = path.rstrip("/")
+    return urlunparse((parsed.scheme.lower(), host, path, "", query, ""))
 
 
 def validate_ballots(ballots: list[dict]) -> list[str]:
@@ -132,6 +151,8 @@ def aggregate(ballots: list[dict]) -> dict:
         "rank_positions": [],
         "confidence": defaultdict(int),
         "evidence_urls": set(),
+        "evidence_url_uses": defaultdict(int),
+        "evidence_domains": set(),
     })
     total_agents = len(ballots)
     for ballot in ballots:
@@ -155,7 +176,11 @@ def aggregate(ballots: list[dict]) -> dict:
             item["top3_high"].append(nomination["top3_probability_high_pct"])
             item["rank_positions"].append(rank)
             item["confidence"][nomination["confidence"]] += 1
-            item["evidence_urls"].update(nomination["evidence"])
+            for evidence_url in nomination["evidence"]:
+                normalized_url = normalize_evidence_url(evidence_url)
+                item["evidence_urls"].add(normalized_url)
+                item["evidence_url_uses"][normalized_url] += 1
+                item["evidence_domains"].add((urlparse(normalized_url).hostname or "").lower())
 
     results = []
     for project_id, item in projects.items():
@@ -178,6 +203,9 @@ def aggregate(ballots: list[dict]) -> dict:
             "ballots_scored": len(item["scores"]),
             "confidence": dict(item["confidence"]),
             "unique_evidence_urls": len(item["evidence_urls"]),
+            "unique_evidence_domains": len(item["evidence_domains"]),
+            "reused_evidence_urls": sum(1 for uses in item["evidence_url_uses"].values() if uses > 1),
+            "evidence_url_use_counts": dict(sorted(item["evidence_url_uses"].items())),
             "evidence_urls": sorted(item["evidence_urls"]),
         })
     results.sort(key=lambda row: (
@@ -190,7 +218,7 @@ def aggregate(ballots: list[dict]) -> dict:
         "total_valid_agents": total_agents,
         "unique_projects": len(results),
         "weights": WEIGHTS,
-        "warning": "Agent-estimated Google ranking probabilities are forecasts, not measured frequencies or guarantees. Vote share is agent preference, not commercial success probability. Track realized rankings to calibrate forecasts. Shared models or sources can create correlated votes.",
+        "warning": "Agent-estimated Google ranking probabilities are forecasts, not measured frequencies or guarantees. Vote share is agent preference, not commercial success probability. Track realized rankings to calibrate forecasts. Shared models or sources can create correlated votes. Evidence URL normalization removes fragments and common tracking parameters for overlap auditing; it does not prove that sources are independent or claims are true.",
         "ranked_projects": results,
     }
 
