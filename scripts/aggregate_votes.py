@@ -155,6 +155,7 @@ def aggregate(ballots: list[dict]) -> dict:
         "confidence": defaultdict(int),
         "evidence_urls": set(),
         "evidence_url_uses": defaultdict(int),
+        "evidence_url_agents": defaultdict(set),
         "evidence_domains": set(),
         "domain_agents": defaultdict(set),
     })
@@ -184,6 +185,7 @@ def aggregate(ballots: list[dict]) -> dict:
                 normalized_url = normalize_evidence_url(evidence_url)
                 item["evidence_urls"].add(normalized_url)
                 item["evidence_url_uses"][normalized_url] += 1
+                item["evidence_url_agents"][normalized_url].add(agent_id)
                 domain = (urlparse(normalized_url).hostname or "").lower()
                 item["evidence_domains"].add(domain)
                 item["domain_agents"][domain].add(agent_id)
@@ -214,6 +216,12 @@ def aggregate(ballots: list[dict]) -> dict:
             "single_agent_evidence_domains": sum(1 for agents in item["domain_agents"].values() if len(agents) == 1),
             "max_agent_share_on_one_domain_pct": round(100 * max((len(agents) for agents in item["domain_agents"].values()), default=0) / len(item["scores"]), 2) if item["scores"] else 0,
             "reused_evidence_urls": sum(1 for uses in item["evidence_url_uses"].values() if uses > 1),
+            "shared_evidence_url_count": sum(1 for agents in item["evidence_url_agents"].values() if len(agents) > 1),
+            "max_agent_share_on_one_url_pct": round(100 * max((len(agents) for agents in item["evidence_url_agents"].values()), default=0) / len(item["scores"]), 2) if item["scores"] else 0,
+            "shared_evidence_url_details": [
+                {"url": url, "agent_count": len(agents), "agents": sorted(agents)}
+                for url, agents in sorted(item["evidence_url_agents"].items()) if len(agents) > 1
+            ],
             "evidence_url_use_counts": dict(sorted(item["evidence_url_uses"].items())),
             "evidence_urls": sorted(item["evidence_urls"]),
         })
