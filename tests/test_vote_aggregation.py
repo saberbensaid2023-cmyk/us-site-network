@@ -19,6 +19,12 @@ def ballot(agent, project, score=8, confidence="high"):
             "confidence": confidence,
             "top10_probability_pct": 65,
             "top3_probability_pct": 20,
+            "top10_probability_low_pct": 40,
+            "top10_probability_high_pct": 80,
+            "top3_probability_low_pct": 10,
+            "top3_probability_high_pct": 30,
+            "query_cluster": ["exact query one", "exact query two", "exact query three"],
+            "forecast_rationale": "A concise evidence-backed rationale explaining current SERP weaknesses and the proposed page advantage.",
             "evidence": ["https://example.com/evidence"],
         }],
     }
@@ -76,6 +82,11 @@ class VoteAggregationTests(unittest.TestCase):
         row = report["ranked_projects"][0]
         self.assertEqual(row["median_top10_probability_pct"], 65)
         self.assertEqual(row["median_top3_probability_pct"], 20)
+
+    def test_probability_ranges_must_contain_base_estimate(self):
+        item = ballot("a", "x")
+        item["nominations"][0]["top10_probability_low_pct"] = 70
+        self.assertTrue(any("must lie within its low/high range" in error for error in MODULE.validate_ballots([item])))
 
     def test_top3_probability_cannot_exceed_top10(self):
         item = ballot("a", "x")
