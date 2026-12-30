@@ -40,14 +40,14 @@ Each research agent should:
 
 ## Weighted score (100 points)
 
-- User pain and frequency: 15
-- Search demand quality and durability: 15
+- User pain and frequency: 10
+- Search demand quality and durability: 10
 - Realistic ability to reach Google top 10/top 3 for target queries: 25
 - Organic SERP weakness and competitor gap: 15
 - Proven competitor weakness / product gap: 15
 - Clear usefulness and repeat/return potential: 10
-- Ad suitability and monetization plausibility: 10
-- Feasibility, cost and maintenance: 10
+- Ad suitability and monetization plausibility: 5
+- Feasibility, cost and maintenance: 5
 - Trust, safety and legal/policy manageability: 5
 
 The agent's overall score is weighted, not a simple average. An agent must also give a separate confidence score. Low confidence cannot be hidden by a high numerical score.
@@ -95,3 +95,6 @@ The goal is not merely to enter a market with search demand. We must choose an e
 ## Mandatory top-10 ranked shortlist and percentage forecasts
 
 Every agent must return a ranked list of up to ten exact projects. For each, provide `top10_probability_pct` and `top3_probability_pct`, with explicit query cluster and time horizon. Report the top ten projects in the final aggregate ranked primarily by the median top-10 probability, then first-choice share and weighted score. Never label an agent forecast as a real-world probability until calibrated against observed ranking outcomes. If fewer than ten projects meet the evidence threshold, return fewer and explain why.
+
+
+The scoring weights above total exactly 100 points. The rankability estimate is also reported separately as a probability forecast; do not confuse that forecast with the weighted score.
