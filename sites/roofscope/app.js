@@ -85,7 +85,8 @@
     const rawSquaresB=document.querySelector("#quote-b-squares").value.trim();
     const squaresA=rawSquaresA===""?squares:Number(rawSquaresA);
     const squaresB=rawSquaresB===""?squares:Number(rawSquaresB);
-    if(!nameA||!nameB||rawA===""||rawB===""||!Number.isFinite(squaresA)||squaresA<=0||!Number.isFinite(squaresB)||squaresB<=0){comparisonResults.hidden=false;comparisonResults.textContent="Enter both quote names and totals, calculate the roof quantity above, and use valid positive roofing-square quantities for each quote.";return;}
+    const needsCalculatorQuantity=rawSquaresA===""||rawSquaresB==="";
+    if(!nameA||!nameB||rawA===""||rawB===""||(needsCalculatorQuantity&&(!Number.isFinite(squares)||squares<=0))||!Number.isFinite(squaresA)||squaresA<=0||!Number.isFinite(squaresB)||squaresB<=0){comparisonResults.hidden=false;comparisonResults.textContent="Enter both quote names and totals, plus a valid positive roof quantity for each quote. If either quantity is left blank, calculate the roof quantity above to use it as the default.";return;}
     const makeItems=side=>comparisonCategories.map(category=>{const raw=document.querySelector("#item-"+side+"-"+category.id+"-amount").value;return{id:category.id,status:document.querySelector("#item-"+side+"-"+category.id+"-status").value,amount:raw===""?null:Number(raw)};});
     let result;try{result=window.RoofScopeQuoteComparison.compareQuotes({quoteA:{name:nameA,total:totalA,items:makeItems("a")},quoteB:{name:nameB,total:totalB,items:makeItems("b")},roofingSquares:squares,roofingSquaresA:squaresA,roofingSquaresB:squaresB,categories:comparisonCategories});}
     catch(error){comparisonResults.hidden=false;comparisonResults.textContent="Please check that both quote totals and item amounts are valid non-negative numbers.";return;}
