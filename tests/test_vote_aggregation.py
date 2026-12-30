@@ -135,6 +135,27 @@ class VoteAggregationTests(unittest.TestCase):
         errors = MODULE.validate_ballots([item])
         self.assertTrue(any("valid http(s) URLs" in error for error in errors))
 
+
+    def test_cross_agent_shared_domains_are_reported(self):
+        first = ballot("a", "project-x")
+        second = ballot("b", "project-x")
+        first["nominations"][0]["evidence"] = ["https://source-one.example/report"]
+        second["nominations"][0]["evidence"] = ["https://source-one.example/another-report"]
+        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        self.assertEqual(row["shared_evidence_domains"], 1)
+        self.assertEqual(row["single_agent_evidence_domains"], 0)
+        self.assertEqual(row["max_agent_share_on_one_domain_pct"], 100.0)
+
+    def test_distinct_domains_are_not_flagged_as_shared(self):
+        first = ballot("a", "project-x")
+        second = ballot("b", "project-x")
+        first["nominations"][0]["evidence"] = ["https://source-one.example/report"]
+        second["nominations"][0]["evidence"] = ["https://source-two.example/report"]
+        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        self.assertEqual(row["shared_evidence_domains"], 0)
+        self.assertEqual(row["single_agent_evidence_domains"], 2)
+        self.assertEqual(row["max_agent_share_on_one_domain_pct"], 50.0)
+
     def test_top_three_share_is_distinct_from_first_choice(self):
         first = ballot("a", "x")
         second = {"agent_id": "b", "nominations": [
