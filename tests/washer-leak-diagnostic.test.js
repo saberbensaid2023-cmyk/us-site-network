@@ -104,7 +104,7 @@ test("mobile header keeps secondary site navigation available", () => {
   const styles = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/styles.css"), "utf8");
   assert.match(html, /<details class="mobile-menu">[\s\S]*?<summary>Menu/);
   for (const href of ["#how-it-works", "#guides", "faq.html", "about.html"]) {
-    assert.match(html, new RegExp(`href="${href.replace(/[.*+?^${}()|[\\]\\]/g, "\\\\$&")}"`));
+    assert.ok(html.includes(`href="${href}"`), `Missing mobile navigation link: ${href}`);
   }
   assert.match(styles, /\.mobile-menu\{display:none\}/);
   assert.match(styles, /\.mobile-menu\{display:block;position:relative/);
