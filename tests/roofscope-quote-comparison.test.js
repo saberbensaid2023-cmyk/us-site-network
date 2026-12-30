@@ -38,3 +38,24 @@ test("rejects negative separately listed amounts and unknown statuses", () => {
   const invalid = { name: "A", total: 100, items: [{ id: "tearoff", status: "maybe", amount: null }] };
   assert.throws(() => compareQuotes({ quoteA: invalid, quoteB: { name: "B", total: 110, items: [] }, roofingSquares: 1, categories }), TypeError);
 });
+
+test("uses each contractor's own measured roof quantity when supplied", () => {
+  const result = compareQuotes({
+    quoteA: { name: "A", total: 12000, items: [] },
+    quoteB: { name: "B", total: 15000, items: [] },
+    roofingSquares: 20,
+    roofingSquaresA: 18,
+    roofingSquaresB: 22,
+    categories: [categories[0]]
+  });
+  assert.equal(result.roofingSquaresA, 18);
+  assert.equal(result.roofingSquaresB, 22);
+  assert.equal(result.pricePerSquareA, 12000 / 18);
+  assert.equal(result.pricePerSquareB, 15000 / 22);
+});
+
+test("rejects invalid contractor-specific roof quantities", () => {
+  const quoteA = { name: "A", total: 100, items: [] };
+  const quoteB = { name: "B", total: 110, items: [] };
+  assert.throws(() => compareQuotes({ quoteA, quoteB, roofingSquares: 20, roofingSquaresA: 0, categories }), RangeError);
+});
