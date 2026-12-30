@@ -22,11 +22,11 @@ class RegisterSerpCaptureTests(unittest.TestCase):
                 "https://competitor.example/calculator", "2026-12-30",
                 "2026-12-30T10:00:00Z",
             )
-            archived = root / "private-evidence" / result["relative_path"]
+            archived = root / "private-evidence" / result["serp_capture"]["relative_path"]
             self.assertTrue(archived.is_file())
-            self.assertEqual(result["sha256"], MODULE.hashlib.sha256(payload).hexdigest())
-            self.assertEqual(result["media_type"], "image/png")
-            self.assertEqual(result["capture_method"], "manual_browser_screenshot")
+            self.assertEqual(result["serp_capture"]["sha256"], MODULE.hashlib.sha256(payload).hexdigest())
+            self.assertEqual(result["serp_capture"]["media_type"], "image/png")
+            self.assertEqual(result["serp_capture"]["capture_method"], "manual_browser_screenshot")
             self.assertEqual(archived.read_bytes(), payload)
 
     def test_rejects_mismatched_file_signature(self):
