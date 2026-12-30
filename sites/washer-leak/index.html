@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Narrow down where and when your washing machine leaks. Follow a simple, safety-first troubleshooting guide before deciding what to check next.">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>Washer Leak Help | Find Where the Water Is Coming From</title>
+  <link rel="canonical" href="https://example.invalid/">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Washer Leak Help home">Washer<span>Leak</span>Help</a>
+    <span class="header-note">Independent troubleshooting guide</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">WASHER LEAK TROUBLESHOOTING</p>
+      <h1>Find out why your washing machine is leaking.</h1>
+      <p class="intro">The location of the water and the part of the cycle when it appears can help narrow down the cause. Answer two quick questions to get a focused starting point.</p>
+    </section>
+
+    <section class="safety" aria-labelledby="safety-title">
+      <div class="safety-icon" aria-hidden="true">!</div>
+      <div>
+        <h2 id="safety-title">First, stay safe</h2>
+        <p>Stop the washer. If you can reach the controls and water shutoff safely with dry hands, turn the washer off and close its water-supply valves. Do not touch plugs, outlets, or electrical parts if the floor or your hands are wet. If water is near electrical equipment, stay clear and get qualified help.</p>
+      </div>
+    </section>
+
+    <section class="diagnostic" aria-labelledby="diagnostic-title">
+      <div class="section-heading">
+        <p class="eyebrow">2-QUESTION GUIDE</p>
+        <h2 id="diagnostic-title">Where and when do you see the water?</h2>
+      </div>
+      <form id="diagnostic-form">
+        <fieldset>
+          <legend>1. Where is the water showing up?</legend>
+          <label class="choice"><input type="radio" name="location" value="front" required><span><strong>At the front</strong><small>Near the door or detergent drawer</small></span></label>
+          <label class="choice"><input type="radio" name="location" value="back"><span><strong>At the back</strong><small>Near the hoses or wall connections</small></span></label>
+          <label class="choice"><input type="radio" name="location" value="under"><span><strong>Underneath the washer</strong><small>Water appears below the machine</small></span></label>
+          <label class="choice"><input type="radio" name="location" value="unknown"><span><strong>I'm not sure</strong><small>I only notice a puddle or wet floor</small></span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. When does the leak happen?</legend>
+          <label class="choice"><input type="radio" name="timing" value="fill" required><span><strong>While filling</strong><small>As water enters the washer</small></span></label>
+          <label class="choice"><input type="radio" name="timing" value="wash"><span><strong>During washing</strong><small>While the drum is agitating or tumbling</small></span></label>
+          <label class="choice"><input type="radio" name="timing" value="spin"><span><strong>During spin</strong><small>When the drum spins faster</small></span></label>
+          <label class="choice"><input type="radio" name="timing" value="drain"><span><strong>While draining</strong><small>As water is pumped out</small></span></label>
+          <label class="choice"><input type="radio" name="timing" value="off"><span><strong>Even when switched off</strong><small>Or when no cycle is running</small></span></label>
+          <label class="choice"><input type="radio" name="timing" value="unknown"><span><strong>I'm not sure</strong><small>I have not seen exactly when it starts</small></span></label>
+        </fieldset>
+        <button type="submit">Show likely causes</button>
+      </form>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <p class="eyebrow">YOUR STARTING POINT</p>
+        <h2 id="result-title"></h2>
+        <p id="result-summary"></p>
+        <h3>What you can check safely</h3>
+        <ul id="result-checks"></ul>
+        <p class="caution" id="result-caution"></p>
+        <p class="disclaimer">This guide narrows down possibilities; it cannot confirm a failed part. Washer designs vary by brand and model. Use the owner's manual and a qualified appliance technician for internal repairs.</p>
+        <button type="button" class="secondary" id="reset-button">Start again</button>
+      </section>
+    </section>
+
+    <section class="method">
+      <h2>Why these two questions matter</h2>
+      <p>A leak at the rear while filling points to a different area than water appearing at the front during a spin. Timing and location are clues—not proof—so this guide avoids telling you to replace a part based on one symptom.</p>
+      <p class="source-note">Initial guidance is cross-checked against manufacturer troubleshooting information from <a href="https://www.maytag.com/blog/washers-and-dryers/washing-machine-leaking.html" rel="noopener noreferrer">Maytag</a> and <a href="https://repair.geappliances.com/resources/faq/article/washer-troubleshooting-guide" rel="noopener noreferrer">GE Appliances</a>. More model-specific references will be added before public launch.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Washer Leak Help · Independent educational guide · Not affiliated with appliance manufacturers.</p>
+  </footer>
+</body>
+</html>
