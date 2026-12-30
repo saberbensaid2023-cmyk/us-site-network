@@ -8,7 +8,10 @@
 - [x] Validate configuration with automated tests.
 - [ ] Complete first-niche evidence review.
 
-## Phase 1 — Independent research campaign setup\n\n- [x] Define a blind ranked ballot for up to ten exact projects per agent.\n- [x] Require top-10 and top-3 Google ranking forecasts, query clusters, rationale and low/high uncertainty bounds.\n- [x] Add provider-neutral queue/job and campaign manifest contracts.\n- [x] Document staged scaling, source lineage, budget caps and the rule against claiming unrun agents.\n- [ ] Select and approve a no-cost pilot execution method; do not connect paid providers without explicit approval.\n- [ ] Run a small pilot, inspect evidence quality and calibrate the task before scaling.\n\n## Phase 2 — Niche selection
+## Phase 1 — Independent research campaign setup\n\n- [x] Define a blind ranked ballot for up to ten exact projects per agent.\n- [x] Require top-10 and top-3 Google ranking forecasts, query clusters, rationale and low/high uncertainty bounds.\n- [x] Add provider-neutral queue/job and campaign manifest contracts.\n- [x] Document staged scaling, source lineage, budget caps and the rule against claiming unrun agents.\n- [x] Define one reusable research team with stable roster IDs across tasks.
+- [x] Define separate versioned task manifests and blind ballot boundaries.
+- [x] Prepare task batches that reuse the same roster IDs without reusing job IDs or prior votes.
+- [ ] Select and approve a no-cost pilot execution method; do not connect paid providers without explicit approval.\n- [ ] Run a small pilot, inspect evidence quality and calibrate the task before scaling.\n\n## Phase 2 — Niche selection
 
 A niche cannot be approved from keyword-volume estimates alone. Review:
 - US demand history over 3–4 years where reliable data exists.
