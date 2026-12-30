@@ -78,6 +78,21 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
                     errors.append(f"{pfx}: {probability} must be a percentage from 0 to 100")
             if isinstance(nomination.get("top10_probability_pct"), (int, float)) and isinstance(nomination.get("top3_probability_pct"), (int, float)) and nomination["top3_probability_pct"] > nomination["top10_probability_pct"]:
                 errors.append(f"{pfx}: top3 probability cannot exceed top10 probability")
+            queries = nomination.get("query_cluster")
+            if not isinstance(queries, list) or not 3 <= len(queries) <= 15 or any(not isinstance(q, str) or not q.strip() for q in queries):
+                errors.append(f"{pfx}: query_cluster must contain 3 to 15 non-empty exact queries")
+            rationale = nomination.get("forecast_rationale")
+            if not isinstance(rationale, str) or len(rationale.strip()) < 50:
+                errors.append(f"{pfx}: forecast_rationale must contain at least 50 characters")
+            for base, low_key, high_key in (
+                ("top10_probability_pct", "top10_probability_low_pct", "top10_probability_high_pct"),
+                ("top3_probability_pct", "top3_probability_low_pct", "top3_probability_high_pct"),
+            ):
+                low, high = nomination.get(low_key), nomination.get(high_key)
+                if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 100 for v in (low, high)):
+                    errors.append(f"{pfx}: {low_key} and {high_key} must be percentages from 0 to 100")
+                elif isinstance(nomination.get(base), (int, float)) and not low <= nomination[base] <= high:
+                    errors.append(f"{pfx}: {base} must lie within its low/high range")
             confidence = nomination.get("confidence")
             if confidence not in CONFIDENCE:
                 errors.append(f"{pfx}: confidence must be low, medium, or high")
