@@ -24,7 +24,7 @@ The same roster IDs recur on later tasks; task/job IDs change. The generator onl
 - Every question is a separate task with its own immutable prompt version, ballots, errors and aggregate.
 - Never mix votes from different tasks into one denominator or leaderboard.
 - Blind voting remains active until the task's ballots are locked.
-- A later task may receive summaries of earlier findings if `prior_task_context_policy` is `summaries_only`; it must not receive earlier hidden ballots or interim vote totals.
+- A later task may receive summaries of earlier findings if `prior_task_context_policy` is `summaries_only`. The Groq adapter now restricts this context to research notes written by the **same persistent agent ID**; it never shares another seat's notes, ballots or interim vote totals. Use `none` for a clean-slate task.
 - Use `none` when the new question must be researched without prior-task summaries.
 - A task is complete only after actual execution logs, validated ballots, failures/timeouts and an aggregate report are archived.
 
@@ -65,27 +65,30 @@ python scripts/team_runner.py finalize example-us-niche-discovery-001
 python scripts/team_runner.py report example-us-niche-discovery-001
 ```
 
-These commands manage records only. No command currently calls an AI provider or creates an answer. Do not mark a job running or submitted unless a real execution occurred and its output is available. The next integration step is a provider adapter with actual execution IDs, provider/model, timestamps, usage and cost metadata.
+These ledger commands manage records. The optional `scripts/groq_agent.py` adapter performs one real provider execution when explicitly configured. `scripts/run_team_batch.py` dispatches a bounded or complete set of planned seats sequentially through that adapter. Never describe a planned job as executed; use the recorded execution IDs and response hashes as evidence.
 
 
 ## Optional Groq free-tier provider
 
 The repository includes `scripts/groq_agent.py`, an optional single-seat adapter using Groq's GPT-OSS-120B endpoint and built-in browser search. The model's browser-search tool is powered by Exa, not Google Search, so its results must never be reported as Google's exact organic SERP. The task template requires agents to disclose this limitation and lower confidence when they cannot inspect Google results directly.
 
-The adapter is not enabled by default. It requires:
+The adapter and batch runner are not enabled by default. They require:
 
 - A Groq API key held locally as `GROQ_API_KEY` (never commit it).
 - `GROQ_FREE_TIER_ACK=YES` only after verifying the account remains on Groq's Free plan and has no paid billing enabled.
 - A task already created in the SQLite ledger.
 
-Run one seat at a time:
+Run one seat at a time, or use the sequential batch runner after creating the task:
 
 ```bash
 export GROQ_API_KEY="[your key]"
 export GROQ_FREE_TIER_ACK=YES
 python scripts/groq_agent.py --task-id example-us-niche-discovery-001 --agent-id us-researcher-000001
+
+# Or run a small sequential batch
+python scripts/run_team_batch.py --task-id example-us-niche-discovery-001 --max-jobs 2
 ```
 
-The adapter uses one model/provider family for this pilot. Twenty separate API executions are not twenty statistically independent model families; correlated judgments must be reported. It applies local safety ceilings of 8 requests per minute and 90 per UTC day, below the published Free-plan base limits. Exact limits can vary by account and must be checked in the provider console. The provider may temporarily retain limited request data for reliability/abuse investigations unless Zero Data Retention is enabled; review provider data controls before sending research prompts.
+The adapter uses one model/provider family for this pilot. Separate API executions have isolated task prompts and each seat sees only its own prior notes, but twenty executions are not twenty statistically independent model families; correlated judgments must be reported. Stable agent IDs are roster identifiers, not proof of persistent model memory. It applies local safety ceilings of 8 requests per minute and 90 per UTC day, below the published Free-plan base limits. Exact limits can vary by account and must be checked in the provider console. The provider may temporarily retain limited request data for reliability/abuse investigations unless Zero Data Retention is enabled; review provider data controls before sending research prompts.
 
 No provider call has been made by the repository changes themselves. No API key, account, paid plan or provider connection has been configured.
