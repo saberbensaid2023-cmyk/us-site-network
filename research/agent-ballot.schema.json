@@ -192,7 +192,8 @@
                 "serp_capture_url": {
                   "type": "string",
                   "format": "uri",
-                  "pattern": "^https?://"
+                  "pattern": "^https?://",
+                  "description": "Durable link to a screenshot or archived capture of the exact Google results page reviewed."
                 }
               },
               "allOf": [
@@ -213,7 +214,8 @@
                       "serp_position",
                       "serp_country",
                       "serp_language",
-                      "serp_observed_on"
+                      "serp_observed_on",
+                      "serp_capture_url"
                     ],
                     "properties": {
                       "evidence_kind": {
