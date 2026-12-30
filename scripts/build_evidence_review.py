@@ -37,7 +37,7 @@ def build_review_queue(ballots: list[dict], as_of: date | None = None, stale_aft
                     "evidence_kind": record["evidence_kind"],
                     "evidence_role": record["evidence_role"],
                     "collection_method": record["collection_method"],
-                    **{key: record[key] for key in ("serp_query", "serp_position", "serp_country", "serp_language", "serp_observed_on") if key in record},
+                    **{key: record[key] for key in ("serp_query", "serp_position", "serp_country", "serp_language", "serp_observed_on", "serp_capture_url") if key in record},
                     "accessed_on": record["accessed_on"],
                     "age_days": age_days,
                     "stale_access_flag": age_days > stale_after_days,
