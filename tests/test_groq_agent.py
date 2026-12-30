@@ -59,7 +59,8 @@ class GroqAdapterTests(unittest.TestCase):
         body = json.loads(request.data)
         self.assertEqual(body["model"],GROQ.MODEL)
         self.assertEqual(body["tools"],[{"type":"browser_search"}])
-        self.assertNotIn("test-key",request.headers.values())
+        self.assertEqual(request.headers["Authorization"],"Bearer test-key")
+        self.assertNotIn("test-key",request.data.decode())
 
     def test_wrong_agent_id_is_rejected(self):
         with patch.object(GROQ, "urlopen", return_value=FakeResponse(self.fake_payload("other-agent"))):
