@@ -99,6 +99,24 @@ class VoteAggregationTests(unittest.TestCase):
         self.assertEqual(result["first_choice_votes"], 1)
 
 
+
+    def test_serp_capture_is_required_only_for_google_serp_evidence(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads((root / "research/agent-ballot.schema.json").read_text(encoding="utf-8"))
+        evidence_schema = schema["properties"]["nominations"]["items"]["properties"]["evidence"]["items"]
+        self.assertNotIn("serp_capture_url", evidence_schema["required"])
+        serp_rule = next(rule for rule in evidence_schema["allOf"] if rule.get("if", {}).get("properties", {}).get("evidence_role", {}).get("const") == "google_serp")
+        self.assertIn("serp_capture_url", serp_rule["then"]["required"])
+
+    def test_manual_google_serp_ballot_rejects_missing_capture(self):
+        item = ballot("serp-agent", "serp-project")
+        item["nominations"][0]["evidence"] = [evidence_record(
+            "https://competitor.example/tool", evidence_role="google_serp",
+            collection_method="manual_google_check", serp_query="exact query",
+            serp_position=2, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30")]
+        errors = MODULE.validate_ballots([item])
+        self.assertTrue(any("durable HTTP(S) SERP capture URL" in error for error in errors))
+
     def test_google_serp_evidence_requires_manual_us_organic_result_metadata(self):
         item = ballot("serp-agent", "serp-project")
         item["nominations"][0]["evidence"] = [evidence_record(
