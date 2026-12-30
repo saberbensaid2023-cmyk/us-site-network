@@ -4,6 +4,18 @@
   const quoteResult = document.querySelector("#quote-result");
   const number = (id) => Number(document.querySelector(id).value);
   const fmt = (value, digits = 0) => new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(value);
+  const footprintLabel = document.querySelector("#footprint").closest("label");
+  const footprintHelp = footprintLabel.querySelector("small");
+  const pitchInput = document.querySelector("#pitch");
+  const updateMeasurementPrompt = () => {
+    const knownSurface = pitchInput.value === "0";
+    footprintLabel.firstChild.nodeValue = knownSurface ? "Known roof surface area " : "Horizontal roof footprint ";
+    footprintHelp.textContent = knownSurface
+      ? "Enter the measured sloped roof surface area. Do not enter the building footprint in this mode."
+      : "Use the plan or measurement of the building's horizontal roof footprint, not the lot size.";
+  };
+  pitchInput.addEventListener("change", updateMeasurementPrompt);
+  updateMeasurementPrompt();
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -24,7 +36,7 @@
     document.querySelector("#squares").textContent = fmt(result.roofingSquares, 2);
     window.lastRoofingSquares = result.roofingSquares;
     document.querySelector("#formula").textContent =
-      "Calculation: " + fmt(footprint) + " sq ft footprint × " + result.pitchMultiplier.toFixed(3) +
+      "Calculation: " + fmt(footprint) + (pitchRise === 0 ? " sq ft measured roof surface" : " sq ft horizontal footprint") + " × " + result.pitchMultiplier.toFixed(3) +
       " pitch factor × " + (1 + wastePercent / 100).toFixed(2) + " waste factor.";
     if (quoteRaw !== "" && Number(quoteRaw) >= 0) {
       const quote = Number(quoteRaw);
