@@ -58,6 +58,21 @@ class VoteAggregationTests(unittest.TestCase):
         errors = MODULE.validate_ballots([ballot("same", "x"), ballot("same", "y")])
         self.assertTrue(any("duplicate agent_id" in error for error in errors))
 
+    def test_evidence_requires_valid_access_date_and_claim_metadata(self):
+        item = ballot("a", "x")
+        item["nominations"][0]["evidence"] = [{
+            "url": "https://example.com/source",
+            "accessed_on": "30-12-2026",
+            "claim": "too short",
+            "source_type": "unknown",
+            "evidence_kind": "fact"
+        }]
+        errors = MODULE.validate_ballots([item])
+        self.assertTrue(any("ISO date" in error for error in errors))
+        self.assertTrue(any("at least 20 characters" in error for error in errors))
+        self.assertTrue(any("source_type" in error for error in errors))
+        self.assertTrue(any("evidence_kind" in error for error in errors))
+
     def test_missing_evidence_is_rejected(self):
         item = ballot("a", "x")
         item["nominations"][0]["evidence"] = []
