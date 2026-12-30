@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 const { spawn } = require("node:child_process");
 const path = require("node:path");
 const { chromium } = require("playwright");
@@ -71,21 +72,24 @@ async function auditAccessibility(page, label) {
     assert.equal(await page.locator('[role="progressbar"]').getAttribute("aria-valuenow"), "1");
     console.log("Mobile diagnostic flow: PASS (step navigation, back, result, report controls, reset).");
 
-    const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert.equal(mobileOverflow, false, "Mobile homepage has horizontal overflow.");
-    await auditAccessibility(page, "mobile homepage");
+    const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html")).sort();
+    assert.equal(htmlPages.length, 9, "Expected the complete nine-page site to be covered.");
 
-    await page.setViewportSize({ width: 1365, height: 900 });
-    await page.reload({ waitUntil: "networkidle" });
-    const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert.equal(desktopOverflow, false, "Desktop homepage has horizontal overflow.");
-    await auditAccessibility(page, "desktop homepage");
-
-    for (const article of ["washer-leaking-from-bottom.html", "washer-leaking-from-door.html", "faq.html", "about.html"]) {
-      await page.goto("http://127.0.0.1:4173/" + article, { waitUntil: "networkidle" });
-      assert.ok((await page.title()).length > 10, article + " title missing.");
-      await auditAccessibility(page, article);
+    for (const viewport of [
+      { name: "mobile", width: 390, height: 844 },
+      { name: "desktop", width: 1365, height: 900 }
+    ]) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      for (const file of htmlPages) {
+        const url = "http://127.0.0.1:4173/" + file;
+        await page.goto(url, { waitUntil: "networkidle" });
+        assert.ok((await page.title()).length > 10, file + " title missing.");
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+        assert.equal(overflow, false, viewport.name + " horizontal overflow on " + file);
+        await auditAccessibility(page, viewport.name + " " + file);
+      }
     }
+    console.log("Responsive and accessibility audit: PASS (all " + htmlPages.length + " pages at mobile and desktop widths).");
     console.log("Browser audit completed successfully.");
   } catch (error) {
     console.error(error);
