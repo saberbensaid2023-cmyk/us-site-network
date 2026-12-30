@@ -115,7 +115,7 @@ class VoteAggregationTests(unittest.TestCase):
             collection_method="manual_google_check", serp_query="exact query",
             serp_position=2, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30")]
         errors = MODULE.validate_ballots([item])
-        self.assertTrue(any("durable HTTP(S) SERP capture URL" in error for error in errors))
+        self.assertTrue(any("private capture manifest" in error for error in errors))
 
     def test_google_serp_evidence_requires_manual_us_organic_result_metadata(self):
         item = ballot("serp-agent", "serp-project")
