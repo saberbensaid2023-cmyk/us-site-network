@@ -44,6 +44,11 @@ class GroqAdapterTests(unittest.TestCase):
         envelope = {"ballot": ballot(agent, "exact-project"), "research_notes": "Detailed mocked research notes. " * 12}
         return {"id":"chatcmpl-mock-1","model":GROQ.MODEL,"choices":[{"finish_reason":"stop","message":{"content":json.dumps(envelope)}}],"usage":{"prompt_tokens":1200,"completion_tokens":900,"total_tokens":2100}}
 
+    def test_response_schema_contract_exists(self):
+        schema = json.loads((ROOT / "schemas/agent-response.schema.json").read_text())
+        self.assertEqual(schema["required"], ["ballot", "research_notes"])
+        self.assertEqual(schema["properties"]["research_notes"]["minLength"], 200)
+
     def test_requires_explicit_free_tier_acknowledgement(self):
         with self.assertRaisesRegex(ValueError, "GROQ_FREE_TIER_ACK"):
             GROQ.run_one(self.db,"task-groq","us-researcher-000001",ROOT,"test-key","NO",0)
