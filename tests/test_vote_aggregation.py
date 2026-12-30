@@ -73,6 +73,40 @@ def aggregate_for_test(ballots):
 
 
 class VoteAggregationTests(unittest.TestCase):
+
+    def test_final_ranking_refuses_to_run_without_approved_evidence(self):
+        item = ballot("a", "project-x")
+        with self.assertRaisesRegex(ValueError, "approved evidence review is required"):
+            MODULE.aggregate([item])
+
+    def test_final_ranking_rejects_review_for_different_claim_or_agent(self):
+        item = ballot("a", "project-x")
+        approval = {
+            "review_status": "human_review_approved",
+            "sources": [{
+                "url": "https://example.com/evidence",
+                "review_status": "approved",
+                "review_decision": "approved",
+                "review_checks": {
+                    "page_reachable_and_correct_destination": "pass",
+                    "publication_or_data_date_checked": "pass",
+                    "us_market_relevance_confirmed": "pass",
+                    "source_type_confirmed": "pass",
+                    "google_serp_claim_verified_if_applicable": "not_applicable",
+                },
+                "citations": [{
+                    "agent_id": "someone-else",
+                    "project_id": "project-x",
+                    "claim": "This source supports a specific, dated research claim for this project.",
+                    "claim_review_status": "approved",
+                    "us_market_relevance_status": "pass",
+                }],
+            }],
+        }
+        errors = MODULE.validate_evidence_approval([item], approval)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("unapproved or unmatched evidence claim", errors[0])
+
     def test_exact_project_share_and_score(self):
         report = MODULE.aggregate([ballot("a", "project-x"), ballot("b", "project-x", 6)])
         row = report["ranked_projects"][0]
