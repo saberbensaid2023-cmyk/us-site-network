@@ -55,6 +55,9 @@ class GroqAdapterTests(unittest.TestCase):
         self.assertEqual(result["provider"],"groq")
         self.assertEqual(self.db.execute("SELECT COUNT(*) AS n FROM ballots").fetchone()["n"],1)
         self.assertEqual(self.db.execute("SELECT COUNT(*) AS n FROM agent_responses").fetchone()["n"],1)
+        stored = self.db.execute("SELECT provider,model,execution_id FROM agent_responses").fetchone()
+        self.assertEqual(stored["provider"],"groq")
+        self.assertEqual(stored["execution_id"],"chatcmpl-mock-1")
         request = mocked.call_args.args[0]
         body = json.loads(request.data)
         self.assertEqual(body["model"],GROQ.MODEL)
