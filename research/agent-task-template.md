@@ -22,7 +22,7 @@ For each project include:
 2. Precisely defined US audience and the task/problem solved.
 3. What a visitor can actually do or receive on the website.
 4. Three to fifteen exact US search queries, grouped by intent.
-5. For each priority query, the actual top ten organic result URLs and page types, observed with US location/language settings and access date. Do not substitute generic competitor names.
+5. For each priority query, the actual top ten organic result URLs and page types, observed with US location/language settings and access date. Do not substitute generic competitor names. When citing an individual ranking result, use evidence_role=`google_serp`, evidence_kind=`observed`, collection_method=`manual_google_check`, and include the exact `serp_query`, organic `serp_position` (1–10), `serp_country`=`US`, `serp_language`=`en-US`, and `serp_observed_on`. The evidence URL must be the ranking page URL. Do not use an SEO-tool estimate or cached rank metric as a manual Google observation.
 6. SERP weaknesses and strengths: content depth, freshness, UX, functionality, forums, small/new domains, official/brand dominance, local pack, shopping results, AI/other SERP features. Link the evidence.
 7. At least five direct competitor tests when available: input flow, output usefulness, assumptions, mobile UX, export/save, ads/lead capture, and update date.
 8. A specific product gap and the first rankable pages, each mapped to a distinct search intent.
@@ -31,7 +31,7 @@ For each project include:
 11. MVP, build complexity, expertise required, ongoing data/content maintenance.
 12. Legal, trust, safety, privacy and platform-policy risks.
 13. Red-team section: why a new domain may fail to rank or monetize.
-14. Evidence register: every evidence item in the ballot must be an object with `url`, `accessed_on` (ISO date), `claim` (the precise claim this source supports), `source_type` (`primary` or `secondary`), and `evidence_kind` (`observed`, `estimate`, or `hypothesis`). Do not label an estimate as an observation. A URL without a claim and access date is not an adequate evidence record.
+14. Evidence register: every evidence item must include `url`, `accessed_on`, precise `claim`, `source_type`, `evidence_kind`, `evidence_role`, and `collection_method`. Roles: `google_serp`, `search_demand`, `competitor_test`, `market_data`, `user_problem`, `other`. Methods: `manual_google_check`, `seo_tool`, `official_source`, `direct_product_test`, `community_source`, `other`. Never label an estimate as an observation.
 
 ## Google forecast — mandatory
 
@@ -61,3 +61,10 @@ Do not inflate rankability because search demand or CPC is high. A project with 
 Return one JSON response envelope conforming to `schemas/agent-response.schema.json`. Put the ballot conforming exactly to `research/agent-ballot.schema.json` in `ballot`, and put a detailed evidence-based account of the research process, actual SERP observations, competitor checks, unknowns and counterarguments in `research_notes` (at least 200 characters). Rank nominations by your own judgment. Use the unique campaign-issued agent_id; never invent a second identity or submit multiple ballots. The ballot must be complete before you see any aggregate.
 
 If you cannot inspect actual SERPs or competitor pages, state that limitation in the rationale and lower confidence. Never fabricate top-ten URLs or claim that a search engine result was checked when it was not.
+
+
+## SERP evidence integrity — mandatory
+
+A Google SERP observation is not the same thing as an SEO-tool metric. A ranking claim counts as a manual SERP observation only when you personally inspected Google with US location and English (US) settings and record the exact query, organic position (1–10), ranking page URL, and observation date. Label this `google_serp` / `observed` / `manual_google_check`.
+
+Search-volume, CPC, keyword difficulty, estimated traffic, and tool-generated ranking metrics must be labeled as estimates and identify the SEO tool as the collection method. Never convert a tool estimate into an observed Google ranking. Human review must explicitly pass every cited SERP observation; non-SERP evidence must be marked not applicable for the SERP check. If you did not inspect Google directly, say so and do not invent positions or URLs.
