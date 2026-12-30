@@ -6,7 +6,19 @@ The research agents use Exa-powered browser search. Exa results are useful for d
 
 This workflow adds a separate human-observed Google check after blind agent ballots have been locked. It does not scrape Google, automate searches, bypass access controls, or upload screenshots. The capture archive is private local evidence and must stay outside the public Git repository.
 
-## 1. Capture the actual results page
+## 1. Build a small, deduplicated query worklist
+
+Once genuine agent ballots have been locked and validated, create a manageable manual-review queue:
+
+```bash
+python scripts/build_serp_capture_queue.py build/locked-ballots.json \\
+  --limit 50 \\
+  --output build/google-serp-pilot-queue.json
+```
+
+The builder deduplicates query spelling/case/whitespace and prioritizes queries seen across more distinct agent IDs, then median rankability score and nomination rank. It records the associated agents and project IDs so the reviewer can deliberately sample across projects rather than inspect only one niche. This is a worklist heuristic, not a vote count, demand estimate, observed rank, or proof of independence. Do not generate a real queue from synthetic example ballots.
+
+## 2. Capture the actual results page
 
 1. Open Google manually in a browser.
 2. Set the search context to United States and English (US). Record the exact query.
@@ -15,7 +27,7 @@ This workflow adds a separate human-observed Google check after blind agent ball
 
 A screenshot is a record of one observation, not proof of a universal or permanent rank. Personalization, location, device, and time can change results.
 
-## 2. Register the capture locally
+## 3. Register the capture locally
 
 Use Python 3.10+; no third-party package or paid service is required.
 
@@ -32,7 +44,7 @@ The command accepts PNG, JPEG, or PDF files up to 25 MiB. It verifies the file s
 
 Copy the returned `serp_capture` object into the corresponding evidence record. Copy `url`, `accessed_on`, `serp_query`, `serp_position`, `serp_country`, `serp_language`, and `serp_observed_on` into that record as well. Retain the agent/project/claim identity; the operator's Google observation is additional evidence, not a new agent vote. Set `evidence_kind=observed`, `evidence_role=google_serp`, and `collection_method=manual_google_check`. Do not replace the original agent's separate evidence records.
 
-## 3. Review the capture
+## 4. Review the capture
 
 Build the review queue after updating the locked ballot evidence:
 
@@ -43,7 +55,7 @@ python scripts/build_evidence_review.py build/locked-ballots-with-serp.json \
 
 The reviewer opens the private capture at the path recorded in `serp_capture.relative_path`, checks that the query, US/en-US context, organic position, and ranking URL match the citation, then records the Google SERP review as `pass`. The reviewer must also approve the exact linked claim and source. Do not mark the check passed merely because a file exists.
 
-## 4. Finalize with file-integrity verification
+## 5. Finalize with file-integrity verification
 
 ```bash
 python scripts/finalize_evidence_review.py build/evidence-review-reviewed.json \
