@@ -37,3 +37,10 @@ Each agent ranks up to ten specific projects and supplies two evidence-backed fo
 
 
 Every forecast must identify 3–15 exact target queries and explain the SERP evidence. Low/high bounds are mandatory; the base estimate must fall inside its range. The report aggregates the medians of these bounds as well as the base estimates.
+
+
+## Cross-agent evidence overlap audit
+
+For each project, the aggregator now tracks normalized evidence URLs per agent and reports exact URLs cited by multiple agents, the agents sharing each URL, and the maximum share of ballots relying on one exact URL. It also retains shared-domain concentration metrics. URL normalization removes fragments and common tracking parameters, but keeps meaningful query parameters.
+
+These are audit flags, not automatic penalties: a shared source can be authoritative, while different URLs or domains do not prove independent research. Review the underlying sources and the agents' reasoning before interpreting agreement. Never subtract votes merely because agents cite the same source; report the overlap alongside the vote shares.
