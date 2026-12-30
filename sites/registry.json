@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sites": [
+    {
+      "id": "site-001",
+      "slug": "first-site-undecided",
+      "name": "First site (not selected)",
+      "status": "research",
+      "market": "US",
+      "domain": null,
+      "primaryLocale": "en-US",
+      "enabledLocales": ["en-US"],
+      "niche": null,
+      "analyticsProperty": null,
+      "adConfiguration": {
+        "provider": null,
+        "status": "not-configured"
+      },
+      "deployment": {
+        "provider": null,
+        "environment": "not-created"
+      },
+      "notes": "Do not build the production site until niche validation and differentiation review are complete."
+    }
+  ]
+}
