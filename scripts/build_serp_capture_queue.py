@@ -46,17 +46,21 @@ def build_serp_queue(ballots: list[dict], limit: int = 50, max_per_project: int 
                     "agents": set(),
                     "projects": set(),
                     "agent_project_pairs": set(),
-                    "rankability_scores": [],
-                    "nomination_ranks": [],
+                    "agent_rankability": defaultdict(list),
+                    "agent_nomination_ranks": defaultdict(list),
                 })
                 item["agents"].add(agent_id)
                 item["projects"].add(project_id)
-                item["agent_project_pairs"].add((agent_id, project_id))
-                item["rankability_scores"].append(rankability)
-                item["nomination_ranks"].append(nomination_rank)
+                pair = (agent_id, project_id)
+                if pair not in item["agent_project_pairs"]:
+                    item["agent_project_pairs"].add(pair)
+                    item["agent_rankability"][agent_id].append(rankability)
+                    item["agent_nomination_ranks"][agent_id].append(nomination_rank)
 
     rows = []
     for item in grouped.values():
+        per_agent_rankability = [statistics.median(values) for values in item["agent_rankability"].values()]
+        per_agent_nomination_rank = [statistics.median(values) for values in item["agent_nomination_ranks"].values()]
         rows.append({
             "query": item["query"],
             "agent_count": len(item["agents"]),
@@ -64,8 +68,8 @@ def build_serp_queue(ballots: list[dict], limit: int = 50, max_per_project: int 
             "agent_project_count": len(item["agent_project_pairs"]),
             "agents": sorted(item["agents"]),
             "project_ids": sorted(item["projects"]),
-            "median_rankability_score": round(statistics.median(item["rankability_scores"]), 2),
-            "median_nomination_rank": round(statistics.median(item["nomination_ranks"]), 2),
+            "median_rankability_score": round(statistics.median(per_agent_rankability), 2),
+            "median_nomination_rank": round(statistics.median(per_agent_nomination_rank), 2),
             "status": "pending_manual_google_check",
         })
 
