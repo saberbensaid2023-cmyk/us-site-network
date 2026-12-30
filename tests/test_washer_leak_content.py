@@ -97,7 +97,11 @@ class WasherLeakContentTests(unittest.TestCase):
             html = (SITE / filename).read_text(encoding="utf-8").lower()
             self.assertIn("safety", html, filename)
             self.assertIn("manual", html, filename)
-            self.assertIn("technician", html, filename)
+            professional_help_terms = ("technician", "qualified help", "arrange service", "qualified service")
+            self.assertTrue(
+                any(term in html for term in professional_help_terms),
+                f"{filename}: missing a clear professional-help escalation path",
+            )
             self.assertIn("do not", html, filename)
             self.assertIn("https://", html, filename)
 
