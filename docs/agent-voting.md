@@ -7,7 +7,8 @@ This is the deterministic, auditable vote-counting layer for the US project-disc
 Requires Python 3.10+ and no third-party packages.
 
 ```bash
-python scripts/aggregate_votes.py research/agent-ballots.example.json --output build/agent-vote-report.json
+# First build, manually review, and finalize the evidence queue as described below.
+python scripts/aggregate_votes.py research/agent-ballots.example.json --evidence-review build/evidence-approved.json --output build/agent-vote-report.json
 python -m unittest discover -s tests -v
 ```
 
@@ -15,7 +16,7 @@ python -m unittest discover -s tests -v
 
 Each independent agent submits one locked ballot with a unique `agent_id`, up to ten ranked exact project proposals, nine scores from 0–10, a confidence label, and at least one structured evidence record per nomination (URL, access date, claim, source type, and evidence kind). See `research/agent-ballot.schema.json` and the example ballot file.
 
-The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence URLs, malformed nominations, and impossible probability pairs. It also reports how many agents placed a project anywhere in their top ten. It reports first-choice share, top-three share, median weighted score, median agent rank, median estimated Google top-10/top-3 probabilities and their low/high ranges, confidence counts, and unique evidence URLs.
+The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence URLs, malformed nominations, and impossible probability pairs. It also refuses to produce a final ranking unless every ballot evidence claim has an exact matching human-approved source/claim record in the finalized evidence review; a review of a different agent, project, URL, or claim cannot satisfy the gate. It also reports how many agents placed a project anywhere in their top ten. It reports first-choice share, top-three share, median weighted score, median agent rank, median estimated Google top-10/top-3 probabilities and their low/high ranges, confidence counts, and unique evidence URLs.
 
 ## Important limits
 
