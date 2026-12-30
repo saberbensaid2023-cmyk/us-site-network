@@ -24,13 +24,22 @@ This repository is the foundation, not a production platform. The first niche is
 - `research/`: niche validation, independent-agent task template, execution plan, ballot protocol and synthetic-only example.
 - `schemas/agent-job.schema.json` and `schemas/campaign-manifest.schema.json`: contracts for auditable queued research jobs and campaigns.
 - `scripts/aggregate_votes.py`: validates and aggregates ballots; it does not call an AI provider.
+- `config/research-team.json`: persistent logical research roster with stable seat IDs and a 20-seat pilot default.
+- `schemas/research-task.schema.json` and `schemas/research-team.schema.json`: contracts for repeatable questions and the persistent team.
+- `scripts/create_team_task.py`: prepares a fresh task batch using the same stable agent-seat IDs; it does not dispatch jobs or run agents.
 - `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records from a campaign manifest; it does not dispatch jobs or run agents.
 - `tests/`: regression tests for configuration, vote aggregation, and job-batch generation.
 - `docs/agent-voting.md`: ballot format, aggregation and Google-ranking opportunity requirements.
-- `docs/job-batch-generation.md`: how to prepare a job batch without executing it.
+- `docs/job-batch-generation.md`: how to prepare a one-off job batch without executing it.
+- `docs/persistent-research-team.md`: how one reusable team receives many separate tasks.
+- `research/reusable-task.example.json`: example task definition; it is not an executed campaign.
 - `admin-prototype/`: static concept only; not connected to production services.
 
 **Selection priority:** choose an exact US website product with a credible, evidence-backed chance to reach Google's top 10 and selected top 3 results. No ranking is guaranteed; demand without rankability is insufficient.
+
+## Reusable research team
+
+The same logical research roster can receive a new versioned question repeatedly. Each task has separate job IDs, ballots, errors and results; prior ballots stay blind and are never mixed into a later task. Stable roster IDs are orchestration seats, not proof of persistent model instances or independent agents. Provider execution is not configured yet; generated jobs remain planned.
 
 ## Start here
 
