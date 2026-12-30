@@ -57,7 +57,7 @@ Do not include affiliate links until accepted and disclosures are in place.
 
 A fresh manufacturer-source review supports the editorial distinctions but also confirms that broad washer-leak queries are competitive:
 - Maytag explicitly separates bottom leaks during fill, spin and drain, and notes imbalance, pump/drain path and seal possibilities: https://www.maytag.com/blog/washers-and-dryers/washing-machine-leaking.html
-- LG's US help library distinguishes front-door gasket debris, drain-filter cap seating, inlet hoses and drain-hose/standpipe overflow; several pages were updated in 2026: https://www.lg.com/us/support/help-library/lg-front-load-washing-machine-leakage-the-washing-machine-leaks-water--20155092722340
+- LG's US help library distinguishes front-door gasket debris, drain-filter cap seating, inlet hoses and drain-hose/standpipe overflow; several pages were updated in 2026: https://www.lg.com/us/support/help-library/lg-front-load-washing-machine-leakage-the-washing-machine-leaks-water-at-the-front--20155092722340
 - Samsung's US guide explains hose connections, door gasket debris, detergent type/amount and dispenser assembly: https://www.samsung.com/us/support/troubleshoot/TSG10001007/
 - Sears PartsDirect covers leaks while idle, including supply hoses and inlet valves: https://www.searspartsdirect.com/diy/article/why-is-my-washing-machine-leaking-when-not-in-use/
 
