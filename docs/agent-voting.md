@@ -24,3 +24,8 @@ The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence
 - Vote share is not a probability of success.
 - The example ballot is synthetic test data and must never be reported as market research.
 - Real execution needs a provider adapter, rate-limit and budget controls, durable job storage, and source/evidence review.
+
+
+## Google ranking is a first-class decision criterion
+
+Each nomination must score realistic rankability separately from raw search demand. Agents must inspect real US top-10 organic results for target queries, record ranking URLs and result types, identify small/new domains and weak pages, and explain a credible route to top 10/top 3. No first-place guarantee is allowed. The score weights rankability at 25/100 and SERP opportunity at 15/100.
