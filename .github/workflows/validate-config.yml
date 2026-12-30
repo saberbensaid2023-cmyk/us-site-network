@@ -22,6 +22,8 @@ jobs:
           python-version: "3.12"
       - name: Validate configuration
         run: python scripts/validate_config.py
+      - name: Audit Washer Leak Help pages
+        run: python scripts/audit_washer_leak.py
       - name: Run regression tests
         run: python -m unittest discover -s tests -v
       - name: Set up Node.js
