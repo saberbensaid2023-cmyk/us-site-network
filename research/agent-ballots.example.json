@@ -22,7 +22,9 @@
             "accessed_on": "2026-12-30",
             "claim": "Synthetic placeholder source claim used only to demonstrate the evidence record format.",
             "source_type": "secondary",
-            "evidence_kind": "observed"
+            "evidence_kind": "observed",
+            "evidence_role": "other",
+            "collection_method": "other"
           }
         ],
         "top10_probability_pct": 35,
