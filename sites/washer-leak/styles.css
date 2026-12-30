@@ -92,7 +92,3 @@ main{padding:0 17px 42px}.hero{display:flex;flex-direction:column;align-items:st
 /* Keep supporting text readable on small screens without changing the visual hierarchy. */
 .hero-proof,.question-hint,.choice small,.site-footer p,.site-footer .footer-small{font-size:12px}
 @media(max-width:600px){.hero-proof,.question-hint,.choice small,.site-footer p,.site-footer .footer-small{font-size:12px}}
-
-/* Keep supporting text readable on small screens without changing the visual hierarchy. */
-.hero-proof,.question-hint,.choice small,.site-footer p,.site-footer .footer-small{font-size:12px}
-@media(max-width:600px){.hero-proof,.question-hint,.choice small,.site-footer p,.site-footer .footer-small{font-size:12px}}
