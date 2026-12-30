@@ -66,3 +66,26 @@ python scripts/team_runner.py report example-us-niche-discovery-001
 ```
 
 These commands manage records only. No command currently calls an AI provider or creates an answer. Do not mark a job running or submitted unless a real execution occurred and its output is available. The next integration step is a provider adapter with actual execution IDs, provider/model, timestamps, usage and cost metadata.
+
+
+## Optional Groq free-tier provider
+
+The repository includes `scripts/groq_agent.py`, an optional single-seat adapter using Groq's GPT-OSS-120B endpoint and built-in browser search. The model's browser-search tool is powered by Exa, not Google Search, so its results must never be reported as Google's exact organic SERP. The task template requires agents to disclose this limitation and lower confidence when they cannot inspect Google results directly.
+
+The adapter is not enabled by default. It requires:
+
+- A Groq API key held locally as `GROQ_API_KEY` (never commit it).
+- `GROQ_FREE_TIER_ACK=YES` only after verifying the account remains on Groq's Free plan and has no paid billing enabled.
+- A task already created in the SQLite ledger.
+
+Run one seat at a time:
+
+```bash
+export GROQ_API_KEY="[your key]"
+export GROQ_FREE_TIER_ACK=YES
+python scripts/groq_agent.py --task-id example-us-niche-discovery-001 --agent-id us-researcher-000001
+```
+
+The adapter uses one model/provider family for this pilot. Twenty separate API executions are not twenty statistically independent model families; correlated judgments must be reported. It applies local safety ceilings of 8 requests per minute and 90 per UTC day, below the published Free-plan base limits. Exact limits can vary by account and must be checked in the provider console. The provider may temporarily retain limited request data for reliability/abuse investigations unless Zero Data Retention is enabled; review provider data controls before sending research prompts.
+
+No provider call has been made by the repository changes themselves. No API key, account, paid plan or provider connection has been configured.
