@@ -21,6 +21,8 @@ def review_errors(report: dict) -> list[str]:
     errors = []
     if not isinstance(report, dict) or not isinstance(report.get("sources"), list):
         return ["review report must contain a sources array"]
+    if not report["sources"]:
+        errors.append("at least one source must be reviewed")
     for index, source in enumerate(report["sources"]):
         prefix = f"sources[{index}]"
         if not isinstance(source, dict):
@@ -32,9 +34,13 @@ def review_errors(report: dict) -> list[str]:
             errors.append(f"{prefix}: reviewer is required")
         try:
             reviewed_on = date.fromisoformat(source.get("reviewed_on", ""))
+            if reviewed_on > date.today():
+                errors.append(f"{prefix}: reviewed_on cannot be in the future")
         except (TypeError, ValueError):
             reviewed_on = None
             errors.append(f"{prefix}: reviewed_on must be YYYY-MM-DD")
+        if not isinstance(source.get("url"), str) or not source["url"].startswith(("http://", "https://")):
+            errors.append(f"{prefix}: a valid HTTP(S) source URL is required")
         if not isinstance(source.get("review_rationale"), str) or len(source["review_rationale"].strip()) < 20:
             errors.append(f"{prefix}: review_rationale must contain at least 20 characters")
         checks = source.get("review_checks", {})
@@ -55,6 +61,8 @@ def review_errors(report: dict) -> list[str]:
             if not isinstance(citation, dict):
                 errors.append(f"{cp}: citation must be an object")
                 continue
+            if not all(isinstance(citation.get(key), str) and citation[key].strip() for key in ("agent_id", "project_id", "claim")):
+                errors.append(f"{cp}: agent_id, project_id, and claim are required")
             if citation.get("claim_review_status") != "approved":
                 errors.append(f"{cp}: claim_review_status must be approved")
             if citation.get("us_market_relevance_status") != "pass":
