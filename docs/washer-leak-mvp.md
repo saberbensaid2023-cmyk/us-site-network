@@ -241,3 +241,41 @@ Sources: https://callbridgeusa.com/terms-and-conditions ; https://callbridgeusa.
 6. ResultCalls: exclude for now because its publisher model appears designed for existing call inventory/overflow rather than an early-stage content publisher.
 
 No applications have been submitted, no accounts created, no terms accepted, and no tracking numbers or CTAs activated. These are research findings only.
+
+
+### Official publisher-page verification — Inquirly, Polyares and Advertising Results — 30 December 2026
+
+#### Inquirly — promote to the active shortlist
+
+- Inquirly's official affiliate page explicitly recruits publishers generating high-quality inbound phone or form leads, offers a custom tracking/lead platform, real-time analytics and multiple payout structures. This is stronger evidence of a genuine publisher program than its OfferVault listing alone.
+- Its official affiliate category-coverage page lists Appliance Repair at a payout range of $10–$46 and 9,933 ZIP codes of coverage. These are network-published category-level figures, not a quote for washer repair, not proof that all ZIP codes have active buyers, and not a guaranteed rate for this site.
+- A separate OfferVault campaign advertises up to $65 for appliance repair but requires experience; do not use that maximum in projections. Prefer the official category range as the better evidence, while still requesting the actual campaign rate card.
+- Ask whether the exact campaign accepts a new low-traffic SEO content site, whether washer leak/washer repair is covered, what exact billable-call rules apply, and whether a valid call is paid if no appointment or completed repair results. Public pages do not settle these questions.
+- Official sources: https://inquirly.com/affiliates/ and https://inquirly.com/affiliate-category-coverage/
+
+#### Polyares — strong publisher fit, but validate audience qualification
+
+- Its official publisher page explicitly accepts owned directory and content inventory, lists Appliance Repair among its competitive categories, and says applying/running is free. It provides a tracked number per campaign/placement/page, real-time call duration/disposition/billable status and call-recording-based disputes.
+- It defines billable calls as connected beyond the category threshold, from a homeowner or decision-maker with genuine service need in a covered geography. Appliance repair has a relatively short threshold, but the exact duration is shown only in the approved account. It excludes wrong category, out-of-area, duplicates, existing scheduled-work customers, misdials and solicitations.
+- Payout is dynamic by category, state/metro, ZIP, competition and timing; category rates are provided in writing after approval. Payment frequency, net terms, payment methods and minimum threshold are in the agreement before signing.
+- Important audience-fit issue: this site serves both homeowners and renters. Confirm that renters who are authorized to arrange repairs qualify as decision-makers, rather than assuming all renter calls qualify.
+- Public page does not confirm whether a qualified call is paid when the caller declines the quote or does not book. Ask for explicit written treatment of no-booking calls.
+- Official source: https://www.polyares.com/pay-per-call-affiliate-program
+
+#### Advertising Results, Inc. — verified publisher program, economics still opaque
+
+- Its official site has a distinct publisher signup, says publishers earn commissions on inbound calls through unique trackable phone numbers, and describes cost-per-call campaigns. Its contact page invites new publishers.
+- The 80% revenue-share figure remains visible only in an OfferVault campaign listing. No official public rate card explains the denominator, deductions, or washer-repair applicability. Treat the 80% as unverified until the company supplies a written calculation example.
+- Ask for exact appliance-repair/washer coverage, SEO approval, duration/intent/geography rules, rejected-call evidence, payment timing and the 80% calculation basis.
+- Official sources: https://advertisingresults.com/ and https://advertisingresults.com/contact-us/ ; third-party offer listing: https://www.offervault.com/offer/971596594d46b14540b4c5c2716974e9/appliance-repair-or-inbound-calls-or-revshare
+
+#### Revised priority
+
+1. Lead Smart — exact washer-repair campaign and explicit SEO publisher onboarding.
+2. Inquirly — official appliance category range ($10–$46) and broad publisher platform; verify new-site acceptance and actual washer campaign rate.
+3. Polyares — strongest transparency/owned-content fit; verify renter-as-decision-maker qualification and agreement payment terms.
+4. Advertising Results — genuine publisher program, but 80% claim and campaign economics need written clarification.
+5. Lead Hole — explicit washer/dryer campaign, but advertiser-payment dependency remains a concern.
+6. Ray Advertising / Service Direct — keep as secondary comparisons.
+
+No publisher application has been submitted, no account has been opened, no agreement accepted and no tracking number or call CTA activated. No income forecast is justified until written rates, approval, traffic and billable-call data exist.
