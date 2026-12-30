@@ -123,6 +123,25 @@ class VoteAggregationTests(unittest.TestCase):
         self.assertEqual(row["reused_evidence_urls"], 1)
         self.assertEqual(list(row["evidence_url_use_counts"].values()), [2])
 
+    def test_exact_shared_evidence_urls_report_agent_overlap(self):
+        first = ballot("a", "project-x")
+        second = ballot("b", "project-x")
+        first["nominations"][0]["evidence"] = ["https://Example.com/shared?utm_source=one#part"]
+        second["nominations"][0]["evidence"] = ["https://example.com/shared"]
+        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        self.assertEqual(row["shared_evidence_url_count"], 1)
+        self.assertEqual(row["max_agent_share_on_one_url_pct"], 100.0)
+        self.assertEqual(row["shared_evidence_url_details"][0]["agents"], ["a", "b"])
+
+    def test_non_overlapping_evidence_urls_have_no_shared_url_flag(self):
+        first = ballot("a", "project-x")
+        second = ballot("b", "project-x")
+        first["nominations"][0]["evidence"] = ["https://one.example/report"]
+        second["nominations"][0]["evidence"] = ["https://two.example/report"]
+        row = MODULE.aggregate([first, second])["ranked_projects"][0]
+        self.assertEqual(row["shared_evidence_url_count"], 0)
+        self.assertEqual(row["shared_evidence_url_details"], [])
+
     def test_evidence_normalization_preserves_distinct_query_parameters(self):
         a = MODULE.normalize_evidence_url("https://example.com/tool?mode=roof&utm_campaign=x#top")
         b = MODULE.normalize_evidence_url("https://example.com/tool?mode=deck")
