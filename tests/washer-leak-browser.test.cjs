@@ -50,6 +50,17 @@ async function auditAccessibility(page, label) {
     assert.equal(await page.locator(".step-next").isDisabled(), true);
     assert.equal(await page.locator('[role="progressbar"]').getAttribute("aria-valuenow"), "1");
 
+    // Native mobile navigation must be reachable and operable without a pointer.
+    const menuSummary = page.locator(".mobile-menu summary");
+    await menuSummary.focus();
+    assert.equal(await menuSummary.evaluate((node) => node === document.activeElement), true);
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator(".mobile-menu").getAttribute("open"), "");
+    assert.equal(await page.getByRole("link", { name: "Leak guides" }).isVisible(), true);
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator(".mobile-menu").getAttribute("open"), null);
+    console.log("Keyboard mobile-menu interaction: PASS.");
+
     await page.locator('input[name="location"][value="front"]').check();
     assert.equal(await page.locator(".step-next").isDisabled(), false);
     await page.locator(".step-next").click();
@@ -84,6 +95,15 @@ async function auditAccessibility(page, label) {
         const url = "http://127.0.0.1:4173/" + file;
         await page.goto(url, { waitUntil: "networkidle" });
         assert.ok((await page.title()).length > 10, file + " title missing.");
+        const brokenLocalLinks = await page.locator("a[href]").evaluateAll((anchors) => anchors
+          .map((anchor) => anchor.getAttribute("href"))
+          .filter((href) => href && !href.startsWith("#") && !/^(?:https?:|mailto:|tel:|javascript:)/i.test(href))
+          .filter((href) => {
+            const target = new URL(href, window.location.href);
+            return target.origin === window.location.origin && !target.pathname.endsWith("/") &&
+              !document.querySelector("base") && !target.pathname.split("/").pop();
+          }));
+        assert.deepEqual(brokenLocalLinks, [], file + " has malformed local links.");
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
         assert.equal(overflow, false, viewport.name + " horizontal overflow on " + file);
         await auditAccessibility(page, viewport.name + " " + file);
