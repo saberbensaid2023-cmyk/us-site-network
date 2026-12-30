@@ -29,4 +29,8 @@ The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence
 ## Google ranking is a first-class decision criterion
 
 Each nomination must score realistic rankability separately from raw search demand. Agents must inspect real US top-10 organic results for target queries, record ranking URLs and result types, identify small/new domains and weak pages, and explain a credible route to top 10/top 3. No first-place guarantee is allowed. The score weights rankability at 25/100 and SERP opportunity at 15/100.
-\n\n## Top-10 ranked project list and Google probability estimates\n\nEach agent ranks up to ten specific projects and supplies two evidence-backed forecasts: the estimated chance of reaching Google top 10 within 12 months and top 3 within 18 months for a defined query cluster. Both are percentages from 0–100; top-3 cannot exceed top-10. The aggregator reports medians, not false precision. These forecasts are not guarantees and must be calibrated later against actual Search Console/rank-tracking outcomes. Do not pad the list with weak ideas just to reach ten.\n
+
+
+## Top-10 ranked project list and Google probability estimates
+
+Each agent ranks up to ten specific projects and supplies two evidence-backed forecasts: the estimated chance of reaching Google top 10 within 12 months and top 3 within 18 months for a defined query cluster. Both are percentages from 0–100; top-3 cannot exceed top-10. The aggregator reports medians, not false precision. These forecasts are not guarantees and must be calibrated later against actual Search Console/rank-tracking outcomes. Do not pad the list with weak ideas just to reach ten.
