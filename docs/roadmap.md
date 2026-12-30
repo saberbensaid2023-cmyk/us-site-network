@@ -5,10 +5,10 @@
 - [x] Create independent GitHub repository.
 - [x] Define expandable network and locale configuration.
 - [x] Define site registry contract.
-- [ ] Validate configuration with automated tests.
+- [x] Validate configuration with automated tests.
 - [ ] Complete first-niche evidence review.
 
-## Phase 1 — Niche selection
+## Phase 1 — Independent research campaign setup\n\n- [x] Define a blind ranked ballot for up to ten exact projects per agent.\n- [x] Require top-10 and top-3 Google ranking forecasts, query clusters, rationale and low/high uncertainty bounds.\n- [x] Add provider-neutral queue/job and campaign manifest contracts.\n- [x] Document staged scaling, source lineage, budget caps and the rule against claiming unrun agents.\n- [ ] Select and approve a no-cost pilot execution method; do not connect paid providers without explicit approval.\n- [ ] Run a small pilot, inspect evidence quality and calibrate the task before scaling.\n\n## Phase 2 — Niche selection
 
 A niche cannot be approved from keyword-volume estimates alone. Review:
 - US demand history over 3–4 years where reliable data exists.
@@ -20,7 +20,7 @@ A niche cannot be approved from keyword-volume estimates alone. Review:
 
 **Gate:** approve one niche only when evidence, differentiation, and build scope are documented.
 
-## Phase 2 — First website
+## Phase 3 — First website
 
 - Build one useful, fast, mobile-first product.
 - Publish original explanations, assumptions, sources and limitations.
@@ -30,13 +30,13 @@ A niche cannot be approved from keyword-volume estimates alone. Review:
 
 **Gate:** no launch until functionality, content quality, privacy, security and SEO checks pass.
 
-## Phase 3 — Operations
+## Phase 4 — Operations
 
 - Establish preview and production deployment.
 - Add monitoring, error reporting, backup/export and rollback.
 - Document repeatable release procedure.
 
-## Phase 4 — Central control plane
+## Phase 5 — Central control plane
 
 - Authentication and role-based permissions.
 - Site registry and per-site settings.
@@ -46,7 +46,7 @@ A niche cannot be approved from keyword-volume estimates alone. Review:
 
 **Gate:** security review before connecting production credentials.
 
-## Phase 5 — Expansion
+## Phase 6 — Expansion
 
 Add sites and languages only when each has evidence of demand, unique purpose, original content and a measurable reason to exist. There is no fixed network size limit.
 
