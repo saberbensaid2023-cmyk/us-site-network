@@ -43,6 +43,35 @@ def ballot(agent, project, score=8, confidence="high"):
     }
 
 
+
+def aggregate_for_test(ballots):
+    sources = []
+    for item in ballots:
+        for nomination in item["nominations"]:
+            for record in nomination["evidence"]:
+                sources.append({
+                    "url": MODULE.normalize_evidence_url(record["url"]),
+                    "review_status": "approved",
+                    "review_decision": "approved",
+                    "review_checks": {
+                        "page_reachable_and_correct_destination": "pass",
+                        "publication_or_data_date_checked": "pass",
+                        "us_market_relevance_confirmed": "pass",
+                        "source_type_confirmed": "pass",
+                        "google_serp_claim_verified_if_applicable": "not_applicable",
+                    },
+                    "citations": [{
+                        "agent_id": item["agent_id"],
+                        "project_id": nomination["project_id"],
+                        "claim": record["claim"],
+                        "claim_review_status": "approved",
+                        "us_market_relevance_status": "pass",
+                    }],
+                })
+    approval = {"review_status": "human_review_approved", "sources": sources}
+    return MODULE.aggregate(ballots, approval)
+
+
 class VoteAggregationTests(unittest.TestCase):
     def test_exact_project_share_and_score(self):
         report = MODULE.aggregate([ballot("a", "project-x"), ballot("b", "project-x", 6)])
