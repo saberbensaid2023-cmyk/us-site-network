@@ -136,6 +136,7 @@ def run_one(db: sqlite3.Connection, task_id: str, agent_id: str, root: Path,
     schema_path = root / "research" / "agent-ballot.schema.json"
     template = template_path.read_text(encoding="utf-8")
     task["_ballot_schema"] = json.loads(schema_path.read_text(encoding="utf-8"))
+    task["_prior_task_summaries"] = prior_task_summaries(db, task["team_id"], task_id) if task.get("prior_task_context_policy") == "summaries_only" else []
     prompt = build_prompt(task, agent_id, template)
 
     # Sequential dispatch and conservative local guardrails for the published Free plan.
