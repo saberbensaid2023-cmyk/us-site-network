@@ -23,6 +23,9 @@ def review_errors(report: dict) -> list[str]:
         return ["review report must contain a sources array"]
     for index, source in enumerate(report["sources"]):
         prefix = f"sources[{index}]"
+        if not isinstance(source, dict):
+            errors.append(f"{prefix}: source entry must be an object")
+            continue
         if source.get("review_status") != "approved" or source.get("review_decision") != "approved":
             errors.append(f"{prefix}: source review is not approved")
         if not isinstance(source.get("reviewer"), str) or not source["reviewer"].strip():
@@ -35,6 +38,9 @@ def review_errors(report: dict) -> list[str]:
         if not isinstance(source.get("review_rationale"), str) or len(source["review_rationale"].strip()) < 20:
             errors.append(f"{prefix}: review_rationale must contain at least 20 characters")
         checks = source.get("review_checks", {})
+        if not isinstance(checks, dict):
+            checks = {}
+            errors.append(f"{prefix}: review_checks must be an object")
         for key in REQUIRED_SOURCE_CHECKS:
             if checks.get(key) != "pass":
                 errors.append(f"{prefix}: review check {key} must be pass")
@@ -46,6 +52,9 @@ def review_errors(report: dict) -> list[str]:
             continue
         for c_index, citation in enumerate(citations):
             cp = f"{prefix}.citations[{c_index}]"
+            if not isinstance(citation, dict):
+                errors.append(f"{cp}: citation must be an object")
+                continue
             if citation.get("claim_review_status") != "approved":
                 errors.append(f"{cp}: claim_review_status must be approved")
             if citation.get("us_market_relevance_status") != "pass":
