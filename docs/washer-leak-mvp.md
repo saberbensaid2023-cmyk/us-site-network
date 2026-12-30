@@ -1,8 +1,10 @@
+**Status update — 31 December 2026:** The brand is now **Washer Leak Help** and the custom domain `washerleakhelp.com` has been purchased for two years. The GitHub Pages build publishes the contents of `sites/washer-leak/` as the site root. The custom-domain rollout therefore adds a root-level `CNAME` file and updates canonical, Open Graph, structured-data, sitemap and robots URLs to `https://washerleakhelp.com/`. DNS must still be configured at the registrar and HTTPS must be verified after propagation. This purchase supersedes earlier pre-purchase notes below; it does **not** supersede the separate SEO-demand, competitor, safety, editorial or commercial validation gates.
+
 # Washer Leak Help — MVP
 
 ## Project status
 
-**Started: 30 December 2026.** This is the first content-led consumer problem-solving site in the US Site Network. Working slug: `washer-leak`. Brand and domain are not final. No domain, hosting, analytics, ads, or paid tools have been purchased or configured.
+**Started: 30 December 2026.** This is the first content-led consumer problem-solving site in the US Site Network. Working slug: `washer-leak`; public brand: **Washer Leak Help**; purchased custom domain: `washerleakhelp.com`. The site remains an MVP. No paid hosting, analytics, ads, or other paid tools have been configured.
 
 ## Audience and job to be done
 
@@ -104,7 +106,7 @@ These are target phrases, not measured keyword volumes or guaranteed ranking opp
 
 ## Current prototype
 
-`sites/washer-leak/` contains a static, no-backend two-question symptom guide. It is a functional prototype, not a production diagnosis or a substitute for professional repair. No canonical URL is published yet. Add canonical tags, sitemap and robots directives only after a production domain and deployment path are chosen.
+`sites/washer-leak/` contains a static, no-backend two-question symptom guide. It is a functional prototype, not a production diagnosis or a substitute for professional repair. The canonical URLs, sitemap and robots directives are configured for `https://washerleakhelp.com/`. The custom domain is not considered live until registrar DNS, GitHub Pages domain recognition, certificate provisioning and live URL checks all pass.
 
 
 ## Pay-per-call partner research — 30 December 2026

@@ -8,8 +8,8 @@ const read = (name) => fs.readFileSync(path.join(site, name), "utf8");
 
 test("About and FAQ pages have unique titles, descriptions, and canonical URLs", () => {
   for (const [file, canonical] of [
-    ["about.html", "https://saberbensaid2023-cmyk.github.io/us-site-network/about.html"],
-    ["faq.html", "https://saberbensaid2023-cmyk.github.io/us-site-network/faq.html"]
+    ["about.html", "https://washerleakhelp.com/about.html"],
+    ["faq.html", "https://washerleakhelp.com/faq.html"]
   ]) {
     const html = read(file);
     assert.match(html, /<title>[^<]{15,}<\/title>/);
@@ -46,4 +46,15 @@ test("home page links to About and FAQ and sitemap lists both pages", () => {
   assert.match(home, /href="about\.html"/);
   assert.match(sitemap, /\/faq\.html/);
   assert.match(sitemap, /\/about\.html/);
+});
+
+
+test("custom domain is configured at the published site root", () => {
+  assert.equal(read("CNAME").trim(), "washerleakhelp.com");
+  for (const file of ["index.html", "about.html", "faq.html"]) {
+    assert.match(read(file), /https:\/\/washerleakhelp\.com\//);
+    assert.doesNotMatch(read(file), /saberbensaid2023-cmyk\.github\.io/);
+  }
+  assert.match(read("sitemap.xml"), /https:\/\/washerleakhelp\.com\//);
+  assert.match(read("robots.txt"), /Sitemap: https:\/\/washerleakhelp\.com\/sitemap\.xml/);
 });
