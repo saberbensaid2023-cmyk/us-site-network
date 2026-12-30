@@ -68,6 +68,9 @@ def aggregate_for_test(ballots):
                         "agent_id": item["agent_id"],
                         "project_id": nomination["project_id"],
                         "claim": record["claim"],
+                        "evidence_role": record["evidence_role"],
+                        "collection_method": record["collection_method"],
+                        **{key: record[key] for key in ("serp_query", "serp_position", "serp_country", "serp_language", "serp_observed_on") if key in record},
                         "claim_review_status": "approved",
                         "us_market_relevance_status": "pass",
                     }],
@@ -94,6 +97,43 @@ class VoteAggregationTests(unittest.TestCase):
         self.assertEqual(result["unique_primary_evidence_domains"], 1)
         self.assertEqual(result["unique_observed_evidence_domains"], 1)
         self.assertEqual(result["first_choice_votes"], 1)
+
+
+    def test_google_serp_evidence_requires_manual_us_organic_result_metadata(self):
+        item = ballot("serp-agent", "serp-project")
+        item["nominations"][0]["evidence"] = [evidence_record(
+            "https://competitor.example/tool",
+            evidence_role="google_serp",
+            collection_method="manual_google_check",
+            serp_query="best niche calculator",
+            serp_position=4,
+            serp_country="US",
+            serp_language="en-US",
+            serp_observed_on="2026-12-30",
+        )]
+        self.assertEqual(MODULE.validate_ballots([item]), [])
+        report = REVIEW.build_review_queue([item], date(2026, 12, 30))
+        source = report["sources"][0]
+        self.assertTrue(source["has_google_serp_claim"])
+        self.assertEqual(source["review_checks"]["google_serp_claim_verified_if_applicable"], "pending")
+        self.assertEqual(source["citations"][0]["serp_position"], 4)
+
+    def test_google_serp_evidence_rejects_estimates_or_non_us_settings(self):
+        item = ballot("serp-agent", "serp-project")
+        item["nominations"][0]["evidence"] = [evidence_record(
+            "https://competitor.example/tool",
+            evidence_kind="estimate",
+            evidence_role="google_serp",
+            collection_method="seo_tool",
+            serp_query="best niche calculator",
+            serp_position=4,
+            serp_country="UK",
+            serp_language="en-GB",
+            serp_observed_on="2026-12-30",
+        )]
+        errors = MODULE.validate_ballots([item])
+        self.assertTrue(any("observed manual Google check" in error for error in errors))
+        self.assertTrue(any("US and en-US" in error for error in errors))
 
     def test_final_ranking_refuses_to_run_without_approved_evidence(self):
         item = ballot("a", "project-x")
