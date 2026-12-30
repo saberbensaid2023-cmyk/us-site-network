@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent research response envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ballot",
+    "research_notes"
+  ],
+  "properties": {
+    "ballot": {
+      "$ref": "../research/agent-ballot.schema.json"
+    },
+    "research_notes": {
+      "type": "string",
+      "minLength": 200
+    }
+  }
+}
