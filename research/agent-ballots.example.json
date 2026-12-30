@@ -20,7 +20,17 @@
           "https://example.com/synthetic-evidence"
         ],
         "top10_probability_pct": 35,
-        "top3_probability_pct": 8
+        "top3_probability_pct": 8,
+        "top10_probability_low_pct": 20,
+        "top10_probability_high_pct": 55,
+        "top3_probability_low_pct": 3,
+        "top3_probability_high_pct": 15,
+        "query_cluster": [
+          "sample query one",
+          "sample query two",
+          "sample query three"
+        ],
+        "forecast_rationale": "Synthetic example only: illustrative probability ranges and rationale; not a real agent finding or verified SERP analysis."
       }
     ]
   }
