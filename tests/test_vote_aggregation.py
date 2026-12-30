@@ -117,6 +117,44 @@ class VoteAggregationTests(unittest.TestCase):
         errors = MODULE.validate_ballots([item])
         self.assertTrue(any("private capture manifest" in error for error in errors))
 
+
+    def test_serp_capture_manifest_must_match_the_reviewed_ballot_exactly(self):
+        item = ballot("serp-agent", "serp-project")
+        item["nominations"][0]["evidence"] = [evidence_record(
+            "https://competitor.example/tool", evidence_role="google_serp",
+            collection_method="manual_google_check", serp_query="exact query",
+            serp_position=2, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30",
+            serp_capture={"sha256":"a"*64,"relative_path":"captures/query.png",
+                "captured_at_utc":"2026-12-30T10:00:00Z",
+                "capture_method":"manual_browser_screenshot","media_type":"image/png"})]
+        queue = REVIEW.build_review_queue([item], date(2026, 12, 30))
+        source = queue["sources"][0]
+        source["review_status"] = "approved"
+        source["review_decision"] = "approved"
+        source["reviewer"] = "reviewer"
+        source["reviewed_on"] = "2026-12-30"
+        source["review_rationale"] = "Inspected the exact result, source page, and archived screenshot."
+        for key in source["review_checks"]:
+            source["review_checks"][key] = "pass"
+        source["citations"][0]["claim_review_status"] = "approved"
+        source["citations"][0]["us_market_relevance_status"] = "pass"
+        source["citations"][0]["serp_capture"]["relative_path"] = "captures/changed.png"
+        errors = MODULE.validate_evidence_approval([item], {
+            "review_status": "human_review_approved", "sources": [source]})
+        self.assertTrue(any("unapproved or unmatched evidence claim" in error for error in errors))
+
+    def test_serp_capture_timestamp_must_include_timezone(self):
+        item = ballot("serp-agent", "serp-project")
+        item["nominations"][0]["evidence"] = [evidence_record(
+            "https://competitor.example/tool", evidence_role="google_serp",
+            collection_method="manual_google_check", serp_query="exact query",
+            serp_position=2, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30",
+            serp_capture={"sha256":"a"*64,"relative_path":"captures/query.png",
+                "captured_at_utc":"2026-12-30T10:00:00",
+                "capture_method":"manual_browser_screenshot","media_type":"image/png"})]
+        errors = MODULE.validate_ballots([item])
+        self.assertTrue(any("with timezone" in error for error in errors))
+
     def test_google_serp_evidence_requires_manual_us_organic_result_metadata(self):
         item = ballot("serp-agent", "serp-project")
         item["nominations"][0]["evidence"] = [evidence_record(
