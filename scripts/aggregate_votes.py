@@ -95,6 +95,9 @@ def aggregate(ballots: list[dict]) -> dict:
         "nominators": set(),
         "top_three": set(),
         "scores": [],
+        "top10_probabilities": [],
+        "top3_probabilities": [],
+        "rank_positions": [],
         "confidence": defaultdict(int),
         "evidence_urls": set(),
     })
@@ -110,6 +113,9 @@ def aggregate(ballots: list[dict]) -> dict:
             scores = nomination["scores"]
             weighted = sum(scores[key] * weight for key, weight in WEIGHTS.items()) / sum(WEIGHTS.values()) * 10
             item["scores"].append(weighted)
+            item["top10_probabilities"].append(nomination["top10_probability_pct"])
+            item["top3_probabilities"].append(nomination["top3_probability_pct"])
+            item["rank_positions"].append(rank)
             item["confidence"][nomination["confidence"]] += 1
             item["evidence_urls"].update(nomination["evidence"])
 
@@ -121,13 +127,17 @@ def aggregate(ballots: list[dict]) -> dict:
             "first_choice_share_pct": round(100 * len(item["nominators"]) / total_agents, 2) if total_agents else 0,
             "top_three_votes": len(item["top_three"]),
             "top_three_share_pct": round(100 * len(item["top_three"]) / total_agents, 2) if total_agents else 0,
-            "median_weighted_score": round(statistics.median(item["scores"]), 2),\n            "median_top10_probability_pct": round(statistics.median(item["top10_probabilities"]), 2),\n            "median_top3_probability_pct": round(statistics.median(item["top3_probabilities"]), 2),\n            "median_agent_rank": round(statistics.median(item["rank_positions"]), 2),
+            "median_weighted_score": round(statistics.median(item["scores"]), 2),
+            "median_top10_probability_pct": round(statistics.median(item["top10_probabilities"]), 2),
+            "median_top3_probability_pct": round(statistics.median(item["top3_probabilities"]), 2),
+            "median_agent_rank": round(statistics.median(item["rank_positions"]), 2),\n            "median_top10_probability_pct": round(statistics.median(item["top10_probabilities"]), 2),\n            "median_top3_probability_pct": round(statistics.median(item["top3_probabilities"]), 2),\n            "median_agent_rank": round(statistics.median(item["rank_positions"]), 2),
             "ballots_scored": len(item["scores"]),
             "confidence": dict(item["confidence"]),
             "unique_evidence_urls": len(item["evidence_urls"]),
             "evidence_urls": sorted(item["evidence_urls"]),
         })
     results.sort(key=lambda row: (
+        row["median_top10_probability_pct"],
         row["first_choice_share_pct"],
         row["median_weighted_score"],
         row["top_three_share_pct"],
