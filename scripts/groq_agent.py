@@ -12,7 +12,7 @@ import re
 import sqlite3
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -43,7 +43,6 @@ def _json_from_text(content: str) -> dict:
 
 
 def _check_quota(db: sqlite3.Connection) -> None:
-    now_text = utc_now().isoformat()
     day_start = utc_now().replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
     day_count = db.execute(
         "SELECT COUNT(*) AS n FROM events WHERE event_type='provider_request_started' AND occurred_at>=?",
@@ -51,7 +50,7 @@ def _check_quota(db: sqlite3.Connection) -> None:
     ).fetchone()["n"]
     minute_count = db.execute(
         "SELECT COUNT(*) AS n FROM events WHERE event_type='provider_request_started' AND occurred_at>=?",
-        ((utc_now().timestamp() - 60),)
+        ((utc_now() - timedelta(seconds=60)).isoformat(),)
     ).fetchone()["n"]
     if day_count >= DAILY_SAFE_CAP:
         raise ValueError(f"local safety cap reached: {DAILY_SAFE_CAP} provider requests per UTC day")
