@@ -44,3 +44,6 @@ Every forecast must identify 3–15 exact target queries and explain the SERP ev
 For each project, the aggregator now tracks normalized evidence URLs per agent and reports exact URLs cited by multiple agents, the agents sharing each URL, and the maximum share of ballots relying on one exact URL. It also retains shared-domain concentration metrics. URL normalization removes fragments and common tracking parameters, but keeps meaningful query parameters.
 
 These are audit flags, not automatic penalties: a shared source can be authoritative, while different URLs or domains do not prove independent research. Review the underlying sources and the agents' reasoning before interpreting agreement. Never subtract votes merely because agents cite the same source; report the overlap alongside the vote shares.
+
+
+The report also exposes scalable source-diversity indicators: total evidence citations, the percentage of citations that repeat an already-seen normalized URL, and how many agents supplied at least one URL not cited by another agent for that project. These describe citation overlap only. An exclusive URL is not automatically independent or reliable, and a repeated URL is not automatically weak. The indicators are designed to remain linear in the number of evidence citations rather than requiring an all-pairs comparison between thousands of agents.
