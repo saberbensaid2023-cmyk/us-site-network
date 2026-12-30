@@ -33,6 +33,51 @@ jobs:
         run: |
           export CHROME_PATH="$(node -e 'process.stdout.write(require("puppeteer").executablePath())')"
           npx lhci autorun --config=lighthouserc.cjs
+      - name: Print Lighthouse scores and Core Web Vitals
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const dir = '.lighthouseci';
+          if (!fs.existsSync(dir)) {
+            console.log('No .lighthouseci directory was created.');
+            process.exit(0);
+          }
+          const files = fs.readdirSync(dir).filter(name => name.endsWith('.report.json'));
+          if (!files.length) {
+            console.log('No Lighthouse report JSON files were found.');
+            process.exit(0);
+          }
+          const score = value => value == null ? 'n/a' : Math.round(value * 100);
+          const metric = (audits, id, divisor = 1) => {
+            const value = audits[id]?.numericValue;
+            return Number.isFinite(value) ? Math.round(value / divisor) : 'n/a';
+          };
+          console.log('LIGHTHOUSE MOBILE RESULTS (scores /100; timings in ms)');
+          for (const file of files.sort()) {
+            try {
+              const report = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+              const lr = report.lighthouseResult || report;
+              const cats = lr.categories || {};
+              const audits = lr.audits || {};
+              console.log(JSON.stringify({
+                page: lr.finalDisplayedUrl || lr.requestedUrl || file,
+                performance: score(cats.performance?.score),
+                accessibility: score(cats.accessibility?.score),
+                bestPractices: score(cats['best-practices']?.score),
+                seo: score(cats.seo?.score),
+                FCP_ms: metric(audits, 'first-contentful-paint'),
+                LCP_ms: metric(audits, 'largest-contentful-paint'),
+                TBT_ms: metric(audits, 'total-blocking-time'),
+                CLS: audits['cumulative-layout-shift']?.numericValue ?? 'n/a',
+                speedIndex_ms: metric(audits, 'speed-index')
+              }));
+            } catch (error) {
+              console.log('Could not parse ' + file + ': ' + error.message);
+            }
+          }
+          NODE
       - name: Save Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
