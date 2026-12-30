@@ -50,8 +50,17 @@ test("uses each contractor's own measured roof quantity when supplied", () => {
   });
   assert.equal(result.roofingSquaresA, 18);
   assert.equal(result.roofingSquaresB, 22);
+  assert.equal(result.roofingSquaresDiffer, true);
   assert.equal(result.pricePerSquareA, 12000 / 18);
   assert.equal(result.pricePerSquareB, 15000 / 22);
+  const sameQuantity = compareQuotes({
+    quoteA: { name: "A", total: 12000, items: [] },
+    quoteB: { name: "B", total: 15000, items: [] },
+    roofingSquaresA: 20,
+    roofingSquaresB: 20,
+    categories: [categories[0]]
+  });
+  assert.equal(sameQuantity.roofingSquaresDiffer, false);
 });
 
 test("rejects invalid contractor-specific roof quantities", () => {
