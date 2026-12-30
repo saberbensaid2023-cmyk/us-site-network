@@ -20,6 +20,16 @@ The initial interactive guide returns cautious, symptom-specific next steps. It 
 
 ## First content clusters
 
+The first five manually authored, symptom-specific guides are now in `sites/washer-leak/`:
+- `washer-leaking-from-bottom.html`
+- `washer-leaking-during-spin-cycle.html`
+- `washer-leaking-during-drain-cycle.html`
+- `detergent-drawer-leaking.html`
+- `washer-leaking-when-not-in-use.html`
+
+The home page links to each guide. Shared article styling is in `article.css`. The two-question diagnostic now returns location- and timing-aware fallback guidance for all 24 valid combinations, rather than collapsing most combinations into one generic answer. Tests cover all 24 combinations.
+
+
 - Washer leaking from the bottom
 - Washer leaking from the front door
 - Washer leaking from the detergent dispenser
@@ -43,7 +53,16 @@ An official AppliancePartsPros affiliate page currently advertises 7–9% commis
 Highway 61 Parts advertises 7–9%, $47 average order, 9% conversion and 30-day window: https://highway61parts.com/pages/affiliate-program
 Do not include affiliate links until accepted and disclosures are in place.
 
-## Competitor and source baseline
+## New source review — 30 December 2026
+
+A fresh manufacturer-source review supports the editorial distinctions but also confirms that broad washer-leak queries are competitive:
+- Maytag explicitly separates bottom leaks during fill, spin and drain, and notes imbalance, pump/drain path and seal possibilities: https://www.maytag.com/blog/washers-and-dryers/washing-machine-leaking.html
+- LG's US help library distinguishes front-door gasket debris, drain-filter cap seating, inlet hoses and drain-hose/standpipe overflow; several pages were updated in 2026: https://www.lg.com/us/support/help-library/lg-front-load-washing-machine-leakage-the-washing-machine-leaks-water--20155092722340
+- Samsung's US guide explains hose connections, door gasket debris, detergent type/amount and dispenser assembly: https://www.samsung.com/us/support/troubleshoot/TSG10001007/
+- Sears PartsDirect covers leaks while idle, including supply hoses and inlet valves: https://www.searspartsdirect.com/diy/article/why-is-my-washing-machine-leaking-when-not-in-use/
+
+Search-result review also found broad content from Maytag, Sears PartsDirect, manufacturer support libraries and service businesses. Therefore, the site must not claim the niche is uncontested. The plausible gap is a neutral cross-brand guide that distinguishes the first visible wet spot from where a puddle eventually collects, separates appliance leaks from household drain overflow, and helps users prepare accurate evidence for a technician. This remains a hypothesis, not a proven ranking advantage.
+
 
 - Maytag's guide provides causes by leak location and cycle phase, including bottom, fill, spin, drain and hose leaks: https://www.maytag.com/blog/washers-and-dryers/washing-machine-leaking.html
 - GE Appliances provides symptom-oriented washer troubleshooting and location clues: https://repair.geappliances.com/resources/faq/article/washer-troubleshooting-guide
@@ -51,6 +70,18 @@ Do not include affiliate links until accepted and disclosures are in place.
 - iFixit provides a community-maintained leaking-washer troubleshooting flow: https://www.ifixit.com/Troubleshooting/Washing_Machine/Leaking/484423
 
 The opportunity is not "no competitors." The hypothesis is that a neutral, highly focused, observable-symptom-first experience can be easier to use than manufacturer support pages, service-company lead pages, and broad repair catalogs. This is not yet validated by Google top-10 captures or keyword-volume data.
+
+## Initial query map (intent hypotheses; volume not yet verified)
+
+| Query cluster | Primary page | Search intent |
+|---|---|---|
+| washer leaking from bottom / underneath | `washer-leaking-from-bottom.html` | Identify source from puddle and cycle timing |
+| washer leaking during spin cycle | `washer-leaking-during-spin-cycle.html` | Diagnose cycle-specific leak |
+| washer leaking during drain cycle | `washer-leaking-during-drain-cycle.html` | Separate drain hose from household drain overflow |
+| washer detergent drawer leaking | `detergent-drawer-leaking.html` | Resolve dispenser overflow and suds questions |
+| washer leaking when not in use | `washer-leaking-when-not-in-use.html` | Understand pressurized supply or inlet valve clues |
+
+These are target phrases, not measured keyword volumes or guaranteed ranking opportunities. Do not create near-duplicate variants such as separate pages for every wording until SERP overlap and demand have been checked.
 
 ## Release gates
 
@@ -64,4 +95,4 @@ The opportunity is not "no competitors." The hypothesis is that a neutral, highl
 
 ## Current prototype
 
-`sites/washer-leak/` contains a static, no-backend two-question symptom guide. It is a functional prototype, not a production diagnosis or a substitute for professional repair. The canonical URL is a placeholder and must be replaced only after a domain is selected.
+`sites/washer-leak/` contains a static, no-backend two-question symptom guide. It is a functional prototype, not a production diagnosis or a substitute for professional repair. No canonical URL is published yet. Add canonical tags, sitemap and robots directives only after a production domain and deployment path are chosen.
