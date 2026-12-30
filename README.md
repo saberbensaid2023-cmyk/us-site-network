@@ -4,7 +4,9 @@ An extensible network of independent, useful websites for the US market, operate
 
 ## Current status
 
-The first site is now in MVP development: **RoofScope**, a roof-replacement planning and contractor-quote arithmetic tool. This is an implementation candidate, not a proven SEO winner. The project has no purchased domain, paid service, ad account, analytics property or production deployment.
+The first prototype, **RoofScope**, is retained but paused pending commercial and SEO validation. The public-web competitor review found substantial overlap with existing roof-cost calculators and contractor-quote comparison tools. The prototype is not a validated SEO opportunity, has no purchased domain, paid service, ad account, analytics property or production deployment. See [the competitive review](docs/roofscope-competitive-review-2026-12-30.md).
+
+**Current decision:** do not buy a domain, add paid services, publish the prototype as a commercial product, or expand the network until an actual US Google SERP review identifies a specific underserved homeowner task and a defensible product advantage. The existing calculator code and tests are preserved for reuse.
 
 ## Principles
 
@@ -18,9 +20,9 @@ The first site is now in MVP development: **RoofScope**, a roof-replacement plan
 ## Repository map
 
 - `config/`: network-wide defaults and locale catalogue.
-- `sites/`: registry of independently managed sites; `sites/roofscope/` contains the first static MVP.
+- `sites/`: registry of independently managed sites; `sites/roofscope/` contains the preserved static prototype.
 - `schemas/`: machine-readable configuration contracts.
-- `docs/`: architecture, roadmap, release gates, and MVP specifications.
+- `docs/`: architecture, roadmap, release gates, competitive reviews and MVP specifications.
 - `research/`: niche validation, independent-agent task template, execution plan, ballot protocol and synthetic-only example.
 - `scripts/aggregate_votes.py`: validates and aggregates ballots; it does not call an AI provider.
 - `scripts/register_serp_capture.py`: registers manually captured Google results in a private local archive and returns a SHA-256 manifest; it does not scrape or upload screenshots.
@@ -32,13 +34,13 @@ The first site is now in MVP development: **RoofScope**, a roof-replacement plan
 - `scripts/groq_agent.py`: optional, explicitly gated Groq Free-plan adapter; requires a user-supplied environment key and explicit free-tier acknowledgement.
 - `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records; it does not dispatch jobs or run agents.
 - `tests/`: regression tests for network configuration, vote aggregation, job batches and the RoofScope calculation engine.
-- `docs/roofscope-mvp.md`: first-site product scope, calculation assumptions and release gates.
+- `docs/roofscope-mvp.md`: prototype scope, calculation assumptions and release gates.
 
 **Selection priority:** choose an exact US website product with a credible, evidence-backed chance to reach Google's top 10 and selected top 3 results. No ranking is guaranteed; demand without rankability is insufficient.
 
-## First site: RoofScope
+## Preserved prototype: RoofScope
 
-RoofScope starts with roof-surface and roofing-square calculations plus a side-by-side contractor quote comparison that highlights scope differences and unclear items. It deliberately does not publish unsupported local price benchmarks. Regional material/labor ranges require dated, credible sources and a maintenance process before they can be added. See [the MVP specification](docs/roofscope-mvp.md).
+RoofScope contains roof-surface and roofing-square calculations plus a side-by-side contractor quote comparison. It deliberately does not publish unsupported local price benchmarks. The code is retained, not approved for commercial launch. Resume only if new evidence supports a distinct product and query opportunity.
 
 ## Reusable research team
 
@@ -46,4 +48,4 @@ The same logical research roster can receive a new versioned question repeatedly
 
 ## Security
 
-Never commit API keys, passwords, private customer data, ad-network credentials, or production environment files. See [SECURITY.md](SECURITY.md).
+Never commit API keys, passwords, private customer data, ad-network credentials, or production environment files. See `SECURITY.md`.
