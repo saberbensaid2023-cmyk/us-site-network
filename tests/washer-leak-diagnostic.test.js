@@ -1,6 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { diagnoseLeak } = require("../sites/washer-leak/app.js");
+const fs = require("node:fs");
+const path = require("node:path");
 
 test("back leak during filling focuses on supply connections", () => {
   const result = diagnoseLeak("back", "fill");
@@ -54,4 +56,11 @@ test("general fallback never recommends reproducing a leak", () => {
   const result = diagnoseLeak("front", "drain");
   assert.match(result.summary, /pumped out|drain/i);
   assert.match(result.caution, /Do not run another cycle/i);
+});
+
+test("home diagnostic asks for the first observed leak location safely", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/index.html"), "utf8");
+  assert.match(html, /Where did you first notice water\?/);
+  assert.match(html, /not where a puddle spread afterward/i);
+  assert.match(html, /Do not move the washer or reach underneath/i);
 });
