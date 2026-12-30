@@ -69,6 +69,20 @@ test("rejects invalid contractor-specific roof quantities", () => {
   assert.throws(() => compareQuotes({ quoteA, quoteB, roofingSquares: 20, roofingSquaresA: 0, categories }), RangeError);
 });
 
+
+test("allows two manually entered roof quantities without a calculator result", () => {
+  const result = compareQuotes({
+    quoteA: { name: "A", total: 12000, items: [] },
+    quoteB: { name: "B", total: 15000, items: [] },
+    roofingSquaresA: 18,
+    roofingSquaresB: 22,
+    categories: [categories[0]]
+  });
+  assert.equal(result.pricePerSquareA, 12000 / 18);
+  assert.equal(result.pricePerSquareB, 15000 / 22);
+  assert.equal(result.roofingSquaresDiffer, true);
+});
+
 test("enforces documented upper limits in the comparison engine", () => {
   const quoteA = { name: "A", total: 100000001, items: [] };
   const quoteB = { name: "B", total: 110, items: [] };
