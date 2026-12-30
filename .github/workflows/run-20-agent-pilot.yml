@@ -1,0 +1,68 @@
+name: Run 20-seat US opportunity research pilot
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_free_plan:
+        description: "I verified this Groq project is on the Free plan and no paid billing is enabled."
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  run-pilot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check free-only setup before any API call
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          FREE_PLAN_CONFIRMED: ${{ inputs.confirm_free_plan }}
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "Missing Actions secret GROQ_API_KEY. No provider request was sent."
+            exit 1
+          fi
+          if [ "$FREE_PLAN_CONFIRMED" != "true" ]; then
+            echo "Free-plan confirmation is required. No provider request was sent."
+            exit 1
+          fi
+      - name: Create unique 20-seat task ledger
+        id: task
+        run: |
+          TASK_ID="us-opportunity-discovery-2026-12-30-01-run-${GITHUB_RUN_ID}"
+          mkdir -p .state reports
+          python - "$TASK_ID" <<'PY'
+          import json,sys,datetime
+          task=json.load(open("tasks/us-opportunity-discovery-2026-12-30-01.json",encoding="utf-8"))
+          task["task_id"]=sys.argv[1]
+          task["created_at"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          json.dump(task,open(".state/task.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
+          PY
+          echo "task_id=$TASK_ID" >> "$GITHUB_OUTPUT"
+          python scripts/team_runner.py create-task .state/task.json
+      - name: Execute up to 20 real research seats sequentially
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_FREE_TIER_ACK: YES
+        run: |
+          python scripts/run_team_batch.py --task-id "${{ steps.task.outputs.task_id }}" --max-jobs 20 || echo "Some seats failed; only validated locked ballots will count."
+      - name: Finalize after every seat reaches a terminal state
+        run: python scripts/team_runner.py finalize "${{ steps.task.outputs.task_id }}"
+      - name: Build preliminary vote-share report
+        run: |
+          python scripts/provisional_vote_report.py --task-id "${{ steps.task.outputs.task_id }}" --output "reports/${{ steps.task.outputs.task_id }}.json"
+      - name: Upload completed pilot report
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-opportunity-discovery-${{ github.run_id }}-report
+          path: reports/*.json
+          if-no-files-found: error
+          retention-days: 30
