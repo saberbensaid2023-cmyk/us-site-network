@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Persistent research team configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "team_id",
+    "display_name",
+    "roster_mode",
+    "pilot_agent_count",
+    "max_roster_size",
+    "agent_id_prefix",
+    "provider_policy",
+    "provider_allowlist",
+    "default_paid_budget_usd"
+  ],
+  "properties": {
+    "team_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roster_mode": {
+      "const": "persistent"
+    },
+    "pilot_agent_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20000
+    },
+    "max_roster_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20000
+    },
+    "agent_id_prefix": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "provider_policy": {
+      "enum": [
+        "unconfigured",
+        "free_only",
+        "approved_allowlist"
+      ]
+    },
+    "provider_allowlist": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "default_paid_budget_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "provider_policy": {
+            "const": "unconfigured"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provider_allowlist": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}
