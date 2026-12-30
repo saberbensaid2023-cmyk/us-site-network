@@ -1,0 +1,13 @@
+{
+  "$schema": "../schemas/research-team.schema.json",
+  "team_id": "us-market-research-core",
+  "display_name": "US Market Research Core Team",
+  "roster_mode": "persistent",
+  "pilot_agent_count": 20,
+  "max_roster_size": 20000,
+  "agent_id_prefix": "us-researcher-",
+  "provider_policy": "unconfigured",
+  "provider_allowlist": [],
+  "default_paid_budget_usd": 0,
+  "notes": "Stable IDs identify reusable research seats across tasks. They do not prove persistent model memory, distinct model instances, or independent execution. A provider adapter must record actual provider/model and execution evidence for every run."
+}
