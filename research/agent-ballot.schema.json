@@ -15,7 +15,7 @@
     "nominations": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 3,
+      "maxItems": 10,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -23,7 +23,9 @@
           "project_id",
           "scores",
           "confidence",
-          "evidence"
+          "evidence",
+          "top10_probability_pct",
+          "top3_probability_pct"
         ],
         "properties": {
           "project_id": {
@@ -107,9 +109,19 @@
               "format": "uri",
               "pattern": "^https?://"
             }
+          },
+          "top10_probability_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "top3_probability_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
           }
         }
       }
     }
   }
-}
+}\n
