@@ -77,7 +77,7 @@ class WasherLeakContentTests(unittest.TestCase):
         self.assertEqual(len(titles), len(set(titles)))
 
     def test_internal_article_links_resolve(self):
-        for path in [SITE / "index.html"] + [SITE / name for name in ARTICLES]:
+        for path in [SITE / "index.html", SITE / "faq.html", SITE / "about.html"] + [SITE / name for name in ARTICLES]:
             parser = self.parse(path)
             for href in parser.links:
                 if href.startswith(("http://", "https://", "mailto:", "#")):
@@ -120,7 +120,7 @@ class WasherLeakContentTests(unittest.TestCase):
 
     def test_seo_metadata_canonicals_and_crawl_files(self):
         base = "https://saberbensaid2023-cmyk.github.io/us-site-network"
-        pages = [("index.html", "/")] + [(name, f"/{name}") for name in ARTICLES]
+        pages = [("index.html", "/")] + [(name, f"/{name}") for name in ARTICLES] + [("faq.html", "/faq.html"), ("about.html", "/about.html")]
         for filename, suffix in pages:
             html = (SITE / filename).read_text(encoding="utf-8")
             self.assertIn(f'<link rel="canonical" href="{base}{suffix}">', html)
@@ -129,7 +129,7 @@ class WasherLeakContentTests(unittest.TestCase):
             self.assertIn('type="application/ld+json"', html)
         sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<urlset", sitemap)
-        self.assertEqual(sitemap.count("<url>"), 6)
+        self.assertEqual(sitemap.count("<url>"), 8)
         robots = (SITE / "robots.txt").read_text(encoding="utf-8")
         self.assertIn(f"Sitemap: {base}/sitemap.xml", robots)
 
