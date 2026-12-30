@@ -21,7 +21,7 @@ The runner cannot authenticate without both environment variables. Never put the
 
 ## Launch the approved 20-seat pilot from GitHub Actions
 
-The repository includes a manually triggered workflow at `.github/workflows/run-20-seat-pilot.yml`. It keeps the API key in GitHub Actions Secrets, creates the local SQLite ledger on the runner, dispatches no more than 20 seats, and publishes the vote report only after every seat has reached a terminal state. If the run is interrupted or jobs remain unfinished, the workflow does not publish ballots or a partial leaderboard.
+The repository includes a manually triggered workflow at `.github/workflows/run-20-seat-pilot.yml`. It keeps the API key in GitHub Actions Secrets, creates a fresh run-specific task ID and local SQLite ledger, dispatches no more than 20 seats, and publishes the vote report only after every seat has reached a terminal state. A new manual run uses a new task ID and never mixes votes with an earlier campaign. If the run is interrupted or jobs remain unfinished, the workflow does not publish ballots or a partial leaderboard.
 
 One-time setup:
 
