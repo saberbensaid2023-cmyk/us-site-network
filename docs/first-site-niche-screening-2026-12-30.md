@@ -97,3 +97,46 @@ This wave looked beyond home-improvement calculators into vehicle/towing, well-w
 The second wave did not produce a sufficiently proven winner. A narrow junk-removal/local-disposal data product is only a hypothesis, not a recommendation: the apparent wedge depends on collecting accurate, current public disposal fees and material acceptance rules across local jurisdictions. Well-water data tools are another hypothesis but carry more health/safety and source-quality risk.
 
 Do not build either yet. The next step is to identify 3–5 more distinct problem categories, then perform actual US Google SERP checks for narrowly defined query clusters. If actual SERP inspection is unavailable, state that limitation and do not infer ranking opportunity from ordinary web search snippets.
+
+
+## Third screening wave — hobbies, utilities and consumer planning
+
+This wave tested hobby, outdoor, event, education, moving and household utility categories. Search results show several recent niche tool sites launching directly into these clusters; the presence of a new site is a warning that a "simple tool" may already be commoditized. This remains web discovery, not a Google US top-10 audit.
+
+| Candidate | Competition evidence found | Decision |
+|---|---|---|
+| Backyard birding tools (feeder recipes, seed cost, birdhouse dimensions, migration timing) | Birdiy already combines US state-specific birding tools, feeder timing, migration calendars, species identification and birdhouse dimensions; The Perch Post covers nectar, seed cost and entrance sizing; another species-size finder surfaced. | Reject as a generic first site. A possible data product would need a defensible, sourced, regularly maintained regional dataset beyond these tools. |
+| Rainwater collection yield and cistern sizing | RainwaterCalculator already maps a property and uses local rainfall history; additional US tank sizing calculators and commercial sizing services exist. | Do not build a generic sizing calculator. Potential narrow gap only if independent, better local rainfall/seasonal reliability data can be sourced and explained. |
+| Pool chemistry and chemical dosing | Multiple dedicated calculators give dosing recommendations and even compare products; service platforms bundle water chemistry with technician workflows. | Reject as first project due to strong direct competition and chemical-safety/liability exposure. |
+| Woodworking cut lists and material optimization | CutMath, Builderology, WoodCraft Corner and Cutlistor offer cut-list optimization, kerf, board-foot, wood movement, nesting and imports. | Reject generic tools; strong feature competition and more complex optimization requirements. |
+| Knitting, crochet and yarn calculators | StitchCalc, YarnPlanner, Stitchsums, Yarn Assistant and other sites cover yardage, gauge, garment sizing, stash planning, charts and pattern tools. | Reject generic calculators; possible niche only with an expert community/data asset that is not present yet. |
+| Wedding and event planning tools | Weduler lists 28 tools; WeddingMath lists 19; Soiree, Party Sums, Vesavo and broad tool directories overlap on budgets, seating, food/drinks and timelines. | Reject broad event calculator hub. A highly specific venue-contract cost audit might be investigated separately, but not approved. |
+| College affordability and financial aid comparison | CollegeData covers scholarships and SAI/net-price calculators; Niche now offers aid-letter comparison and true-cost planning; College Raptor compares schools and net price. | Reject as first project: entrenched data providers, privacy-sensitive financial inputs and difficult accuracy expectations. |
+| Moving costs, truck size and packing estimates | Extra Space Storage provides cost, truck and box calculators; moveBuddha describes a large, continuously updated quote dataset and 400,000 annual calculator users; multiple other calculators surfaced. | Reject generic moving estimator; data incumbency is a major barrier. |
+| Garden, lawn, soil and irrigation calculators | Pond.com and Zoned Garden offer broad garden tool collections; several independent calculators cover mulch, soil, fertilizer, lawn area and irrigation. | Reject generic calculator collection. Narrow regional planting or water-use data would need an official source and actual SERP gap. |
+| RV / towing electrical and payload tools | Search discovery found overlapping towing tools; RV-specific electrical, payload and campsite planning also require model-specific or safety-critical assumptions. | Not approved. Need a more targeted query cluster and verified manufacturer/source data before considering it. |
+
+### Sources surfaced in third-wave discovery
+
+- Backyard birding: https://birdiy.com/tools/ ; https://theperchpost.com/tools ; https://toolselite.com/nest-box-size-finder/
+- Rainwater: https://www.rainwatercalculator.com/ ; https://rainwatermanagement.com/contact-us/tank-sizing-form/ ; https://rainfallcollectioncalculator.com/water-tank-size-calculator.html
+- Pool dosing: https://poolstribe.com/features/water-chemistry-lsi ; https://pooldial.com/features/dosing-calculator ; https://poolbalance.app/
+- Woodworking: https://cutmath.com/ ; https://builderology.com/calculators/ ; https://woodcraftcorner.com/tools ; https://www.cutlistor.com/woodworking
+- Crafts: https://stitchcalc.com/ ; https://yarnplanner.com/ ; https://www.stitchsums.com/ ; https://yarnassistant.net/features
+- Wedding/event: https://www.weduler.com/tools/ ; https://www.weddingmath.com/ ; https://www.soireebyshe.com/wedding-planning-tools ; https://partysums.com/ ; https://vesavo.com/tools
+- College: https://www.collegedata.com/college-tools ; https://www.niche.com/truecost/ ; https://www.collegeraptor.com/Home/FAQ
+- Moving: https://www.extraspace.com/moving/tools/ ; https://www.movebuddha.com/moving-cost-calculator/ ; https://www.relocation.com/library/moving_calculator.html
+- Garden: https://www.pond.com/tools ; https://zonedgarden.com/garden-calculators/
+
+## Portfolio-level lesson after three waves
+
+The first 27+ concepts screened so far are mostly commoditized calculators, directories or tools with incumbents. That does not prove no opportunity exists; it proves the current "find a calculator niche and build it" method is too shallow.
+
+Change the search strategy before another build:
+1. Search for repeated user complaints, confusing workflows, broken public data, and expensive manual tasks — not just calculator keywords.
+2. Prefer a data/workflow advantage that can be built from stable public sources or user-provided inputs without handling sensitive information.
+3. Identify the exact long-tail task and its search intent; inspect actual US Google SERPs (not just general web search) before approval.
+4. Seek opportunities where a free utility naturally supports a useful original reference guide and a legitimate affiliate product category, without forcing ads or affiliate links.
+5. Reject markets where incumbents already own the core dataset, where safety/legal advice is central, or where the tool's output cannot be verified.
+
+No winner is approved from this wave. The next research round should explore underserved information workflows and document/data explainers, not produce another list of generic calculators.
