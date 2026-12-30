@@ -97,3 +97,16 @@ test("technician summary can be printed or saved as a PDF without an added libra
   assert.match(script, /printButton\.id = "print-report"/);
   assert.match(styles, /#result button/);
 });
+
+
+test("mobile header keeps secondary site navigation available", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/index.html"), "utf8");
+  const styles = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/styles.css"), "utf8");
+  assert.match(html, /<details class="mobile-menu">[\s\S]*?<summary>Menu/);
+  for (const href of ["#how-it-works", "#guides", "faq.html", "about.html"]) {
+    assert.match(html, new RegExp(`href="${href.replace(/[.*+?^${}()|[\\]\\]/g, "\\\\$&")}"`));
+  }
+  assert.match(styles, /\.mobile-menu\{display:none\}/);
+  assert.match(styles, /\.mobile-menu\{display:block;position:relative/);
+  assert.match(styles, /\.mobile-menu-panel a:focus-visible/);
+});
