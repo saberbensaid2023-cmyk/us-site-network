@@ -34,3 +34,24 @@ test("uncertain answers produce cautious general guidance", () => {
 test("invalid answers are rejected", () => {
   assert.throws(() => diagnoseLeak("ceiling", "spin"), /valid leak location and timing/);
 });
+
+test("all 24 valid location and timing combinations return safe guidance", () => {
+  const locations = ["front", "back", "under", "unknown"];
+  const timings = ["fill", "wash", "spin", "drain", "off", "unknown"];
+  for (const location of locations) {
+    for (const timing of timings) {
+      const result = diagnoseLeak(location, timing);
+      assert.equal(typeof result.title, "string");
+      assert.ok(result.title.length > 10);
+      assert.ok(result.summary.length > 30);
+      assert.ok(result.checks.length >= 3);
+      assert.ok(result.caution.length > 20);
+    }
+  }
+});
+
+test("general fallback never recommends reproducing a leak", () => {
+  const result = diagnoseLeak("front", "drain");
+  assert.match(result.summary, /pumped out|drain/i);
+  assert.match(result.caution, /Do not run another cycle/i);
+});
