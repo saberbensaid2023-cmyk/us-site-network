@@ -20,7 +20,7 @@ def build_review_queue(ballots: list[dict], as_of: date | None = None, stale_aft
         raise ValueError("stale_after_days must be at least 1")
     errors = validate_ballots(ballots)
     if errors:
-        raise ValueError("Invalid ballots:\\n" + "\\n".join(errors))
+        raise ValueError("Invalid ballots:\n" + "\n".join(errors))
 
     sources = defaultdict(list)
     for ballot in ballots:
@@ -103,7 +103,7 @@ def main() -> int:
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
-    rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\\n"
+    rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")
     else:
