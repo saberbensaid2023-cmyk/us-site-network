@@ -263,6 +263,11 @@ def aggregate(ballots: list[dict], evidence_approval: dict | None = None) -> dic
         "total_evidence_citations": 0,
         "source_type_counts": defaultdict(int),
         "evidence_kind_counts": defaultdict(int),
+        "evidence_role_counts": defaultdict(int),
+        "collection_method_counts": defaultdict(int),
+        "google_serp_queries": set(),
+        "manual_google_serp_observations": 0,
+        "seo_tool_estimate_citations": 0,
         "primary_evidence_domains": set(),
         "observed_evidence_domains": set(),
         "evidence_domains": set(),
@@ -300,6 +305,13 @@ def aggregate(ballots: list[dict], evidence_approval: dict | None = None) -> dic
                 item["total_evidence_citations"] += 1
                 item["source_type_counts"][evidence_record["source_type"]] += 1
                 item["evidence_kind_counts"][evidence_record["evidence_kind"]] += 1
+                item["evidence_role_counts"][evidence_record["evidence_role"]] += 1
+                item["collection_method_counts"][evidence_record["collection_method"]] += 1
+                if evidence_record["evidence_role"] == "google_serp":
+                    item["manual_google_serp_observations"] += 1
+                    item["google_serp_queries"].add(evidence_record["serp_query"])
+                if evidence_record["collection_method"] == "seo_tool" and evidence_record["evidence_kind"] == "estimate":
+                    item["seo_tool_estimate_citations"] += 1
                 domain = (urlparse(normalized_url).hostname or "").lower()
                 if evidence_record["source_type"] == "primary":
                     item["primary_evidence_domains"].add(domain)
@@ -333,6 +345,11 @@ def aggregate(ballots: list[dict], evidence_approval: dict | None = None) -> dic
             "source_type_counts": dict(item["source_type_counts"]),
             "primary_source_citation_share_pct": round(100 * item["source_type_counts"]["primary"] / item["total_evidence_citations"], 2) if item["total_evidence_citations"] else 0,
             "evidence_kind_counts": dict(item["evidence_kind_counts"]),
+            "evidence_role_counts": dict(item["evidence_role_counts"]),
+            "collection_method_counts": dict(item["collection_method_counts"]),
+            "manual_google_serp_observations": item["manual_google_serp_observations"],
+            "unique_google_serp_queries": len(item["google_serp_queries"]),
+            "seo_tool_estimate_citations": item["seo_tool_estimate_citations"],
             "observed_claim_share_pct": round(100 * item["evidence_kind_counts"]["observed"] / item["total_evidence_citations"], 2) if item["total_evidence_citations"] else 0,
             "estimate_claim_share_pct": round(100 * item["evidence_kind_counts"]["estimate"] / item["total_evidence_citations"], 2) if item["total_evidence_citations"] else 0,
             "hypothesis_claim_share_pct": round(100 * item["evidence_kind_counts"]["hypothesis"] / item["total_evidence_citations"], 2) if item["total_evidence_citations"] else 0,
