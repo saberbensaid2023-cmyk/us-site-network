@@ -95,3 +95,10 @@ The final report exposes a separate evidence profile for each project:
 These fields are diagnostics, not automatic truth scores. A primary source can still be irrelevant or misread; an observed claim can still be weakly measured; multiple domains can repeat the same underlying dataset. The mandatory human gate checks that the cited page supports each exact claim and that the source is relevant to the US market.
 
 **Do not silently blend these evidence-profile percentages into agent votes or Google ranking forecasts.** The current ranking order remains based on the agents' forecast and ballot signals; evidence diagnostics are shown alongside it so reviewers can spot projects whose apparent consensus rests mostly on estimates, hypotheses, or concentrated sources. A future evidence-adjusted ranking would need a separately documented, calibrated method and historical outcome data before it can affect the winner.
+
+
+## Distinguish observed Google rankings from SEO estimates
+
+Evidence records now require an `evidence_role` and `collection_method`. A ranking result can be labeled `google_serp` only with `observed` evidence collected by `manual_google_check`, including exact query, ranking URL, organic position 1–10, US country, en-US language, and observation date. Search-volume, CPC, keyword difficulty, and estimated traffic are estimates from an `seo_tool`; they are not Google ranking observations.
+
+The human review queue preserves these fields. If any citation for a source claims a Google SERP observation, the reviewer must explicitly pass the Google SERP check; the finalizer and ranking gate reject a not-applicable or pending decision for that source. Sources with no SERP claims must use not_applicable. These controls validate metadata and record human decisions; they do not automatically query Google or prove a reviewer was correct. The research adapter's Exa/browser search is not a Google SERP measurement and must never be represented as one.
