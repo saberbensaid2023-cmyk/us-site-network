@@ -62,11 +62,27 @@ class SerpCaptureQueueTests(unittest.TestCase):
         self.assertEqual(result["unique_query_count"], 3)
         self.assertEqual(result["selected_query_count"], 2)
 
+
+    def test_selection_caps_queries_per_project_for_broader_coverage(self):
+        queries_a = [f"project alpha query {i}" for i in range(1, 8)]
+        queries_b = [f"project beta query {i}" for i in range(1, 8)]
+        ballots = [
+            make_ballot("agent-a", "project-a", queries_a),
+            make_ballot("agent-b", "project-b", queries_b),
+        ]
+        result = MODULE.build_serp_queue(ballots, limit=50, max_per_project=3)
+        counts = result["selected_query_counts_by_project"]
+        self.assertEqual(counts["project-a"], 3)
+        self.assertEqual(counts["project-b"], 3)
+        self.assertEqual(result["selected_query_count"], 6)
+
     def test_rejects_invalid_ballots_and_nonpositive_limit(self):
         with self.assertRaisesRegex(ValueError, "Invalid ballots"):
             MODULE.build_serp_queue([{"agent_id": "bad"}])
         with self.assertRaisesRegex(ValueError, "positive integer"):
             MODULE.build_serp_queue([], limit=0)
+        with self.assertRaisesRegex(ValueError, "positive integer"):
+            MODULE.build_serp_queue([], max_per_project=0)
 
 
 if __name__ == "__main__":
