@@ -70,7 +70,7 @@ def aggregate_for_test(ballots):
                         "claim": record["claim"],
                         "evidence_role": record["evidence_role"],
                         "collection_method": record["collection_method"],
-                        **{key: record[key] for key in ("serp_query", "serp_position", "serp_country", "serp_language", "serp_observed_on", "serp_capture_url") if key in record},
+                        **{key: record[key] for key in ("serp_query", "serp_position", "serp_country", "serp_language", "serp_observed_on", "serp_capture") if key in record},
                         "claim_review_status": "approved",
                         "us_market_relevance_status": "pass",
                     }],
@@ -104,9 +104,9 @@ class VoteAggregationTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         schema = json.loads((root / "research/agent-ballot.schema.json").read_text(encoding="utf-8"))
         evidence_schema = schema["properties"]["nominations"]["items"]["properties"]["evidence"]["items"]
-        self.assertNotIn("serp_capture_url", evidence_schema["required"])
+        self.assertNotIn("serp_capture", evidence_schema["required"])
         serp_rule = next(rule for rule in evidence_schema["allOf"] if rule.get("if", {}).get("properties", {}).get("evidence_role", {}).get("const") == "google_serp")
-        self.assertIn("serp_capture_url", serp_rule["then"]["required"])
+        self.assertIn("serp_capture", serp_rule["then"]["required"])
 
     def test_manual_google_serp_ballot_rejects_missing_capture(self):
         item = ballot("serp-agent", "serp-project")
@@ -128,7 +128,7 @@ class VoteAggregationTests(unittest.TestCase):
             serp_country="US",
             serp_language="en-US",
             serp_observed_on="2026-12-30",
-            serp_capture_url="https://evidence.example/captures/query-2026-12-30.png",
+            serp_capture={"sha256":"a"*64,"relative_path":"captures/query.png","captured_at_utc":"2026-12-30T10:00:00Z","capture_method":"manual_browser_screenshot","media_type":"image/png"},
         )]
         self.assertEqual(MODULE.validate_ballots([item]), [])
         report = REVIEW.build_review_queue([item], date(2026, 12, 30))
@@ -149,7 +149,7 @@ class VoteAggregationTests(unittest.TestCase):
             serp_country="UK",
             serp_language="en-GB",
             serp_observed_on="2026-12-30",
-            serp_capture_url="https://evidence.example/captures/query-2026-12-30.png",
+            serp_capture={"sha256":"a"*64,"relative_path":"captures/query.png","captured_at_utc":"2026-12-30T10:00:00Z","capture_method":"manual_browser_screenshot","media_type":"image/png"},
         )]
         errors = MODULE.validate_ballots([item])
         self.assertTrue(any("observed manual Google check" in error for error in errors))
@@ -162,7 +162,7 @@ class VoteAggregationTests(unittest.TestCase):
             evidence_record("https://ranked.example/page", evidence_role="google_serp",
                 collection_method="manual_google_check", serp_query="exact US query",
                 serp_position=3, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30",
-                serp_capture_url="https://evidence.example/captures/query-2026-12-30.png"),
+                serp_capture={"sha256":"a"*64,"relative_path":"captures/query.png","captured_at_utc":"2026-12-30T10:00:00Z","capture_method":"manual_browser_screenshot","media_type":"image/png"}),
             evidence_record("https://seo-tool.example/metrics", evidence_kind="estimate",
                 evidence_role="search_demand", collection_method="seo_tool"),
         ]
@@ -178,7 +178,7 @@ class VoteAggregationTests(unittest.TestCase):
             "https://competitor.example/tool", evidence_role="google_serp",
             collection_method="manual_google_check", serp_query="exact query",
             serp_position=2, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30",
-            serp_capture_url="https://evidence.example/captures/query-2026-12-30.png")]
+            serp_capture={"sha256":"a"*64,"relative_path":"captures/query.png","captured_at_utc":"2026-12-30T10:00:00Z","capture_method":"manual_browser_screenshot","media_type":"image/png"})]
         queue = REVIEW.build_review_queue([item], date(2026, 12, 30))
         source = queue["sources"][0]
         source["review_status"] = "approved"
