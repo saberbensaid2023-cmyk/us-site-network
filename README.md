@@ -35,7 +35,7 @@ The first prototype, **RoofScope**, is retained but paused pending commercial an
 - `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records; it does not dispatch jobs or run agents.
 - `tests/`: regression tests for network configuration, vote aggregation, job batches, the RoofScope calculation engine and Washer Leak Help diagnostic logic.
 - `docs/roofscope-mvp.md`: prototype scope, calculation assumptions and release gates.
-- `sites/washer-leak/`: static symptom-first washer-leak diagnostic MVP.
+- `sites/washer-leak/`: static symptom-first washer-leak diagnostic MVP plus five manually authored, interlinked guides (bottom leak, spin-cycle leak, drain-cycle leak, detergent-drawer leak, and leak while idle).
 - `docs/washer-leak-mvp.md`: project scope, competitor baseline, monetization hypotheses and release gates.
 
 **Selection priority:** choose an exact US website product with a credible, evidence-backed chance to reach Google's top 10 and selected top 3 results. No ranking is guaranteed; demand without rankability is insufficient.
