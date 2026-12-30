@@ -219,7 +219,7 @@ def validate_evidence_approval(ballots: list[dict], approval: dict) -> list[str]
                               citation.get("evidence_role"), citation.get("collection_method"),
                               citation.get("serp_query"), citation.get("serp_position"),
                               citation.get("serp_country"), citation.get("serp_language"),
-                              citation.get("serp_observed_on"), citation.get("serp_capture_url"))
+                              citation.get("serp_observed_on"), citation.get("serp_capture_url")))
     for ballot in ballots:
         for nomination in ballot.get("nominations", []):
             for record in nomination.get("evidence", []):
