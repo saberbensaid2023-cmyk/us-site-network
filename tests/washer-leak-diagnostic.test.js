@@ -110,3 +110,17 @@ test("mobile header keeps secondary site navigation available", () => {
   assert.match(styles, /\.mobile-menu\{display:block;position:relative/);
   assert.match(styles, /\.mobile-menu-panel a:focus-visible/);
 });
+
+
+test("guided diagnostic exposes accessible progress, step relationships, and focus targets", () => {
+  const script = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/app.js"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/index.html"), "utf8");
+  assert.match(script, /setAttribute\("role", "progressbar"\)/);
+  assert.match(script, /setAttribute\("aria-valuenow", first \? "1" : "2"\)/);
+  assert.match(script, /setAttribute\("aria-valuetext", first \? "Step 1 of 2" : "Step 2 of 2"\)/);
+  assert.match(script, /setAttribute\("aria-controls", "timing-step"\)/);
+  assert.match(script, /resultTitle\.focus\(\)/);
+  assert.match(html, /id="location-step" aria-describedby="location-hint"/);
+  assert.match(html, /id="timing-step" aria-describedby="timing-hint"/);
+  assert.match(html, /aria-labelledby="result-title"/);
+});
