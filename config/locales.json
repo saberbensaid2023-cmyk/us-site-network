@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "locales": [
+    { "code": "en-US", "name": "English (United States)", "tier": "core", "direction": "ltr" },
+    { "code": "es-US", "name": "Español (Estados Unidos)", "tier": "core", "direction": "ltr" },
+    { "code": "zh-CN", "name": "简体中文", "tier": "expansion", "direction": "ltr" },
+    { "code": "fil-PH", "name": "Filipino", "tier": "expansion", "direction": "ltr" },
+    { "code": "vi-VN", "name": "Tiếng Việt", "tier": "expansion", "direction": "ltr" },
+    { "code": "ar", "name": "العربية", "tier": "expansion", "direction": "rtl" }
+  ],
+  "policy": {
+    "defaultEnabledLocales": ["en-US"],
+    "enablePerSite": true,
+    "additionalLocalesAllowed": true,
+    "requireHumanLocalizationReview": true,
+    "doNotPublishMachineOnlyTranslations": true
+  }
+}
