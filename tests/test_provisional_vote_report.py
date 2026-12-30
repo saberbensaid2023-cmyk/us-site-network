@@ -80,6 +80,8 @@ class ProvisionalVoteReportTests(unittest.TestCase):
             self.assertEqual(report["vote_denominator"], 2)
             self.assertEqual(report["target_agents"], 20)
             self.assertEqual(report["job_status_counts"], {"failed": 1, "planned": 1, "validated": 2})
+            self.assertFalse(report["all_jobs_terminal"])
+            self.assertEqual(report["unfinished_job_status_counts"], {"planned": 1})
             projects = {p["project_id"]: p for p in report["top_projects_by_nomination_share"]}
             self.assertEqual(projects["roof-quote-checker"]["nomination_share_pct"], 100.0)
             self.assertEqual(projects["roof-quote-checker"]["first_choice_share_pct"], 50.0)
@@ -101,6 +103,7 @@ class ProvisionalVoteReportTests(unittest.TestCase):
 
             report = REPORT.build_report(db_path, "pilot")
             self.assertEqual(report["valid_locked_ballots"], 0)
+            self.assertFalse(report["all_jobs_terminal"])
             self.assertEqual(report["top_projects_by_nomination_share"], [])
 
 
