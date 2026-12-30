@@ -63,7 +63,7 @@ class GroqAdapterTests(unittest.TestCase):
         self.assertNotIn("Other agent private notes",json.dumps(summaries))
 
     def test_free_pilot_uses_conservative_token_budget_and_spacing(self):
-        self.assertEqual(GROQ.MAX_COMPLETION_TOKENS, 2500)
+        self.assertEqual(GROQ.MAX_COMPLETION_TOKENS, 2000)
         self.assertEqual(GROQ.run_one.__defaults__[0], 60.0)
 
     def test_response_schema_contract_exists(self):
