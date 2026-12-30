@@ -59,6 +59,10 @@ class VoteAggregationTests(unittest.TestCase):
             nomination = ballot("a", f"project-{index}")["nominations"][0]
             nomination["top10_probability_pct"] = 90 - index * 5
             nomination["top3_probability_pct"] = 30 - index * 2
+            nomination["top10_probability_low_pct"] = max(0, nomination["top10_probability_pct"] - 10)
+            nomination["top10_probability_high_pct"] = min(100, nomination["top10_probability_pct"] + 10)
+            nomination["top3_probability_low_pct"] = max(0, nomination["top3_probability_pct"] - 5)
+            nomination["top3_probability_high_pct"] = min(100, nomination["top3_probability_pct"] + 5)
             item["nominations"].append(nomination)
         report = MODULE.aggregate([item])
         self.assertEqual(report["unique_projects"], 10)
