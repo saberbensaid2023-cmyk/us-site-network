@@ -47,12 +47,14 @@
       </section>
     </section>
     <section class="quote-tool" id="compare-quotes" aria-labelledby="quote-title">
-<div class="section-heading"><p class="eyebrow">Compare contractor bids</p><h2 id="quote-title">Compare two roofing quotes side by side</h2><p>Enter the total and mark what each quote says about the same work. This tool highlights differences and unclear items; it does not rate contractors or decide which price is fair.</p></div>
+<div class="section-heading"><p class="eyebrow">Compare contractor bids</p><h2 id="quote-title">Compare two roofing quotes side by side</h2><p>Enter each total and, if the contractor measured a different roof quantity, its roofing-square count. Leave quantity blank to use the calculator result above. This tool highlights differences and unclear items; it does not rate contractors or decide which price is fair.</p></div>
 <div class="quote-input-grid">
 <label>First contractor / quote name<input id="quote-a-name" type="text" maxlength="80" value="Quote A" required></label>
 <label>First quote total <span class="unit">USD</span><input id="quote-a-total" type="number" min="0" max="100000000" step="0.01" placeholder="e.g. 14500" required></label>
 <label>Second contractor / quote name<input id="quote-b-name" type="text" maxlength="80" value="Quote B" required></label>
 <label>Second quote total <span class="unit">USD</span><input id="quote-b-total" type="number" min="0" max="100000000" step="0.01" placeholder="e.g. 16200" required></label>
+<label>First quote roof quantity <span class="unit">roofing squares · optional</span><input id="quote-a-squares" type="number" min="0.01" max="1000000" step="0.01" placeholder="Use calculator result"></label>
+<label>Second quote roof quantity <span class="unit">roofing squares · optional</span><input id="quote-b-squares" type="number" min="0.01" max="1000000" step="0.01" placeholder="Use calculator result"></label>
 </div>
 <p class="comparison-hint">For each item, choose included, excluded, unclear, or not applicable. Add an amount only when the quote lists it separately.</p>
 <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">Work item</th><th scope="col">Quote A</th><th scope="col">Quote B</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
