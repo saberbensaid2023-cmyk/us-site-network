@@ -25,7 +25,13 @@
           "confidence",
           "evidence",
           "top10_probability_pct",
-          "top3_probability_pct"
+          "top3_probability_pct",
+          "query_cluster",
+          "forecast_rationale",
+          "top10_probability_low_pct",
+          "top10_probability_high_pct",
+          "top3_probability_low_pct",
+          "top3_probability_high_pct"
         ],
         "properties": {
           "project_id": {
@@ -119,9 +125,80 @@
             "type": "number",
             "minimum": 0,
             "maximum": 100
+          },
+          "query_cluster": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 15,
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "forecast_rationale": {
+            "type": "string",
+            "minLength": 50
+          },
+          "top10_probability_low_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "top10_probability_high_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "top3_probability_low_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "top3_probability_high_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
           }
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "properties": {
+        "nominations": {
+          "items": {
+            "allOf": [
+              {
+                "properties": {
+                  "top10_probability_low_pct": {
+                    "maximum": 100
+                  },
+                  "top10_probability_pct": {
+                    "minimum": 0
+                  },
+                  "top10_probability_high_pct": {
+                    "minimum": 0
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "top3_probability_low_pct": {
+                    "maximum": 100
+                  },
+                  "top3_probability_pct": {
+                    "minimum": 0
+                  },
+                  "top3_probability_high_pct": {
+                    "minimum": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
 }
