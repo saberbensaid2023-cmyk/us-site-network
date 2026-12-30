@@ -51,19 +51,21 @@ def review_errors(report: dict) -> list[str]:
         for key in REQUIRED_SOURCE_CHECKS:
             if checks.get(key) != "pass":
                 errors.append(f"{prefix}: review check {key} must be pass")
-        if checks.get("google_serp_claim_verified_if_applicable") not in {"pass", "not_applicable"}:
-            errors.append(f"{prefix}: Google SERP review must be pass or not_applicable")
         citations = source.get("citations")
         if not isinstance(citations, list) or not citations:
             errors.append(f"{prefix}: at least one linked claim is required")
             continue
+        has_serp_claim = any(isinstance(item, dict) and item.get("evidence_role") == "google_serp" for item in citations)
+        expected_serp_review = "pass" if has_serp_claim else "not_applicable"
+        if checks.get("google_serp_claim_verified_if_applicable") != expected_serp_review:
+            errors.append(f"{prefix}: Google SERP review must be {expected_serp_review} based on its citations")
         for c_index, citation in enumerate(citations):
             cp = f"{prefix}.citations[{c_index}]"
             if not isinstance(citation, dict):
                 errors.append(f"{cp}: citation must be an object")
                 continue
-            if not all(isinstance(citation.get(key), str) and citation[key].strip() for key in ("agent_id", "project_id", "claim")):
-                errors.append(f"{cp}: agent_id, project_id, and claim are required")
+            if not all(isinstance(citation.get(key), str) and citation[key].strip() for key in ("agent_id", "project_id", "claim", "evidence_role", "collection_method")):
+                errors.append(f"{cp}: agent_id, project_id, claim, evidence_role, and collection_method are required")
             if citation.get("claim_review_status") != "approved":
                 errors.append(f"{cp}: claim_review_status must be approved")
             if citation.get("us_market_relevance_status") != "pass":
