@@ -303,7 +303,10 @@
         nextButton.disabled = true;
         showStep(1);
         const firstLegend = locationStep.querySelector("legend");
-        if (firstLegend) firstLegend.focus();
+        if (firstLegend) {
+          firstLegend.setAttribute("tabindex", "-1");
+          firstLegend.focus();
+        }
         form.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
