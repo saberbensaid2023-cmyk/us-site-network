@@ -279,3 +279,34 @@ No applications have been submitted, no accounts created, no terms accepted, and
 6. Ray Advertising / Service Direct — keep as secondary comparisons.
 
 No publisher application has been submitted, no account has been opened, no agreement accepted and no tracking number or call CTA activated. No income forecast is justified until written rates, approval, traffic and billable-call data exist.
+
+
+### Preliminary organic-search competition review — 30 December 2026
+
+This is a directional public search review, not a captured Google US top-10 dataset. Search-engine results vary by location, personalization and device; no exact rank positions, keyword-volume exports or paid SEO-tool metrics have been verified. Do not treat this section as proof of ranking difficulty or search demand.
+
+#### Observed competing page types
+
+- Manufacturer education: Maytag publishes a broad washer-leak guide that already separates bottom leaks by spin and drain phase. This directly overlaps the MVP's timing dimension: https://www.maytag.com/blog/washers-and-dryers/washing-machine-leaking.html
+- Large repair-service lead pages: Sears Home Services has dedicated symptom pages for bottom leaks and brand-specific pages for LG, Samsung and Maytag. Its content covers supply hoses, drain hoses, standpipe overflow, door boots, dispensers and internal components, then directs readers to book repair. Examples: https://www.searshomeservices.com/symptom/washer-leaking-from-bottom and https://www.searshomeservices.com/symptom/lg-washer-leaking-from-bottom
+- Parts/DIY publishers: Sears PartsDirect covers leaks while the machine is off and intermittent leaks, with a parts/repair orientation: https://www.searspartsdirect.com/diy/article/why-is-my-washing-machine-leaking-when-not-in-use/
+- Appliance service businesses: local repair companies publish brand-specific leak pages and direct visitors to their own repair service. Example: https://www.assinc.com/blog/bosch-front-load-washer-leaking-water/
+
+#### What this means for our five existing pages
+
+1. **Bottom leak** is not an open niche. Strong incumbents already cover it comprehensively. Our only plausible editorial distinction is to explain that the puddle's final location may differ from the first escape point, and to separate an appliance leak from household standpipe overflow without telling readers to open or tip the machine.
+2. **Spin-cycle leak** overlaps Maytag's explicit section. A page that merely lists pump/seal/imbalance causes is not enough; it must help distinguish splashing/oversudsing, load imbalance and water escaping only during high-speed operation through safe observations.
+3. **Drain-cycle leak** can be differentiated by helping the reader tell a leaking appliance drain hose/pump from a backed-up household standpipe. This is a meaningful handoff between appliance repair and plumbing, and avoids sending every visitor to the wrong service.
+4. **Detergent drawer leak** has manufacturer and service-business coverage. The most useful distinct angle is newly installed machines, drawer insert/softener compartment seating, detergent type/dose, and warranty-safe checks—not generic cleaning advice alone.
+5. **Leak while off** already has a strong Sears PartsDirect page. The practical distinction worth emphasizing is whether the tub water level changes while the machine is disconnected from power, versus water appearing only after a prior cycle; do not advise unsafe electrical testing.
+
+#### Search-demand and SERP gate — still not passed
+
+- No reliable exact US monthly search volume has been retrieved for the five primary query clusters. Public search snippets and broad category estimates are not substitutes for query-level volume.
+- No reproducible Google US top-10 capture has been saved for 20–30 exact queries. General web search results in this review are useful competitor discovery, not a Google rank audit.
+- Semrush and Ahrefs describe keyword volume, intent, KD and top-ranking page data as the appropriate metrics, but their public checker pages do not expose the requested query-level data without submitting each keyword through their tools: https://www.semrush.com/analytics/keywordoverview/ and https://ahrefs.com/keyword-difficulty/
+- Therefore, do not add more near-duplicate articles, buy a domain, launch, or forecast traffic based on this evidence alone.
+
+#### Decision
+
+Freeze expansion of the article count. Preserve the existing five pages and two-question diagnostic. The next product improvement should be a distinct, safe evidence-gathering flow that records first visible wet spot, cycle phase, whether the machine was off, front-load/top-load, and whether the house standpipe itself overflows—then produces a concise technician-ready summary. Build it only after confirming that it improves user utility and does not encourage running another cycle or inspecting wet electrical/internal parts. Revisit content expansion only after query-level demand and a reproducible US SERP review identify a specific gap.
