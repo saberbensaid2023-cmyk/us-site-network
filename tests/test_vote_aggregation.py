@@ -142,6 +142,22 @@ class VoteAggregationTests(unittest.TestCase):
         self.assertEqual(row["shared_evidence_url_count"], 0)
         self.assertEqual(row["shared_evidence_url_details"], [])
 
+    def test_evidence_diversity_reports_exclusive_sources_and_duplicate_rate(self):
+        first = ballot("a", "project-x")
+        second = ballot("b", "project-x")
+        third = ballot("c", "project-x")
+        first["nominations"][0]["evidence"] = [
+            "https://shared.example/report", "https://unique-a.example/report"
+        ]
+        second["nominations"][0]["evidence"] = ["https://shared.example/report"]
+        third["nominations"][0]["evidence"] = ["https://unique-c.example/report"]
+        row = MODULE.aggregate([first, second, third])["ranked_projects"][0]
+        self.assertEqual(row["total_evidence_citations"], 4)
+        self.assertEqual(row["unique_evidence_urls"], 3)
+        self.assertEqual(row["evidence_url_duplicate_citation_rate_pct"], 25.0)
+        self.assertEqual(row["agents_with_at_least_one_exclusive_url"], 2)
+        self.assertEqual(row["agents_with_exclusive_url_share_pct"], 66.67)
+
     def test_evidence_normalization_preserves_distinct_query_parameters(self):
         a = MODULE.normalize_evidence_url("https://example.com/tool?mode=roof&utm_campaign=x#top")
         b = MODULE.normalize_evidence_url("https://example.com/tool?mode=deck")
