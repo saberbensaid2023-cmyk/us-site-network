@@ -66,7 +66,7 @@ def build_prompt(task: dict, agent_id: str, template: str) -> str:
         f"Task title: {task['title']}\n"
         f"Task question: {task['prompt']}\n"
         f"Research scope: {json.dumps(task.get('research_scope', []), ensure_ascii=False)}\n"
-        "You must use browser search to inspect real current US search results. Clearly distinguish "
+        "You must use browser search to inspect real current US web results. Browser search is powered by Exa and is NOT proof of Google's exact organic SERP. Never describe Exa results as Google's top ten. Only claim a Google SERP was inspected if you actually accessed the Google results page with US location/language context; otherwise mark exact Google SERP evidence unavailable, disclose the limitation and lower confidence. Clearly distinguish "
         "observed URLs from estimates. If you cannot inspect a required SERP, disclose the gap and "
         "lower confidence; never invent URLs, search volumes, CPC, backlinks or metrics.\n\n"
         "RESEARCH PROTOCOL:\n" + template + "\n\n"
@@ -203,6 +203,8 @@ def run_one(db: sqlite3.Connection, task_id: str, agent_id: str, root: Path,
         current = db.execute("SELECT status FROM jobs WHERE job_id=?", (job_id,)).fetchone()["status"]
         if current == "running":
             transition_job(db, job_id, "failed", {"error_type": type(exc).__name__})
+        elif current == "submitted":
+            transition_job(db, job_id, "rejected", {"error_type": type(exc).__name__})
         with db:
             db.execute("INSERT INTO events(task_id,job_id,event_type,from_status,to_status,occurred_at,detail_json) VALUES(?,?,?,?,?,?,?)", (
                 task_id, job_id, "provider_execution_failed", current, "failed", utc_now().isoformat(),
