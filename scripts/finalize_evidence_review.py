@@ -64,14 +64,14 @@ def main() -> int:
         report = json.loads(args.input.read_text(encoding="utf-8"))
         errors = review_errors(report)
         if errors:
-            raise ValueError("Evidence review is not approved:\\n" + "\\n".join(errors))
+            raise ValueError("Evidence review is not approved:\n" + "\n".join(errors))
         approved = {
             "review_status": "human_review_approved",
             "source_count": len(report["sources"]),
             "sources": report["sources"],
             "warning": "Human review approval records reviewer decisions; it is not a guarantee of commercial success or future ranking.",
         }
-        rendered = json.dumps(approved, ensure_ascii=False, indent=2) + "\\n"
+        rendered = json.dumps(approved, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             args.output.write_text(rendered, encoding="utf-8")
         else:
