@@ -14,52 +14,71 @@ ARTICLES = [
 ]
 
 
-class LinksParser(HTMLParser):
+class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
         self.title_text = False
+        self.h1_depth = 0
+        self.h1_count = 0
         self.title = []
+        self.h1 = []
+        self.text = []
 
     def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
         if tag == "a":
-            href = dict(attrs).get("href")
+            href = attrs.get("href")
             if href:
                 self.links.append(href)
         if tag == "title":
             self.title_text = True
+        if tag == "h1":
+            self.h1_depth += 1
+            self.h1_count += 1
 
     def handle_endtag(self, tag):
         if tag == "title":
             self.title_text = False
+        if tag == "h1" and self.h1_depth:
+            self.h1_depth -= 1
 
     def handle_data(self, data):
+        self.text.append(data)
         if self.title_text:
             self.title.append(data)
+        if self.h1_depth:
+            self.h1.append(data)
 
 
 class WasherLeakContentTests(unittest.TestCase):
-    def test_all_article_files_exist_and_have_unique_titles(self):
+    def parse(self, path):
+        parser = PageParser()
+        parser.feed(path.read_text(encoding="utf-8"))
+        return parser
+
+    def test_all_article_files_have_unique_titles_and_one_clear_h1(self):
         titles = []
         for filename in ARTICLES:
             path = SITE / filename
             self.assertTrue(path.is_file(), filename)
             html = path.read_text(encoding="utf-8")
-            parser = LinksParser()
-            parser.feed(html)
+            parser = self.parse(path)
             title = "".join(parser.title).strip()
+            h1 = "".join(parser.h1).strip()
             self.assertTrue(title, filename)
+            self.assertTrue(h1, filename)
+            self.assertEqual(parser.h1_count, 1, filename)
             self.assertIn('lang="en-US"', html)
-            self.assertIn('name="description"', html)
+            self.assertRegex(html, r'<meta name="description" content="[^"]{70,}"')
             self.assertIn('rel="stylesheet" href="article.css"', html)
-            self.assertRegex(html, re.compile(r"(?:Manufacturer )?reference(?:s)?:", re.IGNORECASE))
+            self.assertRegex(html, re.compile(r"(?:Manufacturer )?references?:", re.IGNORECASE))
             titles.append(title)
         self.assertEqual(len(titles), len(set(titles)))
 
     def test_internal_article_links_resolve(self):
         for path in [SITE / "index.html"] + [SITE / name for name in ARTICLES]:
-            parser = LinksParser()
-            parser.feed(path.read_text(encoding="utf-8"))
+            parser = self.parse(path)
             for href in parser.links:
                 if href.startswith(("http://", "https://", "mailto:", "#")):
                     continue
@@ -73,13 +92,35 @@ class WasherLeakContentTests(unittest.TestCase):
         for filename in ARTICLES:
             self.assertIn(f'href="{filename}"', html)
 
+    def test_articles_include_safety_and_model_specific_caveats(self):
+        for filename in ARTICLES:
+            html = (SITE / filename).read_text(encoding="utf-8").lower()
+            self.assertIn("safety", html, filename)
+            self.assertIn("manual", html, filename)
+            self.assertIn("technician", html, filename)
+            self.assertIn("do not", html, filename)
+            self.assertIn("https://", html, filename)
+
+    def test_articles_are_not_thin_or_unreferenced(self):
+        for filename in ARTICLES:
+            html = (SITE / filename).read_text(encoding="utf-8")
+            visible_text = re.sub(r"<[^>]+>", " ", html)
+            words = re.findall(r"\b[\w'-]+\b", visible_text)
+            self.assertGreaterEqual(len(words), 450, filename)
+            parser = self.parse(SITE / filename)
+            external_sources = [
+                href for href in parser.links
+                if href.startswith("https://")
+            ]
+            self.assertGreaterEqual(len(external_sources), 2, filename)
+
     def test_no_placeholder_canonical_or_unapproved_affiliate_links(self):
         for path in [SITE / "index.html"] + [SITE / name for name in ARTICLES]:
             html = path.read_text(encoding="utf-8").lower()
             self.assertNotIn("example.invalid", html)
             self.assertNotIn("appliancepartspros.com/aff", html)
             self.assertNotIn("highway61parts.com", html)
-            self.assertNotIn("rel=\"canonical\"", html)
+            self.assertNotIn('rel="canonical"', html)
 
 
 if __name__ == "__main__":
