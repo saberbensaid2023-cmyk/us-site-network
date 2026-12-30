@@ -227,6 +227,7 @@
           root.document.getElementById("result-caution").textContent = answer.caution;
           let reportButton = root.document.getElementById("copy-report");
           let reportStatus = root.document.getElementById("copy-report-status");
+          let printButton = root.document.getElementById("print-report");
           if (!reportButton) {
             reportButton = root.document.createElement("button");
             reportButton.type = "button";
@@ -237,8 +238,21 @@
             reportStatus.id = "copy-report-status";
             reportStatus.className = "copy-report-status";
             reportStatus.setAttribute("aria-live", "polite");
+            printButton = root.document.createElement("button");
+            printButton.type = "button";
+            printButton.id = "print-report";
+            printButton.className = "secondary print-report";
+            printButton.textContent = "Print / Save as PDF";
             result.insertBefore(reportButton, result.querySelector(".disclaimer"));
             result.insertBefore(reportStatus, result.querySelector(".disclaimer"));
+            result.insertBefore(printButton, result.querySelector(".disclaimer"));
+            printButton.addEventListener("click", function () {
+              if (typeof root.print === "function") {
+                root.print();
+              } else {
+                reportStatus.textContent = "Printing is unavailable in this browser. You can copy the summary instead.";
+              }
+            });
             reportButton.addEventListener("click", async function () {
               const locationLabels = {front:"At the front",back:"At the back",under:"Under the washer",unknown:"Not sure"};
               const timingLabels = {fill:"While filling",wash:"During washing",spin:"During spin",drain:"While draining",off:"When switched off",unknown:"Not sure"};
