@@ -15,7 +15,7 @@ python -m unittest discover -s tests -v
 
 Each independent agent submits one locked ballot with a unique `agent_id`, up to ten ranked exact project proposals, eight scores from 0–10, a confidence label, and at least one valid evidence URL per nomination. See `research/agent-ballot.schema.json` and the example ballot file.
 
-The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence URLs, and malformed nominations. It reports first-choice share, top-three share, median weighted score, median agent rank, median estimated Google top-10/top-3 probabilities, confidence counts, and unique evidence URLs.
+The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence URLs, malformed nominations, and impossible probability pairs. It also reports how many agents placed a project anywhere in their top ten. It reports first-choice share, top-three share, median weighted score, median agent rank, median estimated Google top-10/top-3 probabilities, confidence counts, and unique evidence URLs.
 
 ## Important limits
 
