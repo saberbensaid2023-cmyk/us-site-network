@@ -63,7 +63,7 @@ def build_review_queue(ballots: list[dict], as_of: date | None = None, stale_aft
                 "source_type_confirmed": "pending",
                 "google_serp_claim_verified_if_applicable": "not_applicable_or_pending",
             },
-            "review_decision": "pending",
+            "review_decision": "pending",\n            "reviewer": "",\n            "reviewed_on": "",\n            "review_rationale": "",
         })
 
     return {
