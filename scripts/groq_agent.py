@@ -205,6 +205,15 @@ def run_one(db: sqlite3.Connection, task_id: str, agent_id: str, root: Path,
         errors = validate_ballots([ballot])
         if errors:
             raise ValueError("ballot validation failed: " + "; ".join(errors))
+        if any(
+            record.get("evidence_role") == "google_serp"
+            for nomination in ballot["nominations"]
+            for record in nomination["evidence"]
+        ):
+            raise ValueError(
+                "agent responses cannot submit Google SERP observations; "
+                "only the separate human capture and review workflow may add them"
+            )
         payload = result["payload"]
         usage = payload.get("usage") or {}
         completed = utc_now().isoformat()
