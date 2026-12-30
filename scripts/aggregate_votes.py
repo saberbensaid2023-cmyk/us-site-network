@@ -156,10 +156,48 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
     return errors
 
 
-def aggregate(ballots: list[dict]) -> dict:
+
+def validate_evidence_approval(ballots: list[dict], approval: dict) -> list[str]:
+    """Require every ballot citation to have a matching approved human-reviewed claim."""
+    errors = []
+    if not isinstance(approval, dict) or approval.get("review_status") != "human_review_approved":
+        return ["evidence review must be produced by finalize_evidence_review.py"]
+    approved = set()
+    for source in approval.get("sources", []):
+        if not isinstance(source, dict) or source.get("review_status") != "approved" or source.get("review_decision") != "approved":
+            continue
+        checks = source.get("review_checks", {})
+        if not isinstance(checks, dict):
+            continue
+        required = ("page_reachable_and_correct_destination", "publication_or_data_date_checked",
+                    "us_market_relevance_confirmed", "source_type_confirmed")
+        if any(checks.get(key) != "pass" for key in required):
+            continue
+        if checks.get("google_serp_claim_verified_if_applicable") not in {"pass", "not_applicable"}:
+            continue
+        for citation in source.get("citations", []):
+            if isinstance(citation, dict) and citation.get("claim_review_status") == "approved" and citation.get("us_market_relevance_status") == "pass":
+                approved.add((citation.get("agent_id"), citation.get("project_id"),
+                              normalize_evidence_url(source.get("url", "")), citation.get("claim")))
+    for ballot in ballots:
+        for nomination in ballot.get("nominations", []):
+            for record in nomination.get("evidence", []):
+                key = (ballot.get("agent_id"), nomination.get("project_id"),
+                       normalize_evidence_url(record.get("url", "")), record.get("claim"))
+                if key not in approved:
+                    errors.append(f"unapproved or unmatched evidence claim: agent={key[0]} project={key[1]} url={key[2]}")
+    return errors
+
+
+def aggregate(ballots: list[dict], evidence_approval: dict | None = None) -> dict:
     errors = validate_ballots(ballots)
     if errors:
         raise ValueError("\n".join(errors))
+    if evidence_approval is None:
+        raise ValueError("approved evidence review is required before producing the final project ranking")
+    approval_errors = validate_evidence_approval(ballots, evidence_approval)
+    if approval_errors:
+        raise ValueError("\n".join(approval_errors))
 
     projects: dict[str, dict] = defaultdict(lambda: {
         "project_id": "",
@@ -266,6 +304,8 @@ def aggregate(ballots: list[dict]) -> dict:
         "total_valid_agents": total_agents,
         "unique_projects": len(results),
         "weights": WEIGHTS,
+        "evidence_review_status": evidence_approval["review_status"],
+        "approved_evidence_sources": len(evidence_approval.get("sources", [])),
         "warning": "Agent-estimated Google ranking probabilities are forecasts, not measured frequencies or guarantees. Vote share is agent preference, not commercial success probability. Track realized rankings to calibrate forecasts. Shared models or sources can create correlated votes. Evidence URL normalization removes fragments and common tracking parameters for overlap auditing. Shared-domain counts and concentration are warning indicators only; they do not prove source independence, agent independence, or claim truth.",
         "ranked_projects": results,
     }
@@ -274,13 +314,15 @@ def aggregate(ballots: list[dict]) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="JSON file containing locked agent ballots")
+    parser.add_argument("--evidence-review", type=Path, required=True, help="Human-reviewed and finalized evidence-approved.json")
     parser.add_argument("--output", type=Path, help="Write report JSON here; otherwise print it")
     args = parser.parse_args()
     try:
         ballots = json.loads(args.input.read_text(encoding="utf-8"))
         if not isinstance(ballots, list):
             raise ValueError("input must be a JSON array")
-        report = aggregate(ballots)
+        evidence_approval = json.loads(args.evidence_review.read_text(encoding="utf-8"))
+        report = aggregate(ballots, evidence_approval)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
