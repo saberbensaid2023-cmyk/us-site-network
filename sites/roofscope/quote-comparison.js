@@ -37,6 +37,7 @@
     return {
       roofingSquaresA: squaresA,
       roofingSquaresB: squaresB,
+      roofingSquaresDiffer: Math.abs(squaresA - squaresB) > 0.01,
       pricePerSquareA: quoteA.total / squaresA,
       pricePerSquareB: quoteB.total / squaresB,
       totalDifference: quoteA.total - quoteB.total,
