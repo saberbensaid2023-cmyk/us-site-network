@@ -88,6 +88,34 @@ class GroqAdapterTests(unittest.TestCase):
         self.assertEqual(request.headers["Authorization"],"Bearer test-key")
         self.assertNotIn("test-key",request.data.decode())
 
+
+    def test_agent_response_cannot_submit_google_serp_evidence(self):
+        payload = self.fake_payload()
+        envelope = json.loads(payload["choices"][0]["message"]["content"])
+        record = envelope["ballot"]["nominations"][0]["evidence"][0]
+        record.update({
+            "evidence_role": "google_serp",
+            "collection_method": "manual_google_check",
+            "serp_query": "exact target query",
+            "serp_position": 2,
+            "serp_country": "US",
+            "serp_language": "en-US",
+            "serp_observed_on": "2026-12-30",
+            "serp_capture": {
+                "sha256": "a" * 64,
+                "relative_path": "captures/test.png",
+                "captured_at_utc": "2026-12-30T10:00:00Z",
+                "capture_method": "manual_browser_screenshot",
+                "media_type": "image/png",
+            },
+        })
+        payload["choices"][0]["message"]["content"] = json.dumps(envelope)
+        with patch.object(GROQ, "urlopen", return_value=FakeResponse(payload)):
+            with self.assertRaisesRegex(ValueError, "only the separate human capture"):
+                GROQ.run_one(self.db,"task-groq","us-researcher-000001",ROOT,"test-key","YES",0)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) AS n FROM ballots").fetchone()["n"], 0)
+        self.assertEqual(self.db.execute("SELECT status FROM jobs").fetchone()["status"], "failed")
+
     def test_wrong_agent_id_is_rejected(self):
         with patch.object(GROQ, "urlopen", return_value=FakeResponse(self.fake_payload("other-agent"))):
             with self.assertRaisesRegex(ValueError, "does not match"):
