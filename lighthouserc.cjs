@@ -17,6 +17,7 @@ module.exports = {
       numberOfRuns: 1,
       settings: {
         preset: "perf",
+        chromeFlags: ["--no-sandbox"],
         onlyCategories: ["performance", "accessibility", "best-practices", "seo"]
       }
     },
