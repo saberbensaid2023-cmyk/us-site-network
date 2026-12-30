@@ -64,3 +64,15 @@ test("home diagnostic asks for the first observed leak location safely", () => {
   assert.match(html, /not where a puddle spread afterward/i);
   assert.match(html, /Do not move the washer or reach underneath/i);
 });
+
+
+test("home diagnostic progressively reveals one question at a time", () => {
+  const script = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/app.js"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/index.html"), "utf8");
+  assert.match(script, /Step 1 of 2/);
+  assert.match(script, /Continue to timing/);
+  assert.match(script, /timingStep\.hidden = true/);
+  assert.match(script, /showStep\(2\)/);
+  assert.match(script, /showStep\(1\)/);
+  assert.match(html, /id="diagnostic-form"/);
+});
