@@ -72,7 +72,13 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
                     value = scores.get(dimension)
                     if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 10:
                         errors.append(f"{pfx}: {dimension} must be a number from 0 to 10")
-            for probability in ("top10_probability_pct", "top3_probability_pct"):\n                value = nomination.get(probability)\n                if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 100:\n                    errors.append(f"{pfx}: {probability} must be a percentage from 0 to 100")\n            if isinstance(nomination.get("top10_probability_pct"), (int, float)) and isinstance(nomination.get("top3_probability_pct"), (int, float)) and nomination["top3_probability_pct"] > nomination["top10_probability_pct"]:\n                errors.append(f"{pfx}: top3 probability cannot exceed top10 probability")\n            confidence = nomination.get("confidence")
+            for probability in ("top10_probability_pct", "top3_probability_pct"):
+                value = nomination.get(probability)
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 100:
+                    errors.append(f"{pfx}: {probability} must be a percentage from 0 to 100")
+            if isinstance(nomination.get("top10_probability_pct"), (int, float)) and isinstance(nomination.get("top3_probability_pct"), (int, float)) and nomination["top3_probability_pct"] > nomination["top10_probability_pct"]:
+                errors.append(f"{pfx}: top3 probability cannot exceed top10 probability")
+            confidence = nomination.get("confidence")
             if confidence not in CONFIDENCE:
                 errors.append(f"{pfx}: confidence must be low, medium, or high")
             evidence = nomination.get("evidence")
