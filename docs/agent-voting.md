@@ -82,3 +82,16 @@ python scripts/finalize_evidence_review.py build/evidence-review-reviewed.json -
 ```
 
 The finalizer fails closed unless each source has an identified reviewer, review date and rationale; required source checks pass; every linked claim is approved individually; US relevance is confirmed; and any claimed Google SERP observation is either verified or explicitly marked not applicable. A pending or rejected item blocks finalization. This gate records human review decisions; it does not automate or guarantee their correctness.
+
+
+## Evidence strength and diversity in project reports
+
+The final report exposes a separate evidence profile for each project:
+- primary-source citation share and count of distinct primary-source domains;
+- observed, estimate, and hypothesis citation counts/shares;
+- distinct domains supporting observed claims;
+- existing URL/domain overlap and concentration indicators.
+
+These fields are diagnostics, not automatic truth scores. A primary source can still be irrelevant or misread; an observed claim can still be weakly measured; multiple domains can repeat the same underlying dataset. The mandatory human gate checks that the cited page supports each exact claim and that the source is relevant to the US market.
+
+**Do not silently blend these evidence-profile percentages into agent votes or Google ranking forecasts.** The current ranking order remains based on the agents' forecast and ballot signals; evidence diagnostics are shown alongside it so reviewers can spot projects whose apparent consensus rests mostly on estimates, hypotheses, or concentrated sources. A future evidence-adjusted ranking would need a separately documented, calibrated method and historical outcome data before it can affect the winner.
