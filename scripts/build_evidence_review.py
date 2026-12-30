@@ -39,7 +39,9 @@ def build_review_queue(ballots: list[dict], as_of: date | None = None, stale_aft
                     "age_days": age_days,
                     "stale_access_flag": age_days > stale_after_days,
                     "future_access_date_flag": age_days < 0,
-                    "claim_review_status": "pending",\n                    "us_market_relevance_status": "pending",\n                    "reviewer_notes": "",
+                    "claim_review_status": "pending",
+                    "us_market_relevance_status": "pending",
+                    "reviewer_notes": "",
                 }
                 sources[normalized].append(claim)
 
@@ -65,7 +67,9 @@ def build_review_queue(ballots: list[dict], as_of: date | None = None, stale_aft
                 "google_serp_claim_verified_if_applicable": "not_applicable_or_pending",
             },
             "review_decision": "pending",
-            "reviewer": "",\n            "reviewed_on": "",\n            "review_rationale": "",
+            "reviewer": "",
+            "reviewed_on": "",
+            "review_rationale": "",
         })
 
     return {
