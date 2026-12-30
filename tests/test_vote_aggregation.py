@@ -55,6 +55,7 @@ def aggregate_for_test(ballots):
                     "review_decision": "approved",
                     "review_checks": {
                         "page_reachable_and_correct_destination": "pass",
+                        "page_content_supports_each_linked_claim": "pass",
                         "publication_or_data_date_checked": "pass",
                         "us_market_relevance_confirmed": "pass",
                         "source_type_confirmed": "pass",
