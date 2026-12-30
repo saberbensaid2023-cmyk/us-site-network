@@ -143,7 +143,8 @@ class VoteAggregationTests(unittest.TestCase):
         item["nominations"][0]["evidence"] = [
             evidence_record("https://ranked.example/page", evidence_role="google_serp",
                 collection_method="manual_google_check", serp_query="exact US query",
-                serp_position=3, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30"),
+                serp_position=3, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30",
+                serp_capture_url="https://evidence.example/captures/query-2026-12-30.png"),
             evidence_record("https://seo-tool.example/metrics", evidence_kind="estimate",
                 evidence_role="search_demand", collection_method="seo_tool"),
         ]
@@ -158,7 +159,8 @@ class VoteAggregationTests(unittest.TestCase):
         item["nominations"][0]["evidence"] = [evidence_record(
             "https://competitor.example/tool", evidence_role="google_serp",
             collection_method="manual_google_check", serp_query="exact query",
-            serp_position=2, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30")]
+            serp_position=2, serp_country="US", serp_language="en-US", serp_observed_on="2026-12-30",
+            serp_capture_url="https://evidence.example/captures/query-2026-12-30.png")]
         queue = REVIEW.build_review_queue([item], date(2026, 12, 30))
         source = queue["sources"][0]
         source["review_status"] = "approved"
