@@ -68,3 +68,17 @@ test("rejects invalid contractor-specific roof quantities", () => {
   const quoteB = { name: "B", total: 110, items: [] };
   assert.throws(() => compareQuotes({ quoteA, quoteB, roofingSquares: 20, roofingSquaresA: 0, categories }), RangeError);
 });
+
+test("enforces documented upper limits in the comparison engine", () => {
+  const quoteA = { name: "A", total: 100000001, items: [] };
+  const quoteB = { name: "B", total: 110, items: [] };
+  assert.throws(() => compareQuotes({ quoteA, quoteB, roofingSquares: 20, categories }), RangeError);
+  assert.throws(() => compareQuotes({
+    quoteA: { name: "A", total: 100, items: [{ id: "tearoff", status: "included", amount: 100000001 }] },
+    quoteB, roofingSquares: 20, categories
+  }), RangeError);
+  assert.throws(() => compareQuotes({
+    quoteA: { name: "A", total: 100, items: [] },
+    quoteB, roofingSquaresA: 1000001, roofingSquaresB: 20, categories
+  }), RangeError);
+});
