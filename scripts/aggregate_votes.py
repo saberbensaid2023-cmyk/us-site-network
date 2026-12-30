@@ -15,14 +15,14 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 WEIGHTS = {
-    "user_pain": 15,
-    "demand": 15,
+    "user_pain": 10,
+    "demand": 10,
     "rankability": 25,
     "serp_opportunity": 15,
     "competitor_gap": 15,
     "usefulness": 10,
-    "ad_fit": 10,
-    "feasibility": 10,
+    "ad_fit": 5,
+    "feasibility": 5,
     "trust": 5,
 }
 CONFIDENCE = {"low", "medium", "high"}
@@ -100,6 +100,7 @@ def aggregate(ballots: list[dict]) -> dict:
         "project_id": "",
         "nominators": set(),
         "top_three": set(),
+        "top_ten": set(),
         "scores": [],
         "top10_probabilities": [],
         "top3_probabilities": [],
@@ -113,6 +114,7 @@ def aggregate(ballots: list[dict]) -> dict:
         for rank, nomination in enumerate(ballot["nominations"], start=1):
             item = projects[nomination["project_id"]]
             item["project_id"] = nomination["project_id"]
+            item["top_ten"].add(agent_id)
             if rank <= 3:
                 item["top_three"].add(agent_id)
             if rank == 1:
@@ -134,6 +136,8 @@ def aggregate(ballots: list[dict]) -> dict:
             "first_choice_share_pct": round(100 * len(item["nominators"]) / total_agents, 2) if total_agents else 0,
             "top_three_votes": len(item["top_three"]),
             "top_three_share_pct": round(100 * len(item["top_three"]) / total_agents, 2) if total_agents else 0,
+            "top_ten_votes": len(item["top_ten"]),
+            "top_ten_share_pct": round(100 * len(item["top_ten"]) / total_agents, 2) if total_agents else 0,
             "median_weighted_score": round(statistics.median(item["scores"]), 2),
             "median_top10_probability_pct": round(statistics.median(item["top10_probabilities"]), 2),
             "median_top3_probability_pct": round(statistics.median(item["top3_probabilities"]), 2),
