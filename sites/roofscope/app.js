@@ -21,7 +21,8 @@
 
     document.querySelector("#surface").textContent = fmt(result.roofSurfaceSqFt) + " sq ft";
     document.querySelector("#adjusted").textContent = fmt(result.adjustedAreaSqFt) + " sq ft";
-    document.querySelector("#squares").textContent = fmt(result.roofingSquares, 2);\n    window.lastRoofingSquares = result.roofingSquares;
+    document.querySelector("#squares").textContent = fmt(result.roofingSquares, 2);
+    window.lastRoofingSquares = result.roofingSquares;
     document.querySelector("#formula").textContent =
       "Calculation: " + fmt(footprint) + " sq ft footprint × " + result.pitchMultiplier.toFixed(3) +
       " pitch factor × " + (1 + wastePercent / 100).toFixed(2) + " waste factor.";
@@ -79,4 +80,5 @@
     const note=document.createElement("p");note.className="comparison-note";note.textContent=unclear.length+" item(s) are marked unclear in at least one quote. Ask for written clarification; unclear does not mean excluded.";comparisonResults.append(note);
     comparisonResults.hidden=false;comparisonResults.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
-\n})();\n
+
+})();
