@@ -36,6 +36,7 @@
             "required": [
               "user_pain",
               "demand",
+              "rankability",
               "serp_opportunity",
               "competitor_gap",
               "usefulness",
@@ -44,6 +45,11 @@
               "trust"
             ],
             "properties": {
+              "rankability": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
               "user_pain": {
                 "type": "number",
                 "minimum": 0,
