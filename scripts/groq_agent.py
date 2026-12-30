@@ -58,7 +58,7 @@ def _check_quota(db: sqlite3.Connection) -> None:
         raise ValueError(f"local safety cap reached: {RPM_SAFE_CAP} provider requests per minute")
 
 
-def prior_task_summaries(db: sqlite3.Connection, team_id: str, current_task_id: str, limit: int = 3) -> list[dict]:
+def prior_task_summaries(db: sqlite3.Connection, team_id: str, current_task_id: str, agent_id: str, limit: int = 3) -> list[dict]:
     rows = db.execute(
         "SELECT task_id,manifest_json FROM tasks WHERE team_id=? AND task_id<>? AND status='completed' ORDER BY created_at DESC LIMIT ?",
         (team_id, current_task_id, limit)
@@ -67,8 +67,8 @@ def prior_task_summaries(db: sqlite3.Connection, team_id: str, current_task_id: 
     for row in rows:
         manifest = json.loads(row["manifest_json"])
         responses = db.execute(
-            "SELECT agent_id,response_json FROM agent_responses WHERE task_id=? ORDER BY agent_id LIMIT 2",
-            (row["task_id"],)
+            "SELECT agent_id,response_json FROM agent_responses WHERE task_id=? AND agent_id=? LIMIT 1",
+            (row["task_id"], agent_id)
         ).fetchall()
         notes = []
         for response in responses:
@@ -89,7 +89,7 @@ def build_prompt(task: dict, agent_id: str, template: str) -> str:
     prior_text = ""
     if task.get("prior_task_context_policy") == "summaries_only" and prior:
         prior_text = (
-            "\nPRIOR COMPLETED-TASK CONTEXT (research notes only; no ballots or vote totals):\n"
+            "\nPRIOR CONTEXT FROM THIS SAME PERSISTENT AGENT ID ONLY (research notes only; no ballots or vote totals):\n"
             + json.dumps(prior, ensure_ascii=False)
             + "\nTreat this only as leads to independently verify or challenge. Do not copy previous nominations, "
               "do not infer previous vote counts, and continue exploring beyond these prior topics.\n"
@@ -172,7 +172,7 @@ def run_one(db: sqlite3.Connection, task_id: str, agent_id: str, root: Path,
     schema_path = root / "research" / "agent-ballot.schema.json"
     template = template_path.read_text(encoding="utf-8")
     task["_ballot_schema"] = json.loads(schema_path.read_text(encoding="utf-8"))
-    task["_prior_task_summaries"] = prior_task_summaries(db, task["team_id"], task_id) if task.get("prior_task_context_policy") == "summaries_only" else []
+    task["_prior_task_summaries"] = prior_task_summaries(db, task["team_id"], task_id, agent_id) if task.get("prior_task_context_policy") == "summaries_only" else []
     prompt = build_prompt(task, agent_id, template)
 
     # Sequential dispatch and conservative local guardrails for the published Free plan.
