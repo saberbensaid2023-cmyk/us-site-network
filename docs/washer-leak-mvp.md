@@ -310,3 +310,74 @@ This is a directional public search review, not a captured Google US top-10 data
 #### Decision
 
 Freeze expansion of the article count. Preserve the existing five pages and two-question diagnostic. The next product improvement should be a distinct, safe evidence-gathering flow that records first visible wet spot, cycle phase, whether the machine was off, front-load/top-load, and whether the house standpipe itself overflows—then produces a concise technician-ready summary. Build it only after confirming that it improves user utility and does not encourage running another cycle or inspecting wet electrical/internal parts. Revisit content expansion only after query-level demand and a reproducible US SERP review identify a specific gap.
+
+
+### Additional live query-pattern review — 30 December 2026
+
+A fresh public web search reviewed 15 US-oriented query formulations around washer leaks. This is query/competitor discovery, not a Google Ads Keyword Planner export and not a reproducible Google US top-10 rank capture. Search snippets and returned pages cannot establish monthly volume, KD or ranking positions.
+
+#### Query formulations reviewed
+
+- washer leaking from bottom
+- washing machine leaking from underneath
+- washer leaking underneath
+- washing machine leaking during spin cycle
+- washer leaks during spin
+- washing machine leaking during drain cycle
+- washer leaking when draining
+- washer detergent drawer leaking
+- washing machine leaking from soap dispenser
+- washing machine leaking when not in use
+- washer leaking while off
+- new washing machine leaking from detergent drawer
+- washer leaking only sometimes
+- washing machine leaking from front door
+- washing machine leaking from back / hose
+
+#### Strong competitor evidence found
+
+- **LG US Support (updated September 10, 2026):** a broad interactive front-load washer leak guide lets users choose dispenser, door, pump-filter, vent, inlet hose, drain hose, underneath or unknown; it includes detailed hose and household-drain guidance. This is a strong incumbent directly overlapping the MVP's two-question diagnostic concept: https://www.lg.com/us/support/help-library/leaking-front-load-washer-CT00000305-1431986512448
+- **LG Top Load Support (May 29, 2026):** a separate interactive guide covers valves, inlet connections, hoses, home drain, dispenser, lid and underneath. It explicitly distinguishes a household standpipe overflow from an appliance leak: https://www.lg.com/us/support/help-library/leaking-top-load-washer-CT10000012-1435251372507
+- **Maytag:** its article explicitly covers bottom leaks during fill, spin and drain, including possible tub seal, pump, hose and balance issues: https://www.maytag.com/blog/washers-and-dryers/washing-machine-leaking.html
+- **Whirlpool:** a broad manufacturer article covers bottom leaks, hoses, pump/filter, tub seal and common causes: https://homedelivery.whirlpoolcorp.com/blog/washers-and-dryers/leaking-washing-machine.html
+- **Sears PartsDirect:** the idle/intermittent leak article explains supply hose leaks, inlet valves, water appearing in the tub while off, and delayed puddles after a cycle: https://www.searspartsdirect.com/diy/article/why-is-my-washing-machine-leaking-when-not-in-use/
+- **Sears Home Services:** dedicated bottom-leak pages and brand-specific pages connect diagnosis directly to repair booking: https://www.searshomeservices.com/symptom/washer-leaking-from-bottom
+- **DIY Repair Clinic:** front-load leakage content covers internal hose paths and door boot failures: https://diy.repairclinic.com/why-is-my-front-load-washer-leaking/
+
+#### Revised competitive judgment by current page
+
+| Existing page | Competitive pressure | Remaining differentiation to prove |
+|---|---|---|
+| Bottom leak | Very high | Distinguish first escape point from puddle location; do not infer a failed internal part |
+| Spin cycle | High | Safe external observations of vibration, timing and water trail; avoid generic part lists |
+| Drain cycle | High | Clear appliance drain-hose vs household standpipe overflow handoff |
+| Detergent drawer | Medium-high | Newly installed washer, drawer insert/softener compartment, dosage and warranty-safe next steps |
+| Leaking while off | Very high | Explain external pressurized leak vs water entering idle tub, without unsafe tests |
+
+These pressure labels are qualitative editorial judgments from the observed competing pages, not measured SEO difficulty scores.
+
+#### Important product implication
+
+LG's guides already ask users to choose where water appears and show interactive troubleshooting. Our two-question form alone is therefore not a defensible moat. We should not claim a unique diagnostic experience merely because we ask location and cycle timing.
+
+The stronger possible value is a **technician-ready leak record** that captures:
+- the first visible wet spot, not just where the puddle collects;
+- cycle stage at the time the leak was naturally observed;
+- front-load or top-load washer;
+- whether water was seen inside the drum while idle;
+- whether the household standpipe/drain overflowed;
+- whether the washer is newly installed or recently serviced;
+- safe photos/model information the visitor can share with a technician.
+
+The tool must not instruct users to run another cycle, move/tip the washer, open panels, or touch wet electrical equipment. A renter should be able to create the record and identify whether landlord/property maintenance needs to be contacted, without assuming the renter is authorized to order a repair.
+
+#### Current gate status
+
+- 15 query formulations reviewed: yes.
+- Manufacturer/service/DIY competitor examples recorded: yes.
+- Exact monthly search volumes: not obtained.
+- Reproducible Google US top-10 captures for 20–30 queries: not obtained.
+- Measured keyword difficulty: not obtained.
+- SEO opportunity validated: no.
+
+Decision remains: no additional articles, no paid SEO subscriptions, no domain purchase, no launch claim and no traffic/revenue forecast until query-level demand and a proper SERP audit are available. Next research should focus on a free, reproducible Google US SERP sample and actual Search Console/Keyword Planner evidence when available; do not represent general web search results as Google rankings.
