@@ -95,15 +95,17 @@ async function auditAccessibility(page, label) {
         const url = "http://127.0.0.1:4173/" + file;
         await page.goto(url, { waitUntil: "networkidle" });
         assert.ok((await page.title()).length > 10, file + " title missing.");
-        const brokenLocalLinks = await page.locator("a[href]").evaluateAll((anchors) => anchors
+        const localLinks = await page.locator("a[href]").evaluateAll((anchors) => anchors
           .map((anchor) => anchor.getAttribute("href"))
-          .filter((href) => href && !href.startsWith("#") && !/^(?:https?:|mailto:|tel:|javascript:)/i.test(href))
-          .filter((href) => {
-            const target = new URL(href, window.location.href);
-            return target.origin === window.location.origin && !target.pathname.endsWith("/") &&
-              !document.querySelector("base") && !target.pathname.split("/").pop();
-          }));
-        assert.deepEqual(brokenLocalLinks, [], file + " has malformed local links.");
+          .filter((href) => href && !href.startsWith("#") && !/^(?:https?:|mailto:|tel:|javascript:)/i.test(href)));
+        const brokenLocalLinks = localLinks.filter((href) => {
+          const target = new URL(href, "http://127.0.0.1:4173/" + file);
+          if (target.origin !== "http://127.0.0.1:4173") return false;
+          let relativePath = decodeURIComponent(target.pathname.replace(/^\\//, ""));
+          if (!relativePath || relativePath.endsWith("/")) relativePath += "index.html";
+          return !fs.existsSync(path.join(site, relativePath));
+        });
+        assert.deepEqual(brokenLocalLinks, [], file + " has broken local links.");
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
         assert.equal(overflow, false, viewport.name + " horizontal overflow on " + file);
         await auditAccessibility(page, viewport.name + " " + file);
