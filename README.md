@@ -27,11 +27,12 @@ This repository is the foundation, not a production platform. The first niche is
 - `config/research-team.json`: persistent logical research roster with stable seat IDs and a 20-seat pilot default.
 - `schemas/research-task.schema.json` and `schemas/research-team.schema.json`: contracts for repeatable questions and the persistent team.
 - `scripts/create_team_task.py`: prepares a fresh task batch using the same stable agent-seat IDs; it does not dispatch jobs or run agents.
+- `scripts/team_runner.py`: stores tasks, jobs, lifecycle events and locked ballot hashes in a persistent SQLite ledger; it enforces legal job-state transitions and does not call an AI provider.
 - `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records from a campaign manifest; it does not dispatch jobs or run agents.
 - `tests/`: regression tests for configuration, vote aggregation, and job-batch generation.
 - `docs/agent-voting.md`: ballot format, aggregation and Google-ranking opportunity requirements.
 - `docs/job-batch-generation.md`: how to prepare a one-off job batch without executing it.
-- `docs/persistent-research-team.md`: how one reusable team receives many separate tasks.
+- `docs/persistent-research-team.md`: how one reusable team receives many separate tasks and records results in the local ledger.
 - `research/reusable-task.example.json`: example task definition; it is not an executed campaign.
 - `admin-prototype/`: static concept only; not connected to production services.
 
