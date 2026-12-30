@@ -118,13 +118,27 @@ class WasherLeakContentTests(unittest.TestCase):
             ]
             self.assertGreaterEqual(len(external_sources), 2, filename)
 
-    def test_no_placeholder_canonical_or_unapproved_affiliate_links(self):
+    def test_seo_metadata_canonicals_and_crawl_files(self):
+        base = "https://saberbensaid2023-cmyk.github.io/us-site-network"
+        pages = [("index.html", "/")] + [(name, f"/{name}") for name in ARTICLES]
+        for filename, suffix in pages:
+            html = (SITE / filename).read_text(encoding="utf-8")
+            self.assertIn(f'<link rel="canonical" href="{base}{suffix}">', html)
+            self.assertIn('name="robots" content="index,follow,max-image-preview:large"', html)
+            self.assertIn('property="og:title"', html)
+            self.assertIn('type="application/ld+json"', html)
+        sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("<urlset", sitemap)
+        self.assertEqual(sitemap.count("<url>"), 6)
+        robots = (SITE / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn(f"Sitemap: {base}/sitemap.xml", robots)
+
+    def test_no_placeholder_or_unapproved_affiliate_links(self):
         for path in [SITE / "index.html"] + [SITE / name for name in ARTICLES]:
             html = path.read_text(encoding="utf-8").lower()
             self.assertNotIn("example.invalid", html)
             self.assertNotIn("appliancepartspros.com/aff", html)
             self.assertNotIn("highway61parts.com", html)
-            self.assertNotIn('rel="canonical"', html)
 
 
 if __name__ == "__main__":
