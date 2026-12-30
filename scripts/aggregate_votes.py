@@ -156,6 +156,7 @@ def aggregate(ballots: list[dict]) -> dict:
         "evidence_urls": set(),
         "evidence_url_uses": defaultdict(int),
         "evidence_domains": set(),
+        "domain_agents": defaultdict(set),
     })
     total_agents = len(ballots)
     for ballot in ballots:
@@ -183,7 +184,9 @@ def aggregate(ballots: list[dict]) -> dict:
                 normalized_url = normalize_evidence_url(evidence_url)
                 item["evidence_urls"].add(normalized_url)
                 item["evidence_url_uses"][normalized_url] += 1
-                item["evidence_domains"].add((urlparse(normalized_url).hostname or "").lower())
+                domain = (urlparse(normalized_url).hostname or "").lower()
+                item["evidence_domains"].add(domain)
+                item["domain_agents"][domain].add(agent_id)
 
     results = []
     for project_id, item in projects.items():
@@ -207,6 +210,9 @@ def aggregate(ballots: list[dict]) -> dict:
             "confidence": dict(item["confidence"]),
             "unique_evidence_urls": len(item["evidence_urls"]),
             "unique_evidence_domains": len(item["evidence_domains"]),
+            "shared_evidence_domains": sum(1 for agents in item["domain_agents"].values() if len(agents) > 1),
+            "single_agent_evidence_domains": sum(1 for agents in item["domain_agents"].values() if len(agents) == 1),
+            "max_agent_share_on_one_domain_pct": round(100 * max((len(agents) for agents in item["domain_agents"].values()), default=0) / len(item["scores"]), 2) if item["scores"] else 0,
             "reused_evidence_urls": sum(1 for uses in item["evidence_url_uses"].values() if uses > 1),
             "evidence_url_use_counts": dict(sorted(item["evidence_url_uses"].items())),
             "evidence_urls": sorted(item["evidence_urls"]),
@@ -221,7 +227,7 @@ def aggregate(ballots: list[dict]) -> dict:
         "total_valid_agents": total_agents,
         "unique_projects": len(results),
         "weights": WEIGHTS,
-        "warning": "Agent-estimated Google ranking probabilities are forecasts, not measured frequencies or guarantees. Vote share is agent preference, not commercial success probability. Track realized rankings to calibrate forecasts. Shared models or sources can create correlated votes. Evidence URL normalization removes fragments and common tracking parameters for overlap auditing; it does not prove that sources are independent or claims are true.",
+        "warning": "Agent-estimated Google ranking probabilities are forecasts, not measured frequencies or guarantees. Vote share is agent preference, not commercial success probability. Track realized rankings to calibrate forecasts. Shared models or sources can create correlated votes. Evidence URL normalization removes fragments and common tracking parameters for overlap auditing. Shared-domain counts and concentration are warning indicators only; they do not prove source independence, agent independence, or claim truth.",
         "ranked_projects": results,
     }
 
