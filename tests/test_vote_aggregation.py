@@ -10,6 +10,10 @@ MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 
+def evidence_record(url, claim="This source supports a specific, dated research claim for this project.", accessed_on="2026-12-30", source_type="secondary", evidence_kind="observed"):
+    return {"url": url, "accessed_on": accessed_on, "claim": claim, "source_type": source_type, "evidence_kind": evidence_kind}
+
+
 def ballot(agent, project, score=8, confidence="high"):
     return {
         "agent_id": agent,
@@ -25,7 +29,7 @@ def ballot(agent, project, score=8, confidence="high"):
             "top3_probability_high_pct": 30,
             "query_cluster": ["exact query one", "exact query two", "exact query three"],
             "forecast_rationale": "A concise evidence-backed rationale explaining current SERP weaknesses and the proposed page advantage.",
-            "evidence": ["https://example.com/evidence"],
+            "evidence": [evidence_record("https://example.com/evidence")],
         }],
     }
 
@@ -115,8 +119,8 @@ class VoteAggregationTests(unittest.TestCase):
     def test_evidence_url_variants_are_normalized_and_overlap_counted(self):
         first = ballot("a", "project-x")
         second = ballot("b", "project-x")
-        first["nominations"][0]["evidence"] = ["https://Example.com/report?utm_source=agent#section"]
-        second["nominations"][0]["evidence"] = ["https://example.com/report"]
+        first["nominations"][0]["evidence"] = [evidence_record("https://Example.com/report?utm_source=agent#section")]
+        second["nominations"][0]["evidence"] = [evidence_record("https://example.com/report")]
         row = MODULE.aggregate([first, second])["ranked_projects"][0]
         self.assertEqual(row["unique_evidence_urls"], 1)
         self.assertEqual(row["unique_evidence_domains"], 1)
@@ -126,8 +130,8 @@ class VoteAggregationTests(unittest.TestCase):
     def test_exact_shared_evidence_urls_report_agent_overlap(self):
         first = ballot("a", "project-x")
         second = ballot("b", "project-x")
-        first["nominations"][0]["evidence"] = ["https://Example.com/shared?utm_source=one#part"]
-        second["nominations"][0]["evidence"] = ["https://example.com/shared"]
+        first["nominations"][0]["evidence"] = [evidence_record("https://Example.com/shared?utm_source=one#part")]
+        second["nominations"][0]["evidence"] = [evidence_record("https://example.com/shared")]
         row = MODULE.aggregate([first, second])["ranked_projects"][0]
         self.assertEqual(row["shared_evidence_url_count"], 1)
         self.assertEqual(row["max_agent_share_on_one_url_pct"], 100.0)
@@ -136,8 +140,8 @@ class VoteAggregationTests(unittest.TestCase):
     def test_non_overlapping_evidence_urls_have_no_shared_url_flag(self):
         first = ballot("a", "project-x")
         second = ballot("b", "project-x")
-        first["nominations"][0]["evidence"] = ["https://one.example/report"]
-        second["nominations"][0]["evidence"] = ["https://two.example/report"]
+        first["nominations"][0]["evidence"] = [evidence_record("https://one.example/report")]
+        second["nominations"][0]["evidence"] = [evidence_record("https://two.example/report")]
         row = MODULE.aggregate([first, second])["ranked_projects"][0]
         self.assertEqual(row["shared_evidence_url_count"], 0)
         self.assertEqual(row["shared_evidence_url_details"], [])
@@ -147,10 +151,10 @@ class VoteAggregationTests(unittest.TestCase):
         second = ballot("b", "project-x")
         third = ballot("c", "project-x")
         first["nominations"][0]["evidence"] = [
-            "https://shared.example/report", "https://unique-a.example/report"
+            evidence_record("https://shared.example/report"), evidence_record("https://unique-a.example/report")
         ]
-        second["nominations"][0]["evidence"] = ["https://shared.example/report"]
-        third["nominations"][0]["evidence"] = ["https://unique-c.example/report"]
+        second["nominations"][0]["evidence"] = [evidence_record("https://shared.example/report")]
+        third["nominations"][0]["evidence"] = [evidence_record("https://unique-c.example/report")]
         row = MODULE.aggregate([first, second, third])["ranked_projects"][0]
         self.assertEqual(row["total_evidence_citations"], 4)
         self.assertEqual(row["unique_evidence_urls"], 3)
@@ -166,7 +170,7 @@ class VoteAggregationTests(unittest.TestCase):
 
     def test_malformed_evidence_port_is_rejected_without_crashing(self):
         item = ballot("a", "project-x")
-        item["nominations"][0]["evidence"] = ["https://example.com:notaport/path"]
+        item["nominations"][0]["evidence"] = [evidence_record("https://example.com:notaport/path")]
         errors = MODULE.validate_ballots([item])
         self.assertTrue(any("valid http(s) URLs" in error for error in errors))
 
@@ -174,8 +178,8 @@ class VoteAggregationTests(unittest.TestCase):
     def test_cross_agent_shared_domains_are_reported(self):
         first = ballot("a", "project-x")
         second = ballot("b", "project-x")
-        first["nominations"][0]["evidence"] = ["https://source-one.example/report"]
-        second["nominations"][0]["evidence"] = ["https://source-one.example/another-report"]
+        first["nominations"][0]["evidence"] = [evidence_record("https://source-one.example/report")]
+        second["nominations"][0]["evidence"] = [evidence_record("https://source-one.example/another-report")]
         row = MODULE.aggregate([first, second])["ranked_projects"][0]
         self.assertEqual(row["shared_evidence_domains"], 1)
         self.assertEqual(row["single_agent_evidence_domains"], 0)
@@ -184,8 +188,8 @@ class VoteAggregationTests(unittest.TestCase):
     def test_distinct_domains_are_not_flagged_as_shared(self):
         first = ballot("a", "project-x")
         second = ballot("b", "project-x")
-        first["nominations"][0]["evidence"] = ["https://source-one.example/report"]
-        second["nominations"][0]["evidence"] = ["https://source-two.example/report"]
+        first["nominations"][0]["evidence"] = [evidence_record("https://source-one.example/report")]
+        second["nominations"][0]["evidence"] = [evidence_record("https://source-two.example/report")]
         row = MODULE.aggregate([first, second])["ranked_projects"][0]
         self.assertEqual(row["shared_evidence_domains"], 0)
         self.assertEqual(row["single_agent_evidence_domains"], 2)
