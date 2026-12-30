@@ -47,3 +47,15 @@ These are audit flags, not automatic penalties: a shared source can be authorita
 
 
 The report also exposes scalable source-diversity indicators: total evidence citations, the percentage of citations that repeat an already-seen normalized URL, and how many agents supplied at least one URL not cited by another agent for that project. These describe citation overlap only. An exclusive URL is not automatically independent or reliable, and a repeated URL is not automatically weak. The indicators are designed to remain linear in the number of evidence citations rather than requiring an all-pairs comparison between thousands of agents.
+
+
+## Evidence register quality gate
+
+A ballot evidence item is no longer a bare URL. Each record must include:
+- the source URL;
+- the access date in ISO format;
+- the precise claim the source is being used to support;
+- whether the source is primary or secondary;
+- whether the claim is observed, an estimate, or a hypothesis.
+
+This makes unsupported links and blurred fact/estimate claims easier to audit. It does not yet verify that a page is reachable, that its contents support the stated claim, or that its data genuinely refers to the US. Those require a separate source-review stage. Never present schema validation as factual verification.
