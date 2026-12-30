@@ -32,7 +32,7 @@ class SerpCaptureVerificationTests(unittest.TestCase):
     def test_verifies_existing_capture_sha256(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            payload = b"\\x89PNG\\r\\n\\x1a\\n" + b"private capture test"
+            payload = b"\x89PNG\r\n\x1a\n" + b"private capture test"
             target = root / "captures" / "a.png"
             target.parent.mkdir()
             target.write_bytes(payload)
