@@ -29,3 +29,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Private manual Google SERP evidence (never publish screenshots)
+.private-serp-evidence/
+serp-evidence/
