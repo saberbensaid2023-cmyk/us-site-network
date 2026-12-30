@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
+from datetime import date
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -127,8 +128,29 @@ def validate_ballots(ballots: list[dict]) -> list[str]:
             evidence = nomination.get("evidence")
             if not isinstance(evidence, list) or not evidence:
                 errors.append(f"{pfx}: at least one evidence URL is required")
-            elif any(not isinstance(url, str) or not _valid_http_url(url) for url in evidence):
-                errors.append(f"{pfx}: evidence entries must be valid http(s) URLs")
+            else:
+                for e_index, record in enumerate(evidence):
+                    epfx = f"{pfx}.evidence[{e_index}]"
+                    if not isinstance(record, dict):
+                        errors.append(f"{epfx}: evidence record must be an object")
+                        continue
+                    url = record.get("url")
+                    if not isinstance(url, str) or not _valid_http_url(url):
+                        errors.append(f"{epfx}: url must be a valid http(s) URL")
+                    accessed_on = record.get("accessed_on")
+                    try:
+                        date.fromisoformat(accessed_on) if isinstance(accessed_on, str) else None
+                        if not isinstance(accessed_on, str):
+                            raise ValueError()
+                    except ValueError:
+                        errors.append(f"{epfx}: accessed_on must be an ISO date (YYYY-MM-DD)")
+                    claim = record.get("claim")
+                    if not isinstance(claim, str) or len(claim.strip()) < 20:
+                        errors.append(f"{epfx}: claim must describe the supported claim in at least 20 characters")
+                    if record.get("source_type") not in {"primary", "secondary"}:
+                        errors.append(f"{epfx}: source_type must be primary or secondary")
+                    if record.get("evidence_kind") not in {"observed", "estimate", "hypothesis"}:
+                        errors.append(f"{epfx}: evidence_kind must be observed, estimate, or hypothesis")
         if len(project_ids) != len(set(project_ids)):
             errors.append(f"{prefix}: a project may appear only once per ballot")
     return errors
@@ -183,7 +205,8 @@ def aggregate(ballots: list[dict]) -> dict:
             item["top3_high"].append(nomination["top3_probability_high_pct"])
             item["rank_positions"].append(rank)
             item["confidence"][nomination["confidence"]] += 1
-            for evidence_url in nomination["evidence"]:
+            for evidence_record in nomination["evidence"]:
+                evidence_url = evidence_record["url"]
                 normalized_url = normalize_evidence_url(evidence_url)
                 item["evidence_urls"].add(normalized_url)
                 item["evidence_url_uses"][normalized_url] += 1
