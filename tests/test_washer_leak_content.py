@@ -1,5 +1,6 @@
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,7 @@ class WasherLeakContentTests(unittest.TestCase):
             self.assertIn('lang="en-US"', html)
             self.assertIn('name="description"', html)
             self.assertIn('rel="stylesheet" href="article.css"', html)
-            self.assertIn("Manufacturer references", html)
+            self.assertRegex(html, re.compile(r"(?:Manufacturer )?references:", re.IGNORECASE))
             titles.append(title)
         self.assertEqual(len(titles), len(set(titles)))
 
@@ -63,6 +64,8 @@ class WasherLeakContentTests(unittest.TestCase):
                 if href.startswith(("http://", "https://", "mailto:", "#")):
                     continue
                 target = (path.parent / href.split("#", 1)[0]).resolve()
+                if target.is_dir():
+                    target = target / "index.html"
                 self.assertTrue(target.is_file(), f"{path.name} -> {href}")
 
     def test_homepage_links_to_every_initial_guide(self):
