@@ -1,13 +1,19 @@
 """Tests for independent ballot validation and ranking."""
 import importlib.util
 import json
+import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "aggregate_votes.py"
 SPEC = importlib.util.spec_from_file_location("aggregate_votes", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
+sys.path.insert(0, str(SCRIPT.parent))
+REVIEW_SPEC = importlib.util.spec_from_file_location("build_evidence_review", SCRIPT.parent / "build_evidence_review.py")
+REVIEW = importlib.util.module_from_spec(REVIEW_SPEC)
+REVIEW_SPEC.loader.exec_module(REVIEW)
 
 
 def evidence_record(url, claim="This source supports a specific, dated research claim for this project.", accessed_on="2026-12-30", source_type="secondary", evidence_kind="observed"):
@@ -220,6 +226,42 @@ class VoteAggregationTests(unittest.TestCase):
         row = next(item for item in report["ranked_projects"] if item["project_id"] == "x")
         self.assertEqual(row["first_choice_votes"], 1)
         self.assertEqual(row["top_three_votes"], 2)
+
+
+
+class EvidenceReviewQueueTests(unittest.TestCase):
+    def test_queue_groups_same_url_but_preserves_each_claim(self):
+        first = ballot("agent-a", "project-a")
+        second = ballot("agent-b", "project-b")
+        first["nominations"][0]["evidence"] = [evidence_record("https://Example.com/source?utm_campaign=x#part", claim="The source reports a dated US demand estimate for this query.")]
+        second["nominations"][0]["evidence"] = [evidence_record("https://example.com/source", claim="The same page documents a competing tool feature in the market.")]
+        report = REVIEW.build_review_queue([first, second], date(2026, 12, 30))
+        self.assertEqual(report["source_count"], 1)
+        self.assertEqual(report["citation_count"], 2)
+        source = report["sources"][0]
+        self.assertEqual(source["distinct_agents"], ["agent-a", "agent-b"])
+        self.assertEqual(len(source["citations"]), 2)
+        self.assertEqual(source["review_decision"], "pending")
+        self.assertEqual(source["review_checks"]["page_content_supports_each_linked_claim"], "pending")
+
+    def test_queue_flags_old_and_future_access_dates_without_calling_them_verified(self):
+        old = ballot("agent-a", "project-a")
+        future = ballot("agent-b", "project-b")
+        old["nominations"][0]["evidence"] = [evidence_record("https://old.example/data", accessed_on="2024-12-01")]
+        future["nominations"][0]["evidence"] = [evidence_record("https://future.example/data", accessed_on="2027-01-01")]
+        report = REVIEW.build_review_queue([old, future], date(2026, 12, 30), stale_after_days=365)
+        flags = [source["citations"][0] for source in report["sources"]]
+        self.assertEqual(report["stale_access_citations"], 1)
+        self.assertEqual(report["future_access_date_citations"], 1)
+        self.assertTrue(any(item["stale_access_flag"] for item in flags))
+        self.assertTrue(any(item["future_access_date_flag"] for item in flags))
+        self.assertIn("not automated fact-checking", report["warning"])
+
+    def test_queue_rejects_invalid_ballots(self):
+        item = ballot("agent-a", "project-a")
+        item["nominations"][0]["evidence"] = []
+        with self.assertRaises(ValueError):
+            REVIEW.build_review_queue([item], date(2026, 12, 30))
 
 
 if __name__ == "__main__":
