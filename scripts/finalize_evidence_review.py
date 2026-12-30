@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Fail closed unless every source and every linked claim has an approved human review."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+
+REQUIRED_SOURCE_CHECKS = (
+    "page_reachable_and_correct_destination",
+    "publication_or_data_date_checked",
+    "us_market_relevance_confirmed",
+    "source_type_confirmed",
+)
+
+
+def review_errors(report: dict) -> list[str]:
+    errors = []
+    if not isinstance(report, dict) or not isinstance(report.get("sources"), list):
+        return ["review report must contain a sources array"]
+    for index, source in enumerate(report["sources"]):
+        prefix = f"sources[{index}]"
+        if source.get("review_status") != "approved" or source.get("review_decision") != "approved":
+            errors.append(f"{prefix}: source review is not approved")
+        if not isinstance(source.get("reviewer"), str) or not source["reviewer"].strip():
+            errors.append(f"{prefix}: reviewer is required")
+        try:
+            reviewed_on = date.fromisoformat(source.get("reviewed_on", ""))
+        except (TypeError, ValueError):
+            reviewed_on = None
+            errors.append(f"{prefix}: reviewed_on must be YYYY-MM-DD")
+        if not isinstance(source.get("review_rationale"), str) or len(source["review_rationale"].strip()) < 20:
+            errors.append(f"{prefix}: review_rationale must contain at least 20 characters")
+        checks = source.get("review_checks", {})
+        for key in REQUIRED_SOURCE_CHECKS:
+            if checks.get(key) != "pass":
+                errors.append(f"{prefix}: review check {key} must be pass")
+        if checks.get("google_serp_claim_verified_if_applicable") not in {"pass", "not_applicable"}:
+            errors.append(f"{prefix}: Google SERP review must be pass or not_applicable")
+        citations = source.get("citations")
+        if not isinstance(citations, list) or not citations:
+            errors.append(f"{prefix}: at least one linked claim is required")
+            continue
+        for c_index, citation in enumerate(citations):
+            cp = f"{prefix}.citations[{c_index}]"
+            if citation.get("claim_review_status") != "approved":
+                errors.append(f"{cp}: claim_review_status must be approved")
+            if citation.get("us_market_relevance_status") != "pass":
+                errors.append(f"{cp}: us_market_relevance_status must be pass")
+            if citation.get("future_access_date_flag"):
+                errors.append(f"{cp}: access date is in the future")
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path, help="Human-edited evidence review JSON")
+    parser.add_argument("--output", type=Path, help="Write approved evidence JSON here")
+    args = parser.parse_args()
+    try:
+        report = json.loads(args.input.read_text(encoding="utf-8"))
+        errors = review_errors(report)
+        if errors:
+            raise ValueError("Evidence review is not approved:\\n" + "\\n".join(errors))
+        approved = {
+            "review_status": "human_review_approved",
+            "source_count": len(report["sources"]),
+            "sources": report["sources"],
+            "warning": "Human review approval records reviewer decisions; it is not a guarantee of commercial success or future ranking.",
+        }
+        rendered = json.dumps(approved, ensure_ascii=False, indent=2) + "\\n"
+        if args.output:
+            args.output.write_text(rendered, encoding="utf-8")
+        else:
+            print(rendered, end="")
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
