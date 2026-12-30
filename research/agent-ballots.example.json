@@ -12,7 +12,8 @@
           "usefulness": 5,
           "ad_fit": 5,
           "feasibility": 5,
-          "trust": 5
+          "trust": 5,
+          "rankability": 5
         },
         "confidence": "low",
         "evidence": [
