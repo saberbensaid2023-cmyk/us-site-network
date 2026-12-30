@@ -118,7 +118,9 @@
                 "accessed_on",
                 "claim",
                 "source_type",
-                "evidence_kind"
+                "evidence_kind",
+                "evidence_role",
+                "collection_method"
               ],
               "properties": {
                 "url": {
@@ -146,8 +148,78 @@
                     "estimate",
                     "hypothesis"
                   ]
+                },
+                "evidence_role": {
+                  "enum": [
+                    "google_serp",
+                    "search_demand",
+                    "competitor_test",
+                    "market_data",
+                    "user_problem",
+                    "other"
+                  ]
+                },
+                "collection_method": {
+                  "enum": [
+                    "manual_google_check",
+                    "seo_tool",
+                    "official_source",
+                    "direct_product_test",
+                    "community_source",
+                    "other"
+                  ]
+                },
+                "serp_query": {
+                  "type": "string",
+                  "minLength": 2
+                },
+                "serp_position": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "serp_country": {
+                  "const": "US"
+                },
+                "serp_language": {
+                  "const": "en-US"
+                },
+                "serp_observed_on": {
+                  "type": "string",
+                  "format": "date"
                 }
-              }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "evidence_role": {
+                        "const": "google_serp"
+                      }
+                    },
+                    "required": [
+                      "evidence_role"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "serp_query",
+                      "serp_position",
+                      "serp_country",
+                      "serp_language",
+                      "serp_observed_on"
+                    ],
+                    "properties": {
+                      "evidence_kind": {
+                        "const": "observed"
+                      },
+                      "collection_method": {
+                        "const": "manual_google_check"
+                      }
+                    }
+                  }
+                }
+              ]
             }
           },
           "top10_probability_pct": {
