@@ -31,7 +31,7 @@ For each project include:
 11. MVP, build complexity, expertise required, ongoing data/content maintenance.
 12. Legal, trust, safety, privacy and platform-policy risks.
 13. Red-team section: why a new domain may fail to rank or monetize.
-14. Evidence register: source URL, date accessed, claim supported, and whether it is primary or secondary.
+14. Evidence register: every evidence item in the ballot must be an object with `url`, `accessed_on` (ISO date), `claim` (the precise claim this source supports), `source_type` (`primary` or `secondary`), and `evidence_kind` (`observed`, `estimate`, or `hypothesis`). Do not label an estimate as an observation. A URL without a claim and access date is not an adequate evidence record.
 
 ## Google forecast — mandatory
 
