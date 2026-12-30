@@ -90,7 +90,65 @@
       throw new Error("Choose a valid leak location and timing.");
     }
     const key = location + "_" + timing;
-    return RESULTS[key] || RESULTS.default;
+    if (RESULTS[key]) return RESULTS[key];
+
+    const locationGuidance = {
+      front: {
+        title: "Start with the visible door and dispenser area",
+        summary: "Water seen at the front can come from the door seal, detergent dispenser, or water traveling down from another part of the washer. The timing helps narrow the path, but the visible puddle is not proof of the source.",
+        checks: [
+          "With the washer off and the area safe, look for visible debris or damage around the door seal.",
+          "Check the detergent drawer front for residue or signs that water overflowed there.",
+          "Note whether the first water appears at the top-front, around the door, or at the bottom edge."
+        ],
+        caution: "Do not run another cycle to reproduce the leak. If water comes from inside the cabinet or the seal is torn, arrange service."
+      },
+      back: {
+        title: "Start with visible rear hose and drain connections",
+        summary: "Water near the rear may involve a supply hose, faucet connection, drain hose, or water tracking down from another area. The cycle stage is an important clue.",
+        checks: [
+          "From a dry, safe position, inspect visible hose sections and connection areas for cracks or wetness.",
+          "Do not pull the washer out if doing so could strain hoses or expose wet electrical parts.",
+          "Record whether water appears during filling, draining, spinning, or while the washer is idle."
+        ],
+        caution: "Do not loosen pressurized hoses or touch electrical connections. Close accessible supply valves only if safe."
+      },
+      under: {
+        title: "A puddle underneath does not identify the failed part",
+        summary: "Water can travel from a hose, dispenser, door seal, drain connection, pump area, or internal seal before collecting under the cabinet. Timing is needed to narrow the possibilities.",
+        checks: [
+          "Keep the washer off and note when the water was first seen.",
+          "From a safe position, look for a visible wet trail around the outside of the machine.",
+          "Do not tip the washer, reach underneath, or remove panels."
+        ],
+        caution: "If water appears to come from inside the cabinet, arrange a qualified inspection before using the washer again."
+      },
+      unknown: {
+        title: "Record the first visible wet spot",
+        summary: "Without a clear source location, the safest next step is to record where water first appears and when it happens. A puddle can spread far from the original leak.",
+        checks: [
+          "Keep the washer off and close accessible supply valves if it is safe to do so.",
+          "When the area is safe and dry, note whether the wettest point is near the front, back, or directly underneath.",
+          "Record the cycle stage and take a photo from a safe, dry position."
+        ],
+        caution: "Do not run another cycle to locate the leak. Stay away from wet electrical equipment."
+      }
+    };
+    const timingGuidance = {
+      fill: "Because it appears while water is entering, visible supply connections, the dispenser, and the fill-water path are relevant areas to note.",
+      wash: "Because it appears during the wash phase, the door seal, dispenser, oversudsing, and internal tub hoses may be relevant depending on washer design.",
+      spin: "Because it appears during high-speed spin, note unusual vibration and whether the leak seems to come from a drain path or underneath the cabinet.",
+      drain: "Because it appears while water is pumped out, note the drain hose, its household connection, and whether the standpipe or floor drain overflows.",
+      off: "Because it appears while the washer is idle, note whether water is collecting inside the drum or leaking externally from a pressurized supply connection.",
+      unknown: "Because the cycle stage is uncertain, do not reproduce the leak; record the next naturally observed timing only if it can be done safely."
+    };
+    const locationResult = locationGuidance[location];
+    return {
+      title: locationResult.title,
+      summary: locationResult.summary + " " + timingGuidance[timing],
+      checks: locationResult.checks,
+      caution: locationResult.caution
+    };
   }
 
   if (typeof module !== "undefined" && module.exports) {
