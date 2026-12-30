@@ -70,17 +70,23 @@ def register_capture(source: Path, capture_root: Path, query: str, position: int
     except (AttributeError, ValueError) as exc:
         raise ValueError("captured_at_utc must be an ISO-8601 timestamp with timezone") from exc
     return {
-        "sha256": digest,
-        "relative_path": f"captures/{filename}",
-        "captured_at_utc": captured,
-        "capture_method": "manual_browser_screenshot",
-        "media_type": media_type,
+        "url": result_url,
+        "accessed_on": observed_on,
+        "evidence_kind": "observed",
+        "evidence_role": "google_serp",
+        "collection_method": "manual_google_check",
         "serp_query": query,
         "serp_position": position,
         "serp_country": "US",
         "serp_language": "en-US",
         "serp_observed_on": observed_on,
-        "result_url": result_url,
+        "serp_capture": {
+            "sha256": digest,
+            "relative_path": f"captures/{filename}",
+            "captured_at_utc": captured,
+            "capture_method": "manual_browser_screenshot",
+            "media_type": media_type,
+        },
         "bytes": size,
     }
 
