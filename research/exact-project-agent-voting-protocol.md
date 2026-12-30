@@ -31,8 +31,8 @@ Proposals that only say "build a calculator site", "finance niche", or "home imp
 
 Each research agent should:
 - Explore independently and may nominate a project outside the current shortlist.
-- Submit no more than three complete project proposals.
-- Score each proposal from 0 to 10 on the dimensions below.
+- Submit and rank up to ten complete project proposals, from rank 1 (best) to rank 10. If evidence supports fewer than ten, submit fewer; never pad the list.
+- Score each proposal from 0 to 10 on the dimensions below. Also estimate two separate Google ranking probabilities as percentages from 0–100: (a) probability the proposed site/page set can reach Google's top 10 for its target query cluster within 12 months after launch, and (b) probability it can reach the top 3 within 18 months. Define the query cluster and time horizon; top-3 probability must not exceed top-10 probability. Give a short evidence-based rationale and a low/base/high range. These are forecasts, not guarantees.
 - State confidence (low/medium/high) and cite evidence for every non-obvious claim.
 - Explicitly list unknowns; never fill missing evidence with invented estimates.
 - Avoid seeing aggregate votes until its ballot is locked, reducing herding.
@@ -56,7 +56,7 @@ The agent's overall score is weighted, not a simple average. An agent must also 
 
 Report all of the following:
 - Share of agents that nominated the exact project.
-- Share ranking it in their top three.
+- Share ranking it in their top three.\n- Median estimated top-10 and top-3 Google ranking probabilities, plus low/base/high ranges.\n- Median rank position (1–10) across ballots.
 - Median weighted score and score distribution.
 - Evidence confidence distribution.
 - Number of independent source sets.
@@ -88,3 +88,4 @@ A large number of agents is not automatically equivalent to independent research
 ## Non-negotiable Google ranking objective
 
 The goal is not merely to enter a market with search demand. We must choose an exact product and initial page set where a new independent site has a defensible, evidence-based chance to earn top-10 rankings and, for selected long-tail queries, top-3 rankings. No agent may state that first place is guaranteed. Penalize SERPs dominated by official authorities, major brands, strong marketplaces, local packs, or highly developed specialist tools unless a narrow underserved query cluster exists. Separate ranking probability from business value: high demand with near-zero rankability is not a good first project.
+\n\n## Mandatory top-10 ranked shortlist and percentage forecasts\n\nEvery agent must return a ranked list of up to ten exact projects. For each, provide `top10_probability_pct` and `top3_probability_pct`, with explicit query cluster and time horizon. Report the top ten projects in the final aggregate ranked primarily by the median top-10 probability, then first-choice share and weighted score. Never label an agent forecast as a real-world probability until calibrated against observed ranking outcomes. If fewer than ten projects meet the evidence threshold, return fewer and explain why.\n
