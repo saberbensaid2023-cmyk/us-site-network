@@ -58,6 +58,6 @@ Do not inflate rankability because search demand or CPC is high. A project with 
 
 ## Output contract
 
-Return one JSON ballot conforming exactly to `research/agent-ballot.schema.json`. Rank nominations by your own judgment. Use a unique campaign-issued agent_id; never invent a second identity or submit multiple ballots. The ballot must be complete before you see any aggregate.
+Return one JSON response envelope conforming to `schemas/agent-response.schema.json`. Put the ballot conforming exactly to `research/agent-ballot.schema.json` in `ballot`, and put a detailed evidence-based account of the research process, actual SERP observations, competitor checks, unknowns and counterarguments in `research_notes` (at least 200 characters). Rank nominations by your own judgment. Use the unique campaign-issued agent_id; never invent a second identity or submit multiple ballots. The ballot must be complete before you see any aggregate.
 
 If you cannot inspect actual SERPs or competitor pages, state that limitation in the rationale and lower confidence. Never fabricate top-ten URLs or claim that a search engine result was checked when it was not.
