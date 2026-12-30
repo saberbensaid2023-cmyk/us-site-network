@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/site.schema.json",
+  "title": "Network site registry entry",
+  "type": "object",
+  "required": ["id", "slug", "name", "status", "market", "primaryLocale", "enabledLocales"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^site-[0-9]{3,}$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["research", "planned", "building", "staging", "live", "paused", "retired"] },
+    "market": { "type": "string", "minLength": 2 },
+    "domain": { "type": ["string", "null"] },
+    "primaryLocale": { "type": "string", "minLength": 2 },
+    "enabledLocales": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "minItems": 1 },
+    "niche": { "type": ["string", "null"] },
+    "analyticsProperty": { "type": ["string", "null"] },
+    "adConfiguration": { "type": "object" },
+    "deployment": { "type": "object" }
+  },
+  "additionalProperties": true
+}
