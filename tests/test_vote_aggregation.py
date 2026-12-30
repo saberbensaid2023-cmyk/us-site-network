@@ -19,8 +19,8 @@ FINALIZE = importlib.util.module_from_spec(FINALIZE_SPEC)
 FINALIZE_SPEC.loader.exec_module(FINALIZE)
 
 
-def evidence_record(url, claim="This source supports a specific, dated research claim for this project.", accessed_on="2026-12-30", source_type="secondary", evidence_kind="observed"):
-    return {"url": url, "accessed_on": accessed_on, "claim": claim, "source_type": source_type, "evidence_kind": evidence_kind}
+def evidence_record(url, claim="This source supports a specific, dated research claim for this project.", accessed_on="2026-12-30", source_type="secondary", evidence_kind="observed", evidence_role="other", collection_method="other", **extra):
+    return {"url": url, "accessed_on": accessed_on, "claim": claim, "source_type": source_type, "evidence_kind": evidence_kind, "evidence_role": evidence_role, "collection_method": collection_method, **extra}
 
 
 def ballot(agent, project, score=8, confidence="high"):
@@ -62,7 +62,7 @@ def aggregate_for_test(ballots):
                         "publication_or_data_date_checked": "pass",
                         "us_market_relevance_confirmed": "pass",
                         "source_type_confirmed": "pass",
-                        "google_serp_claim_verified_if_applicable": "not_applicable",
+                        "google_serp_claim_verified_if_applicable": "pass" if record["evidence_role"] == "google_serp" else "not_applicable",
                     },
                     "citations": [{
                         "agent_id": item["agent_id"],
