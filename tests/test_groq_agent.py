@@ -53,10 +53,14 @@ class GroqAdapterTests(unittest.TestCase):
             "task-old","us-researcher-000001",json.dumps(envelope),"a"*64,"groq",GROQ.MODEL,
             "execution-old","2026-12-30T12:00:00+00:00","2026-12-30T12:01:00+00:00","{}"
         ))
-        summaries = GROQ.prior_task_summaries(self.db,"us-market-research-core","task-groq")
+        other = {"ballot":{"agent_id":"us-researcher-000002","nominations":[{"project_id":"other-agent-secret"}]},"research_notes":"Other agent private notes. " * 10}
+        self.db.execute("INSERT INTO agent_responses VALUES(?,?,?,?,?,?,?,?,?,?)", ("task-old","us-researcher-000002",json.dumps(other),"b"*64,"groq",GROQ.MODEL,"execution-other","2026-12-30T12:00:00+00:00","2026-12-30T12:01:00+00:00","{}"))
+        summaries = GROQ.prior_task_summaries(self.db,"us-market-research-core","task-groq","us-researcher-000001")
         self.assertEqual(len(summaries),1)
         self.assertIn("Prior verified research finding",summaries[0]["research_notes"][0]["notes"])
         self.assertNotIn("hidden-vote",json.dumps(summaries))
+        self.assertNotIn("other-agent-secret",json.dumps(summaries))
+        self.assertNotIn("Other agent private notes",json.dumps(summaries))
 
     def test_response_schema_contract_exists(self):
         schema = json.loads((ROOT / "schemas/agent-response.schema.json").read_text())
