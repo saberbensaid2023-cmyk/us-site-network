@@ -102,3 +102,10 @@ These fields are diagnostics, not automatic truth scores. A primary source can s
 Evidence records now require an `evidence_role` and `collection_method`. A ranking result can be labeled `google_serp` only with `observed` evidence collected by `manual_google_check`, including exact query, ranking URL, organic position 1–10, US country, en-US language, and observation date. Search-volume, CPC, keyword difficulty, and estimated traffic are estimates from an `seo_tool`; they are not Google ranking observations.
 
 The human review queue preserves these fields. If any citation for a source claims a Google SERP observation, the reviewer must explicitly pass the Google SERP check; the finalizer and ranking gate reject a not-applicable or pending decision for that source. Sources with no SERP claims must use not_applicable. These controls validate metadata and record human decisions; they do not automatically query Google or prove a reviewer was correct. The research adapter's Exa/browser search is not a Google SERP measurement and must never be represented as one.
+
+
+### Durable evidence for Google SERP observations
+
+A claimed manual Google result must include a separate `serp_capture_url`: a durable HTTP(S) link to a screenshot or archived capture of the exact results page, query, and observation context. The evidence record's `url` remains the competitor's ranking page; the capture URL is not a substitute for that page. The schema, ballot validator, human-review queue, finalizer, and exact approval matching preserve this distinction. Non-SERP evidence cannot carry SERP capture metadata. A missing capture blocks the ballot before it can enter a final ranking.
+
+A capture helps reviewers audit what was observed, but it does not prove that the result was universally shown, that personalization was absent, or that the rank persists. Record the date and US/en-US context, and do not infer a stable ranking from one snapshot.
