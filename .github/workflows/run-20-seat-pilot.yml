@@ -77,13 +77,12 @@ jobs:
           python scripts/provisional_vote_report.py --db .state/research-team.sqlite3 --task-id "${{ steps.task.outputs.task_id }}" --output .state/provisional-report.json
           cat .state/provisional-report.json >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Archive locked ballots and vote report after blind phase ends
+      - name: Publish aggregate vote report after blind phase ends
         if: steps.terminal.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: us-opportunity-20-seat-pilot-${{ github.run_id }}
           path: |
-            .state/research-team.sqlite3
             .state/provisional-report.json
           retention-days: 7
 
