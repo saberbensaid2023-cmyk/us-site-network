@@ -205,12 +205,19 @@ def validate_evidence_approval(ballots: list[dict], approval: dict) -> list[str]
                     "us_market_relevance_confirmed", "source_type_confirmed")
         if any(checks.get(key) != "pass" for key in required):
             continue
-        if checks.get("google_serp_claim_verified_if_applicable") not in {"pass", "not_applicable"}:
+        citations = source.get("citations", [])
+        has_serp_claim = any(isinstance(c, dict) and c.get("evidence_role") == "google_serp" for c in citations)
+        expected_serp_review = "pass" if has_serp_claim else "not_applicable"
+        if checks.get("google_serp_claim_verified_if_applicable") != expected_serp_review:
             continue
-        for citation in source.get("citations", []):
+        for citation in citations:
             if isinstance(citation, dict) and citation.get("claim_review_status") == "approved" and citation.get("us_market_relevance_status") == "pass":
                 approved.add((citation.get("agent_id"), citation.get("project_id"),
-                              normalize_evidence_url(source_url), citation.get("claim")))
+                              normalize_evidence_url(source_url), citation.get("claim"),
+                              citation.get("evidence_role"), citation.get("collection_method"),
+                              citation.get("serp_query"), citation.get("serp_position"),
+                              citation.get("serp_country"), citation.get("serp_language"),
+                              citation.get("serp_observed_on")))
     for ballot in ballots:
         for nomination in ballot.get("nominations", []):
             for record in nomination.get("evidence", []):
