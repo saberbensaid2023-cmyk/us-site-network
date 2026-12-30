@@ -33,6 +33,7 @@
     },
     "status": {
       "enum": [
+        "planned",
         "queued",
         "leased",
         "running",
@@ -105,6 +106,24 @@
       "type": [
         "string",
         "null"
+      ]
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "team_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ballot_schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior_task_context_policy": {
+      "enum": [
+        "none",
+        "summaries_only"
       ]
     }
   }
