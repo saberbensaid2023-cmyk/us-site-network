@@ -52,7 +52,7 @@ class WasherLeakContentTests(unittest.TestCase):
             self.assertIn('lang="en-US"', html)
             self.assertIn('name="description"', html)
             self.assertIn('rel="stylesheet" href="article.css"', html)
-            self.assertRegex(html, re.compile(r"(?:Manufacturer )?reference(?:s)?:, re.IGNORECASE))
+            self.assertRegex(html, re.compile(r"(?:Manufacturer )?reference(?:s)?:", re.IGNORECASE))
             titles.append(title)
         self.assertEqual(len(titles), len(set(titles)))
 
