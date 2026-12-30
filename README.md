@@ -4,7 +4,7 @@ An extensible network of independent, useful websites for the US market, operate
 
 ## Current status
 
-The first prototype, **RoofScope**, is retained but paused pending commercial and SEO validation. The public-web competitor review found substantial overlap with existing roof-cost calculators and contractor-quote comparison tools. The prototype is not a validated SEO opportunity, has no purchased domain, paid service, ad account, analytics property or production deployment. See [the competitive review](docs/roofscope-competitive-review-2026-12-30.md).
+The first prototype, **RoofScope**, is retained but paused pending commercial and SEO validation. A second site, **Washer Leak Help**, has entered MVP build with a two-question, safety-first washer-leak diagnostic; it is not approved for production launch until US Google SERPs and keyword demand are validated. The public-web competitor review found substantial overlap with existing roof-cost calculators and contractor-quote comparison tools. The prototype is not a validated SEO opportunity, has no purchased domain, paid service, ad account, analytics property or production deployment. See [the competitive review](docs/roofscope-competitive-review-2026-12-30.md).
 
 **Current decision:** do not buy a domain, add paid services, publish the prototype as a commercial product, or expand the network until an actual US Google SERP review identifies a specific underserved homeowner task and a defensible product advantage. The existing calculator code and tests are preserved for reuse.
 
@@ -33,8 +33,10 @@ The first prototype, **RoofScope**, is retained but paused pending commercial an
 - `scripts/team_runner.py`: stores tasks, jobs, full responses, lifecycle events and locked ballot hashes in a persistent SQLite ledger.
 - `scripts/groq_agent.py`: optional, explicitly gated Groq Free-plan adapter; requires a user-supplied environment key and explicit free-tier acknowledgement.
 - `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records; it does not dispatch jobs or run agents.
-- `tests/`: regression tests for network configuration, vote aggregation, job batches and the RoofScope calculation engine.
+- `tests/`: regression tests for network configuration, vote aggregation, job batches, the RoofScope calculation engine and Washer Leak Help diagnostic logic.
 - `docs/roofscope-mvp.md`: prototype scope, calculation assumptions and release gates.
+- `sites/washer-leak/`: static symptom-first washer-leak diagnostic MVP.
+- `docs/washer-leak-mvp.md`: project scope, competitor baseline, monetization hypotheses and release gates.
 
 **Selection priority:** choose an exact US website product with a credible, evidence-backed chance to reach Google's top 10 and selected top 3 results. No ranking is guaranteed; demand without rankability is insufficient.
 
