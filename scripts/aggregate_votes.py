@@ -31,7 +31,10 @@ CONFIDENCE = {"low", "medium", "high"}
 def _valid_http_url(value: str) -> bool:
     try:
         parsed = urlparse(value)
-        return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+        if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+            return False
+        _ = parsed.port
+        return True
     except (TypeError, ValueError):
         return False
 
