@@ -12,8 +12,8 @@ test("known roof surface with zero pitch and no waste", () => {
 test("applies pitch geometry and editable waste allowance", () => {
   const result = calculateRoof({ footprint: 2000, pitchRise: 6, wastePercent: 10 });
   assert.ok(Math.abs(result.pitchMultiplier - Math.sqrt(1.25)) < 1e-12);
-  assert.ok(Math.abs(result.adjustedAreaSqFt - 2236.06797749979) < 1e-9);
-  assert.ok(Math.abs(result.roofingSquares - 22.3606797749979) < 1e-10);
+  assert.ok(Math.abs(result.adjustedAreaSqFt - 2459.674775249769) < 1e-9);
+  assert.ok(Math.abs(result.roofingSquares - 24.59674775249769) < 1e-10);
 });
 
 test("rejects invalid measurements and allowances", () => {
