@@ -98,3 +98,10 @@ Every agent must return a ranked list of up to ten exact projects. For each, pro
 
 
 The scoring weights above total exactly 100 points. The rankability estimate is also reported separately as a probability forecast; do not confuse that forecast with the weighted score.
+
+
+## Google SERP evidence provenance (mandatory)
+
+Do not mix observed Google rankings with third-party SEO estimates. Each evidence record must classify its role and collection method. A cited ranking result must be `evidence_role=google_serp`, `evidence_kind=observed`, and `collection_method=manual_google_check`, with exact query, ranking URL, organic position 1–10, US country, en-US language, and observation date. Keyword volume, CPC, difficulty, and estimated traffic from SEO platforms are estimates, not observed SERP facts.
+
+The ballot validator rejects incomplete or mislabeled manual SERP records. The review queue requires explicit human verification of cited SERP claims; a project with no SERP claims must mark that check not applicable. A tool-generated metric cannot satisfy a manual Google SERP requirement. If Google could not be inspected directly, record the limitation and lower confidence rather than fabricate a result.
