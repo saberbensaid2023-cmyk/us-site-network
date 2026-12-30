@@ -13,14 +13,14 @@ python -m unittest discover -s tests -v
 
 ## Ballot contract
 
-Each independent agent submits one locked ballot with a unique `agent_id`, up to ten ranked exact project proposals, nine scores from 0–10, a confidence label, and at least one valid evidence URL per nomination. See `research/agent-ballot.schema.json` and the example ballot file.
+Each independent agent submits one locked ballot with a unique `agent_id`, up to ten ranked exact project proposals, nine scores from 0–10, a confidence label, and at least one structured evidence record per nomination (URL, access date, claim, source type, and evidence kind). See `research/agent-ballot.schema.json` and the example ballot file.
 
 The aggregator rejects duplicate agent IDs, missing dimensions, invalid evidence URLs, malformed nominations, and impossible probability pairs. It also reports how many agents placed a project anywhere in their top ten. It reports first-choice share, top-three share, median weighted score, median agent rank, median estimated Google top-10/top-3 probabilities and their low/high ranges, confidence counts, and unique evidence URLs.
 
 ## Important limits
 
 - This code does not launch agents or call an AI provider.
-- It does not establish that agents are statistically independent.
+- It does not establish that agents are statistically independent. It does not automatically verify cited pages or their claims.
 - Vote share is not a probability of success.
 - The example ballot is synthetic test data and must never be reported as market research.
 - Real execution needs a provider adapter, rate-limit and budget controls, durable job storage, and source/evidence review.
@@ -59,3 +59,16 @@ A ballot evidence item is no longer a bare URL. Each record must include:
 - whether the claim is observed, an estimate, or a hypothesis.
 
 This makes unsupported links and blurred fact/estimate claims easier to audit. It does not yet verify that a page is reachable, that its contents support the stated claim, or that its data genuinely refers to the US. Those require a separate source-review stage. Never present schema validation as factual verification.
+
+
+## Build the human evidence-review queue
+
+After ballots have been locked, create a review queue:
+
+```bash
+python scripts/build_evidence_review.py ballots.json --output build/evidence-review.json
+```
+
+The queue groups normalized URLs to reduce duplicate review work, but preserves every agent/project/claim citation separately. It flags old or future access dates and creates explicit pending checks for page reachability, claim support, publication/data dates, US-market relevance, source classification, and any claimed Google SERP observation.
+
+This command does not fetch websites and does not mark evidence verified. A reviewer must inspect the source and each linked claim, then record a decision. A stale access date is a review prompt, not proof that the underlying data is stale. Never use a pending queue as verified evidence.
