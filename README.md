@@ -25,6 +25,7 @@ This repository is the foundation, not a production platform. The first niche is
 - `schemas/agent-job.schema.json` and `schemas/campaign-manifest.schema.json`: contracts for auditable queued research jobs and campaigns.
 - `scripts/aggregate_votes.py`: validates and aggregates ballots; it does not call an AI provider.
 - `scripts/register_serp_capture.py`: registers manually captured Google results in a private local archive and returns a SHA-256 manifest; it does not scrape or upload screenshots.
+- `scripts/build_serp_capture_queue.py`: deduplicates candidate query clusters from locked ballots into a limited manual Google SERP pilot worklist; it does not collect rankings.
 - `config/research-team.json`: persistent logical research roster with stable seat IDs and a 20-seat pilot default.
 - `schemas/research-task.schema.json`, `schemas/research-team.schema.json` and `schemas/agent-response.schema.json`: contracts for repeatable questions, the persistent team, and each agent's research-notes-plus-ballot response.
 - `scripts/create_team_task.py`: prepares a fresh task batch using the same stable agent-seat IDs; it does not dispatch jobs or run agents.
