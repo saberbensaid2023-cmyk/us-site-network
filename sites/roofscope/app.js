@@ -53,6 +53,7 @@
 
   document.querySelector("#reset").addEventListener("click", () => {
     form.reset();
+    updateMeasurementPrompt();
     results.hidden = true;
     quoteResult.hidden = true;
     window.lastRoofingSquares = undefined;
