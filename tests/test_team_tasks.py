@@ -56,6 +56,21 @@ class PersistentTeamTaskTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "blind_voting"):
             MODULE.build_task_jobs(task(blind_voting=False), TEAM)
 
+    def test_example_task_builds_a_repeatable_twenty_seat_batch(self):
+        example = json.loads((ROOT / "research/reusable-task.example.json").read_text())
+        team = json.loads((ROOT / "config/research-team.json").read_text())
+        jobs = MODULE.build_task_jobs(example, team)
+        self.assertEqual(len(jobs), 20)
+        self.assertEqual(jobs[0]["agent_id"], "us-researcher-000001")
+        self.assertEqual(jobs[-1]["agent_id"], "us-researcher-000020")
+        self.assertEqual(len({job["job_id"] for job in jobs}), 20)
+
+    def test_generated_job_matches_job_contract_fields(self):
+        job = MODULE.build_task_jobs(task(), TEAM)[0]
+        required = {"job_id","campaign_id","task_id","team_id","agent_id","task_version","ballot_schema_version","prior_task_context_policy","status","created_at","attempt","max_attempts","timeout_seconds"}
+        self.assertTrue(required.issubset(job))
+        self.assertEqual(job["status"], "planned")
+
     def test_team_config_and_schemas_are_valid_json(self):
         team = json.loads((ROOT / "config/research-team.json").read_text())
         self.assertEqual(team["roster_mode"], "persistent")
