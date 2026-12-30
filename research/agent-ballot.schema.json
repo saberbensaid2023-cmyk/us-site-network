@@ -120,8 +120,7 @@
                 "source_type",
                 "evidence_kind",
                 "evidence_role",
-                "collection_method",
-                "serp_capture_url"
+                "collection_method"
               ],
               "properties": {
                 "url": {
