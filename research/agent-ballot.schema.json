@@ -188,11 +188,42 @@
                   "type": "string",
                   "format": "date"
                 },
-                "serp_capture_url": {
-                  "type": "string",
-                  "format": "uri",
-                  "pattern": "^https?://",
-                  "description": "Durable link to a screenshot or archived capture of the exact Google results page reviewed."
+                "serp_capture": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "sha256",
+                    "relative_path",
+                    "captured_at_utc",
+                    "capture_method",
+                    "media_type"
+                  ],
+                  "properties": {
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "relative_path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))"
+                    },
+                    "captured_at_utc": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "capture_method": {
+                      "const": "manual_browser_screenshot"
+                    },
+                    "media_type": {
+                      "enum": [
+                        "image/png",
+                        "image/jpeg",
+                        "application/pdf"
+                      ]
+                    }
+                  },
+                  "description": "Private local capture record; file bytes are verified against sha256 before review."
                 }
               },
               "allOf": [
@@ -214,7 +245,7 @@
                       "serp_country",
                       "serp_language",
                       "serp_observed_on",
-                      "serp_capture_url"
+                      "serp_capture"
                     ],
                     "properties": {
                       "evidence_kind": {
