@@ -17,7 +17,8 @@ from urllib.parse import urlparse
 WEIGHTS = {
     "user_pain": 15,
     "demand": 15,
-    "serp_opportunity": 20,
+    "rankability": 25,
+    "serp_opportunity": 15,
     "competitor_gap": 15,
     "usefulness": 10,
     "ad_fit": 10,
