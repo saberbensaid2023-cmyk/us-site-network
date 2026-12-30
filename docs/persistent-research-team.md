@@ -31,3 +31,38 @@ The same roster IDs recur on later tasks; task/job IDs change. The generator onl
 ## Scale and cost
 
 The roster is configured for a 20-seat pilot and an extensible ceiling of 20,000 seats. That ceiling is a capacity target, not a claim that agents exist or can currently run. Provider access, concurrency, quotas, cost controls and execution infrastructure must be implemented and approved before dispatch. Current provider policy is unconfigured and the default paid budget is zero.
+
+## Persistent ledger and ballot intake
+
+The SQLite ledger is created on the machine that runs the command. Keep the database outside Git and back it up; do not commit it because it contains research records and may contain provider metadata.
+
+Create a task and persist its roster jobs:
+
+```bash
+python scripts/team_runner.py create-task research/reusable-task.example.json
+```
+
+Check progress:
+
+```bash
+python scripts/team_runner.py status example-us-niche-discovery-001
+```
+
+After an external provider has actually run a job, record its lifecycle using the allowed transitions (planned → queued → leased → running → submitted). Then validate and lock the returned ballot:
+
+```bash
+python scripts/team_runner.py transition example-us-niche-discovery-001--us-researcher-000001 queued
+python scripts/team_runner.py transition example-us-niche-discovery-001--us-researcher-000001 leased
+python scripts/team_runner.py transition example-us-niche-discovery-001--us-researcher-000001 running
+python scripts/team_runner.py transition example-us-niche-discovery-001--us-researcher-000001 submitted
+python scripts/team_runner.py lock-ballot example-us-niche-discovery-001 ballots/us-researcher-000001.json
+```
+
+Locking validates the ballot, stores a SHA-256 digest, rejects duplicate ballots, and advances the job to validated. Once every job is terminal (validated, rejected, timed_out, failed or cancelled), finalize the task and produce its aggregate:
+
+```bash
+python scripts/team_runner.py finalize example-us-niche-discovery-001
+python scripts/team_runner.py report example-us-niche-discovery-001
+```
+
+These commands manage records only. No command currently calls an AI provider or creates an answer. Do not mark a job running or submitted unless a real execution occurred and its output is available. The next integration step is a provider adapter with actual execution IDs, provider/model, timestamps, usage and cost metadata.
