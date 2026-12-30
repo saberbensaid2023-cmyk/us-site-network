@@ -101,7 +101,7 @@ async function auditAccessibility(page, label) {
         const brokenLocalLinks = localLinks.filter((href) => {
           const target = new URL(href, "http://127.0.0.1:4173/" + file);
           if (target.origin !== "http://127.0.0.1:4173") return false;
-          let relativePath = decodeURIComponent(target.pathname.replace(/^\\//, ""));
+          let relativePath = decodeURIComponent(target.pathname.startsWith("/") ? target.pathname.slice(1) : target.pathname);
           if (!relativePath || relativePath.endsWith("/")) relativePath += "index.html";
           return !fs.existsSync(path.join(site, relativePath));
         });
