@@ -35,38 +35,53 @@ jobs:
           test "$CONFIRM_FREE_PLAN" = "true" || { echo "Free-plan confirmation is required."; exit 1; }
           test -n "$GROQ_API_KEY" || { echo "Missing repository Actions secret: GROQ_API_KEY."; exit 1; }
 
-      - name: Create the local 20-seat campaign ledger
+      - name: Create a unique local 20-seat campaign ledger
+        id: task
+        env:
+          RUN_ID: ${{ github.run_id }}
         run: |
-          python scripts/team_runner.py create-task tasks/us-opportunity-discovery-2026-12-30-01.json
+          mkdir -p .state
+          python - <<'PY'
+          import datetime, json, os
+          from pathlib import Path
+          task = json.loads(Path("tasks/us-opportunity-discovery-2026-12-30-01.json").read_text(encoding="utf-8"))
+          task["task_id"] = task["task_id"] + "-run-" + os.environ["RUN_ID"]
+          task["created_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          Path(".state/task.json").write_text(json.dumps(task, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print("task_id=" + task["task_id"])
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("task_id=" + task["task_id"] + "\\n")
+          PY
+          python scripts/team_runner.py create-task .state/task.json
 
       - name: Execute up to the 20 approved research seats
         id: pilot
         continue-on-error: true
         run: |
-          python scripts/run_team_batch.py --task-id us-opportunity-discovery-2026-12-30-01 --max-jobs 20
+          python scripts/run_team_batch.py --task-id "${{ steps.task.outputs.task_id }}" --max-jobs 20
 
       - name: Build private interim report and require all jobs terminal
         id: terminal
         run: |
-          python scripts/provisional_vote_report.py --db .state/research-team.sqlite3 --task-id us-opportunity-discovery-2026-12-30-01 --output .state/provisional-report.json > /dev/null
+          python scripts/provisional_vote_report.py --db .state/research-team.sqlite3 --task-id "${{ steps.task.outputs.task_id }}" --output .state/provisional-report.json > /dev/null
           python -c "import json; r=json.load(open('.state/provisional-report.json')); print('Terminal seats:', r['job_status_counts']); raise SystemExit(0 if r['all_jobs_terminal'] else 1)"
 
       - name: Finalize the completed pilot ledger
         if: steps.terminal.outcome == 'success'
         run: |
-          python scripts/team_runner.py finalize us-opportunity-discovery-2026-12-30-01
+          python scripts/team_runner.py finalize "${{ steps.task.outputs.task_id }}"
 
       - name: Publish the completed vote summary
         if: steps.terminal.outcome == 'success'
         run: |
-          python scripts/provisional_vote_report.py --db .state/research-team.sqlite3 --task-id us-opportunity-discovery-2026-12-30-01 --output .state/provisional-report.json
+          python scripts/provisional_vote_report.py --db .state/research-team.sqlite3 --task-id "${{ steps.task.outputs.task_id }}" --output .state/provisional-report.json
           cat .state/provisional-report.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Archive locked ballots and vote report after blind phase ends
         if: steps.terminal.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: us-opportunity-20-seat-pilot
+          name: us-opportunity-20-seat-pilot-${{ github.run_id }}
           path: |
             .state/research-team.sqlite3
             .state/provisional-report.json
