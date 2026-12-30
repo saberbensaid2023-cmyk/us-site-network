@@ -1,0 +1,79 @@
+name: Run the 20-seat US opportunity pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_free_plan:
+        description: "I verified that my Groq account is on the Free plan and has no paid billing enabled."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  blind-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GROQ_FREE_TIER_ACK: YES
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Require Free-plan confirmation and API secret
+        env:
+          CONFIRM_FREE_PLAN: ${{ inputs.confirm_free_plan }}
+        run: |
+          test "$CONFIRM_FREE_PLAN" = "true" || { echo "Free-plan confirmation is required."; exit 1; }
+          test -n "$GROQ_API_KEY" || { echo "Missing repository Actions secret: GROQ_API_KEY."; exit 1; }
+
+      - name: Create the local 20-seat campaign ledger
+        run: |
+          python scripts/team_runner.py create-task tasks/us-opportunity-discovery-2026-12-30-01.json
+
+      - name: Execute up to the 20 approved research seats
+        id: pilot
+        continue-on-error: true
+        run: |
+          python scripts/run_team_batch.py --task-id us-opportunity-discovery-2026-12-30-01 --max-jobs 20
+
+      - name: Build private interim report and require all jobs terminal
+        id: terminal
+        run: |
+          python scripts/provisional_vote_report.py --db .state/research-team.sqlite3 --task-id us-opportunity-discovery-2026-12-30-01 --output .state/provisional-report.json > /dev/null
+          python -c "import json; r=json.load(open('.state/provisional-report.json')); print('Terminal seats:', r['job_status_counts']); raise SystemExit(0 if r['all_jobs_terminal'] else 1)"
+
+      - name: Finalize the completed pilot ledger
+        if: steps.terminal.outcome == 'success'
+        run: |
+          python scripts/team_runner.py finalize us-opportunity-discovery-2026-12-30-01
+
+      - name: Publish the completed vote summary
+        if: steps.terminal.outcome == 'success'
+        run: |
+          python scripts/provisional_vote_report.py --db .state/research-team.sqlite3 --task-id us-opportunity-discovery-2026-12-30-01 --output .state/provisional-report.json
+          cat .state/provisional-report.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Archive locked ballots and vote report after blind phase ends
+        if: steps.terminal.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-opportunity-20-seat-pilot
+          path: |
+            .state/research-team.sqlite3
+            .state/provisional-report.json
+          retention-days: 7
+
+      - name: Preserve failed-seat status after archiving results
+        if: steps.pilot.outcome == 'failure'
+        run: |
+          echo "At least one research seat failed. Review job_status_counts and valid_locked_ballots; do not treat the pilot as 20 successful votes."
+          exit 1
