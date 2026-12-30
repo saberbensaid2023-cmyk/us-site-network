@@ -225,6 +225,43 @@
             return li;
           }));
           root.document.getElementById("result-caution").textContent = answer.caution;
+          let reportButton = root.document.getElementById("copy-report");
+          let reportStatus = root.document.getElementById("copy-report-status");
+          if (!reportButton) {
+            reportButton = root.document.createElement("button");
+            reportButton.type = "button";
+            reportButton.id = "copy-report";
+            reportButton.className = "secondary copy-report";
+            reportButton.textContent = "Copy summary for a technician";
+            reportStatus = root.document.createElement("p");
+            reportStatus.id = "copy-report-status";
+            reportStatus.className = "copy-report-status";
+            reportStatus.setAttribute("aria-live", "polite");
+            result.insertBefore(reportButton, result.querySelector(".disclaimer"));
+            result.insertBefore(reportStatus, result.querySelector(".disclaimer"));
+            reportButton.addEventListener("click", async function () {
+              const locationLabels = {front:"At the front",back:"At the back",under:"Under the washer",unknown:"Not sure"};
+              const timingLabels = {fill:"While filling",wash:"During washing",spin:"During spin",drain:"While draining",off:"When switched off",unknown:"Not sure"};
+              const report = [
+                "WASHER LEAK OBSERVATION",
+                "First noticed: " + locationLabels[data.get("location")],
+                "Timing: " + timingLabels[data.get("timing")],
+                "Guidance: " + answer.title,
+                answer.summary,
+                "Safe observations: " + answer.checks.join(" "),
+                "Safety note: " + answer.caution,
+                "This is a symptom summary, not a confirmed diagnosis or parts recommendation."
+              ].join("\\n\\n");
+              try {
+                if (!root.navigator.clipboard || !root.navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+                await root.navigator.clipboard.writeText(report);
+                reportStatus.textContent = "Summary copied. You can paste it into a message to your technician.";
+              } catch (error) {
+                reportStatus.textContent = "Copy is unavailable in this browser. You can share a screenshot of this result instead.";
+              }
+            });
+          }
+          reportStatus.textContent = "";
           result.hidden = false;
           result.scrollIntoView({ behavior: "smooth", block: "start" });
         } catch (error) {
