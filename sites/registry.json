@@ -23,6 +23,29 @@
         "environment": "not-created"
       },
       "notes": "Prototype retained, but commercial/SEO validation is insufficient to proceed. Direct competitors already provide roof cost calculators and contractor quote comparison. Resume only after actual US Google SERP capture identifies a defensible underserved task and a validated differentiation. No domain, paid service, ad account, analytics or production deployment is configured."
+    },
+    {
+      "id": "site-002",
+      "slug": "washer-leak",
+      "name": "Washer Leak Help — Washing Machine Leak Diagnosis",
+      "status": "building",
+      "market": "US",
+      "domain": null,
+      "primaryLocale": "en-US",
+      "enabledLocales": [
+        "en-US"
+      ],
+      "niche": "Symptom-first troubleshooting for washing-machine leaks, organized by visible leak location and wash-cycle timing",
+      "analyticsProperty": null,
+      "adConfiguration": {
+        "provider": null,
+        "status": "not-configured"
+      },
+      "deployment": {
+        "provider": null,
+        "environment": "not-created"
+      },
+      "notes": "Static two-question diagnostic MVP created. Brand/domain not final. Commercial opportunity remains provisional: actual US Google top-10 captures and reliable keyword-volume validation are required before launch. No paid services, hosting, ads or analytics configured."
     }
   ]
 }
