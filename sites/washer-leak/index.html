@@ -102,9 +102,9 @@
         </aside>
         <div class="diagnostic">
           <form id="diagnostic-form">
-            <fieldset>
+            <fieldset id="location-step" aria-describedby="location-hint">
               <legend><span class="question-number">01</span> Where did you first notice water?</legend>
-              <p class="question-hint">Choose the first place you saw water—not where a puddle spread afterward. Do not move the washer or reach underneath to look.</p>
+              <p class="question-hint" id="location-hint">Choose the first place you saw water—not where a puddle spread afterward. Do not move the washer or reach underneath to look.</p>
               <div class="choice-grid">
                 <label class="choice"><input type="radio" name="location" value="front" required><span class="choice-icon" aria-hidden="true">↙</span><span><strong>At the front</strong><small>Near the door or detergent drawer</small></span></label>
                 <label class="choice"><input type="radio" name="location" value="back"><span class="choice-icon" aria-hidden="true">↗</span><span><strong>At the back</strong><small>Near hoses or wall connections</small></span></label>
@@ -112,8 +112,9 @@
                 <label class="choice"><input type="radio" name="location" value="unknown"><span class="choice-icon" aria-hidden="true">?</span><span><strong>I'm not sure</strong><small>I only noticed a puddle or wet floor</small></span></label>
               </div>
             </fieldset>
-            <fieldset class="timing-fieldset">
+            <fieldset class="timing-fieldset" id="timing-step" aria-describedby="timing-hint">
               <legend><span class="question-number">02</span> When does the leak happen?</legend>
+              <p class="question-hint" id="timing-hint">Choose what you observed. If you did not see when it started, choose “I'm not sure.”</p>
               <div class="choice-grid timing-grid">
                 <label class="choice"><input type="radio" name="timing" value="fill" required><span><strong>While filling</strong><small>As water enters</small></span></label>
                 <label class="choice"><input type="radio" name="timing" value="wash"><span><strong>During washing</strong><small>While the drum moves</small></span></label>
@@ -125,7 +126,7 @@
             </fieldset>
             <button type="submit" class="diagnose-button">Show my next steps <span aria-hidden="true">→</span></button>
           </form>
-          <section id="result" class="result" aria-live="polite" hidden>
+          <section id="result" class="result" aria-live="polite" aria-labelledby="result-title" hidden>
             <p class="eyebrow">YOUR STARTING POINT</p>
             <h2 id="result-title"></h2>
             <p id="result-summary"></p>
