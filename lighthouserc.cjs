@@ -12,7 +12,10 @@ module.exports = {
         "http://127.0.0.1:4173/washer-leaking-from-hose.html",
         "http://127.0.0.1:4173/washer-leaking-during-fill-cycle.html",
         "http://127.0.0.1:4173/faq.html",
-        "http://127.0.0.1:4173/about.html"
+        "http://127.0.0.1:4173/about.html",
+        "http://127.0.0.1:4173/privacy.html",
+        "http://127.0.0.1:4173/terms.html",
+        "http://127.0.0.1:4173/disclosure.html"
       ],
       startServerCommand: "python3 -u -m http.server 4173 --bind 127.0.0.1 --directory sites/washer-leak",
       startServerReadyPattern: "Serving HTTP",
