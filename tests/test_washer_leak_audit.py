@@ -16,7 +16,7 @@ class WasherLeakStaticAuditTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("Audited 14 pages; 0 errors.", result.stdout)
+        self.assertIn("Audited 15 pages; 0 errors.", result.stdout)
 
 
 if __name__ == "__main__":
