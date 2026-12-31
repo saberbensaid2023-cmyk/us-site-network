@@ -101,7 +101,15 @@ async function auditAccessibility(page, label) {
     assert.match(await page.locator("#result-summary").innerText(), /do not have the front-door boot seal/i);
     assert.equal(await page.locator("#result-guide-links a[href=\"top-load-washer-leaking.html\"]").isVisible(), true, "Top-load diagnostic must link to the top-load guide.");
     await page.locator("#reset-button").click();
-    console.log("Mobile diagnostic flow: PASS (location, washer type, timing, result, report controls, reset).");
+    await page.locator('input[name="location"][value="back"]').check();
+    await page.locator('input[name="washerType"][value="front_load"]').check();
+    await page.locator(".step-next").click();
+    await page.locator('input[name="timing"][value="off"]').check();
+    await page.locator(".step-next").click();
+    assert.match(await page.locator("#result-title").innerText(), /constant-supply leak/i);
+    assert.equal(await page.locator('#result-guide-links a[href="washer-leaking-when-not-in-use.html"]').isVisible(), true, "An idle leak must link to the when-not-in-use guide.");
+    await page.locator("#reset-button").click();
+    console.log("Mobile diagnostic flow: PASS (location, washer type, timing, result, report controls, reset, and idle-leak guide).");
 
     const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html") && !file.startsWith("yandex_")).sort();
     assert.equal(htmlPages.length, 19, "Expected all eighteen indexable pages and the branded 404 page to be covered.");
