@@ -56,9 +56,9 @@
       title: "Inspect the visible door and dispenser areas",
       summary: "Water at the front during the wash phase can be related to the detergent drawer, oversudsing, or a load caught near the door; a door seal is relevant only on front-load models. Confirm the exact source before considering parts.",
       checks: [
-        "With the washer off, look for fabric caught near the door area; on a front-load model, check the seal without stretching it.",
-        "On a front-load model, look for visible damage or debris on the door seal; do not stretch it.",
-        "Check the detergent drawer for overflow residue and note how much detergent was used."
+        "With the washer off, look for visible fabric caught near the door opening; do not pull it from a moving or powered machine.",
+        "On a front-load model, look once for visible damage or debris on the accessible door seal; do not stretch or pull the seal.",
+        "Check the drawer front for dried overflow marks and note the detergent type and amount used."
       ],
       caution: "Do not run another wash to test the theory. If the seal is torn or water is coming from inside the cabinet, arrange service."
     },
@@ -262,7 +262,7 @@
       nextButton.setAttribute("aria-controls", "timing-step");
       nextButton.disabled = true;
       stepControls.append(backButton, nextButton);
-      form.insertBefore(stepControls, timingStep);
+      form.insertBefore(stepControls, drainSourceStep.nextSibling);
       timingStep.hidden = true;
       drainSourceStep.hidden = true;
       const submitButton = form.querySelector('button[type="submit"]');
@@ -375,6 +375,43 @@
             return li;
           }));
           root.document.getElementById("result-caution").textContent = answer.caution;
+          const guideSuggestions = [];
+          const location = data.get("location");
+          const timing = data.get("timing");
+          const drainSource = data.get("drainSource");
+          const washerType = data.get("washerType");
+          const addGuide = (href, label) => { if (!guideSuggestions.some(item => item.href === href)) guideSuggestions.push({href, label}); };
+          if (timing === "drain") {
+            if (drainSource === "standpipe") addGuide("washer-drain-overflow-vs-washer-leak.html", "Drain overflow or washer leak?");
+            if (drainSource === "hose") addGuide("washer-leaking-from-hose.html", "Washer leaking from a hose");
+            if (drainSource === "washer") { addGuide("washer-leaking-during-drain-cycle.html", "Washer leaking during the drain cycle"); addGuide("washer-leaking-from-bottom.html", "Washer leaking from the bottom"); }
+            if (!drainSource || drainSource === "unknown") { addGuide("washer-leaking-during-drain-cycle.html", "Washer leaking during the drain cycle"); addGuide("washer-drain-overflow-vs-washer-leak.html", "Drain overflow or washer leak?"); }
+          } else if (washerType === "top_load" && location === "front") {
+            addGuide("top-load-washer-leaking.html", "Top-load washer leak guide");
+          } else if (location === "front") {
+            if (timing === "fill" || timing === "wash") addGuide("washer-leaking-from-door.html", "Washer leaking from the door");
+            addGuide("detergent-drawer-leaking.html", "Washer leaking from the detergent drawer");
+          } else if (location === "back") {
+            addGuide("washer-leaking-from-hose.html", "Washer leaking from a hose");
+            if (timing === "fill") addGuide("washer-leaking-during-fill-cycle.html", "Washer leaking during the fill cycle");
+          } else if (location === "under") {
+            addGuide("washer-leaking-from-bottom.html", "Washer leaking from the bottom");
+            if (timing === "spin") addGuide("washer-leaking-during-spin-cycle.html", "Washer leaking during spin");
+          } else {
+            addGuide("washer-leaking-from-bottom.html", "Washer leaking from the bottom");
+            addGuide("washer-leaking-when-not-in-use.html", "Washer leaking when not in use");
+          }
+          const guideSection = root.document.getElementById("result-guides");
+          const guideList = root.document.getElementById("result-guide-links");
+          guideList.replaceChildren(...guideSuggestions.map(function (item) {
+            const li = root.document.createElement("li");
+            const link = root.document.createElement("a");
+            link.href = item.href;
+            link.textContent = item.label;
+            li.append(link);
+            return li;
+          }));
+          guideSection.hidden = guideSuggestions.length === 0;
           let reportButton = root.document.getElementById("copy-report");
           let reportStatus = root.document.getElementById("copy-report-status");
           let printButton = root.document.getElementById("print-report");
