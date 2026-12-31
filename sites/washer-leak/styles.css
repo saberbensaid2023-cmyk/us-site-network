@@ -120,3 +120,6 @@ main{padding:0 17px 42px}.hero{display:flex;flex-direction:column;align-items:st
 .result-guides li{margin:7px 0}
 .result-guides a{color:var(--green-dark);font-weight:750;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.step-controls{position:static;display:grid;grid-template-columns:1fr 1fr;margin-top:18px}.step-controls button{width:100%;min-height:46px}}
+
+.guide-search{max-width:470px;margin:0 0 18px}.guide-search label{display:block;margin:0 0 6px;color:var(--ink);font-size:12px;font-weight:800}.guide-search input{display:block;width:100%;min-height:44px;padding:10px 13px;border:1px solid #cbd9cf;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:14px}.guide-search input:focus-visible{outline:3px solid #e5b85c;outline-offset:2px}.guide-search p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.guide-card[hidden]{display:none}

@@ -46,6 +46,18 @@ async function auditAccessibility(page, label) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
     assert.match(await page.title(), /Washer Leak Help/i);
+    const guideSearch = page.locator("#guide-search");
+    assert.equal(await guideSearch.isVisible(), true);
+    assert.equal(await page.locator(".guide-card:visible").count(), 11);
+    await guideSearch.fill("detergent drawer");
+    assert.equal(await page.locator(".guide-card:visible").count(), 1);
+    assert.match(await page.locator("#guide-search-status").innerText(), /1 of 11 guides/);
+    await guideSearch.fill("zz-no-match");
+    assert.equal(await page.locator(".guide-card:visible").count(), 0);
+    assert.match(await page.locator("#guide-search-status").innerText(), /No guides match/);
+    await guideSearch.fill("");
+    assert.equal(await page.locator(".guide-card:visible").count(), 11);
+    console.log("Guide library search: PASS (match, no-match, and reset).");
     assert.equal(await page.locator("#timing-step").isVisible(), false);
     assert.equal(await page.locator(".step-next").isDisabled(), true);
     assert.equal(await page.locator('[role="progressbar"]').getAttribute("aria-valuenow"), "1");

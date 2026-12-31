@@ -228,7 +228,29 @@
     module.exports = { diagnoseLeak };
   }
   if (root && root.document) {
-    const form = root.document.getElementById("diagnostic-form");
+    const guideSearch = root.document.getElementById("guide-search");
+  if (guideSearch) {
+    const guideCards = Array.from(root.document.querySelectorAll(".guide-card"));
+    const guideSearchStatus = root.document.getElementById("guide-search-status");
+    function filterGuideCards() {
+      const query = guideSearch.value.trim().toLocaleLowerCase();
+      let visibleCount = 0;
+      guideCards.forEach(function (card) {
+        const matches = !query || card.textContent.toLocaleLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+      if (guideSearchStatus) {
+        guideSearchStatus.textContent = query
+          ? (visibleCount ? "Showing " + visibleCount + " of " + guideCards.length + " guides" : "No guides match that search. Try another word.")
+          : "Showing all " + guideCards.length + " guides";
+      }
+    }
+    guideSearch.addEventListener("input", filterGuideCards);
+    filterGuideCards();
+  }
+
+  const form = root.document.getElementById("diagnostic-form");
     const result = root.document.getElementById("result");
     const reset = root.document.getElementById("reset-button");
     if (form && result) {
