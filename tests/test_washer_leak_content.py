@@ -158,7 +158,8 @@ class WasherLeakContentTests(unittest.TestCase):
         self.assertIn(drain_cycle_url, drain)
         self.assertIn(drain_outlet_url, drain)
         self.assertIn(drain_cycle_url, overflow)
-        self.assertIn(drain_cycle_url, spin)
+        self.assertIn("https://www.lg.com/us/support/help-library/leaking-washing-machine-troubleshooting-guide-CT10000012-20150295652820", spin)
+        self.assertNotIn(drain_cycle_url, spin)
         self.assertIn(dispenser_url, dispenser)
 
     def test_no_placeholder_or_unapproved_affiliate_links(self):
