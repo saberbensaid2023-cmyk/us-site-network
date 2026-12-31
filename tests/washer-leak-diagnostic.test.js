@@ -15,6 +15,23 @@ test("Lighthouse mobile coverage includes every published washer page", () => {
   assert.deepEqual(missing, [], "Every published HTML page should receive a Lighthouse mobile run.");
 });
 
+test("washer leak diagrams include accessible labels, captions, and explanatory keys", () => {
+  const siteDir = path.join(__dirname, "..", "sites", "washer-leak");
+  const topLoad = fs.readFileSync(path.join(siteDir, "top-load-washer-leaking.html"), "utf8");
+  const bottomLeak = fs.readFileSync(path.join(siteDir, "washer-leaking-from-bottom.html"), "utf8");
+  for (const html of [topLoad, bottomLeak]) {
+    assert.match(html, /<svg[\s\S]*?role="img"/);
+    assert.match(html, /aria-labelledby="[^"]+-title [^"]+-desc"/);
+    assert.match(html, /<title id="[^"]+-title">/);
+    assert.match(html, /<desc id="[^"]+-desc">/);
+    assert.match(html, /<figcaption id="[^"]+-caption">/);
+    assert.match(html, /<ol class="diagram-key">/);
+  }
+  const styles = fs.readFileSync(path.join(siteDir, "article.css"), "utf8");
+  assert.match(styles, /\.diagnostic-figure svg\{display:block;width:100%;height:auto/);
+  assert.match(styles, /@media\(max-width:600px\)\{\.diagnostic-figure/);
+});
+
 test("back leak during filling focuses on supply connections", () => {
   const result = diagnoseLeak("back", "fill");
   assert.match(result.title, /water-supply/i);
