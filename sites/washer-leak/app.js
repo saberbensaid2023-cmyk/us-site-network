@@ -14,10 +14,10 @@
     },
     front_fill: {
       title: "Check the dispenser and door area first",
-      summary: "A leak at the front during filling may involve the detergent dispenser, excess suds, an overloaded washer, or water escaping around the door seal. The exact design matters.",
+      summary: "A leak at the front during filling may involve the detergent dispenser, excess suds, an overloaded washer, or water escaping around a door seal on a front-load model. The exact design matters.",
       checks: [
         "Once the washer is off, look for detergent residue or visible blockage around the dispenser opening.",
-        "Check whether the door seal has visible tears, trapped clothing, or debris—without pulling or stretching the seal.",
+        "If this is a front-load model, check for visible tears, trapped clothing, or debris around the door seal—without pulling or stretching it.",
         "Note the detergent type and amount used; excess suds can push water out of some machines."
       ],
       caution: "Do not run another cycle just to reproduce the leak. A torn seal or internal hose should be assessed using the model's service information."
@@ -54,10 +54,10 @@
     },
     front_wash: {
       title: "Inspect the visible door and dispenser areas",
-      summary: "Water at the front during the wash phase can be related to the door seal, detergent drawer, oversudsing, or a load caught near the door. Confirm the exact source before considering parts.",
+      summary: "Water at the front during the wash phase can be related to the detergent drawer, oversudsing, or a load caught near the door; a door seal is relevant only on front-load models. Confirm the exact source before considering parts.",
       checks: [
-        "With the washer off, look for fabric caught between the door and seal.",
-        "Look for visible damage or debris on the door seal; do not stretch it.",
+        "With the washer off, look for fabric caught near the door area; on a front-load model, check the seal without stretching it.",
+        "On a front-load model, look for visible damage or debris on the door seal; do not stretch it.",
         "Check the detergent drawer for overflow residue and note how much detergent was used."
       ],
       caution: "Do not run another wash to test the theory. If the seal is torn or water is coming from inside the cabinet, arrange service."
@@ -84,10 +84,15 @@
     }
   };
 
-  function diagnoseLeak(location, timing, drainSource) {
+  function diagnoseLeak(location, timing, drainSource, washerType) {
     if (!["front", "back", "under", "unknown"].includes(location) ||
         !["fill", "wash", "spin", "drain", "off", "unknown"].includes(timing)) {
       throw new Error("Choose a valid leak location and timing.");
+    }
+    const validWasherTypes = ["front_load", "top_load", "unknown"];
+    if (washerType === undefined || washerType === null || washerType === "") washerType = "unknown";
+    if (!validWasherTypes.includes(washerType)) {
+      throw new Error("Choose a valid washer type.");
     }
     const validDrainSources = ["standpipe", "hose", "washer", "unknown"];
     if (drainSource !== undefined && drainSource !== null && !validDrainSources.includes(drainSource)) {
@@ -138,14 +143,34 @@
       };
       return drainResults[drainSource];
     }
+    if (washerType === "top_load" && location === "front") {
+      const timingClues = {
+        fill: "Because the leak appears while filling, note whether water or foam is visible around the dispenser or lid area.",
+        wash: "Because the leak appears during washing, note any excess suds, splashing, or water trails around the lid and cabinet.",
+        spin: "Because the leak appears during spin, note unusual vibration and where water first becomes visible.",
+        drain: "Because the leak appears during draining, note whether the drain hose or household drain shows visible water.",
+        off: "Because the washer is switched off, note whether water continues to appear and whether closing the supply valves safely stops it.",
+        unknown: "The cycle stage is not known, so record the next naturally observed clue only if it can be done safely."
+      };
+      return {
+        title: "Trace water at the front of a top-load washer",
+        summary: "Top-load washers do not have the front-door boot seal used by front-load models. Water seen at the front may have travelled from the dispenser, lid or tub area, a hose, or another part of the cabinet; the visible puddle does not identify the source. " + timingClues[timing],
+        checks: [
+          "With the washer off and the area dry, note whether the first wet spot is near the detergent dispenser, lid, or lower front edge.",
+          "Look for visible detergent residue or heavy foam without opening the cabinet or moving the washer.",
+          "Record the washer brand, model number, and the cycle stage when the water first appeared."
+        ],
+        caution: "Do not run another cycle to reproduce the leak, tip the washer, or remove panels. If water appears to come from inside the cabinet or the source is unclear, arrange a qualified inspection."
+      };
+    }
     const key = location + "_" + timing;
     if (RESULTS[key]) return RESULTS[key];
     const locationGuidance = {
       front: {
         title: "Start with the visible door and dispenser area",
-        summary: "Water seen at the front can come from the door seal, detergent dispenser, or water traveling down from another part of the washer. The timing helps narrow the path, but the visible puddle is not proof of the source.",
+        summary: "Water seen at the front can come from the detergent dispenser, water traveling down from another area, or a door seal on a front-load model. The timing helps narrow the path, but the visible puddle is not proof of the source.",
         checks: [
-          "With the washer off and the area safe, look for visible debris or damage around the door seal.",
+          "With the washer off and the area safe, look for visible debris around the dispenser; on a front-load model, also check the door seal without stretching it.",
           "Check the detergent drawer front for residue or signs that water overflowed there.",
           "Note whether the first water appears at the top-front, around the door, or at the bottom edge."
         ],
@@ -290,7 +315,7 @@
         if (first) {
           nextButton.textContent = "Continue to timing →";
           nextButton.setAttribute("aria-controls", "timing-step");
-          nextButton.disabled = !selected("location");
+          nextButton.disabled = !selected("location") || !selected("washerType");
           backButton.setAttribute("aria-controls", "location-step");
         } else if (second) {
           updateTimingControls();
@@ -302,7 +327,8 @@
       }
       form.addEventListener("change", function (event) {
         if (event.target.name === "location" && !timingStep.hidden) return;
-        if (event.target.name === "location" && !locationStep.hidden) nextButton.disabled = !selected("location");
+        if (event.target.name === "location" && !locationStep.hidden) nextButton.disabled = !selected("location") || !selected("washerType");
+        if (event.target.name === "washerType" && !locationStep.hidden) nextButton.disabled = !selected("location") || !selected("washerType");
         if (event.target.name === "timing" && !timingStep.hidden) {
           updateTimingControls();
           nextButton.disabled = !selected("timing");
@@ -339,7 +365,7 @@
         event.preventDefault();
         const data = new FormData(form);
         try {
-          const answer = diagnoseLeak(data.get("location"), data.get("timing"), data.get("drainSource"));
+          const answer = diagnoseLeak(data.get("location"), data.get("timing"), data.get("drainSource"), data.get("washerType"));
           root.document.getElementById("result-title").textContent = answer.title;
           root.document.getElementById("result-summary").textContent = answer.summary;
           const list = root.document.getElementById("result-checks");
@@ -378,10 +404,12 @@
               const locationLabels = {front:"At the front",back:"At the back",under:"Under the washer",unknown:"Not sure"};
               const timingLabels = {fill:"While filling",wash:"During washing",spin:"During spin",drain:"While draining",off:"When switched off",unknown:"Not sure"};
               const drainLabels = {standpipe:"From the wall standpipe or floor drain",hose:"From the drain hose or its connection",washer:"From the washer itself",unknown:"Not sure"};
+              const washerTypeLabels = {front_load:"Front-load",top_load:"Top-load",unknown:"Not sure"};
               const report = [
                 "WASHER LEAK OBSERVATION",
                 "First noticed: " + locationLabels[data.get("location")],
                 "Timing: " + timingLabels[data.get("timing")],
+                "Washer type: " + washerTypeLabels[data.get("washerType")],
                 data.get("drainSource") ? "Water came out: " + drainLabels[data.get("drainSource")] : "",
                 "Guidance: " + answer.title,
                 answer.summary,
