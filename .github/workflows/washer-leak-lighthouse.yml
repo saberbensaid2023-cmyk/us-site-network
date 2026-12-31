@@ -8,6 +8,12 @@ on:
       - "sites/washer-leak/**"
       - "lighthouserc.cjs"
       - ".github/workflows/washer-leak-lighthouse.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "sites/washer-leak/**"
+      - "lighthouserc.cjs"
+      - ".github/workflows/washer-leak-lighthouse.yml"
 
 permissions:
   contents: read
