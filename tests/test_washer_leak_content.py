@@ -63,6 +63,18 @@ class WasherLeakContentTests(unittest.TestCase):
         parser.feed(path.read_text(encoding="utf-8"))
         return parser
 
+    def test_all_articles_show_the_named_author_and_person_schema(self):
+        for filename in ARTICLES:
+            html = (SITE / filename).read_text(encoding="utf-8")
+            self.assertIn('class="byline"', html, filename)
+            self.assertIn('>Mr. Fouda</a>', html, filename)
+            match = re.search(r'<script type="application/ld\\+json">(.*?)</script>', html)
+            self.assertIsNotNone(match, filename)
+            schema = __import__("json").loads(match.group(1))
+            self.assertEqual(schema.get("author", {}).get("@type"), "Person", filename)
+            self.assertEqual(schema.get("author", {}).get("name"), "Mr. Fouda", filename)
+            self.assertEqual(schema.get("author", {}).get("url"), "https://washerleakhelp.com/about.html", filename)
+
     def test_all_article_files_have_unique_titles_and_one_clear_h1(self):
         titles = []
         for filename in ARTICLES:

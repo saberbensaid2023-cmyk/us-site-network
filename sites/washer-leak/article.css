@@ -16,3 +16,5 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 .diagram-key li{padding-left:2px}.diagram-key strong{color:var(--ink)}
 .diagram-note{margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
 @media(max-width:600px){.diagnostic-figure{padding:10px;margin:20px 0}.diagram-key{grid-template-columns:1fr;gap:6px;font-size:13px}.diagnostic-figure svg{max-height:none}}
+
+.byline{margin:-8px 0 22px;color:var(--muted);font-size:13px;font-weight:650}.byline a{color:var(--green);text-underline-offset:3px}
