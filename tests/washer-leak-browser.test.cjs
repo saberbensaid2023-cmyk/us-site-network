@@ -83,7 +83,7 @@ async function auditAccessibility(page, label) {
     assert.equal(await page.locator('[role="progressbar"]').getAttribute("aria-valuenow"), "1");
     console.log("Mobile diagnostic flow: PASS (step navigation, back, result, report controls, reset).");
 
-    const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html")).sort();
+    const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html") && !file.startsWith("yandex_")).sort();
     assert.equal(htmlPages.length, 14, "Expected the complete fourteen-page site to be covered.");
 
     for (const viewport of [
