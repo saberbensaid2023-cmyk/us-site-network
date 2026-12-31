@@ -7,11 +7,11 @@ const path = require("node:path");
 test("Lighthouse mobile coverage includes every published washer page", () => {
   const siteDir = path.join(__dirname, "..", "sites", "washer-leak");
   const config = fs.readFileSync(path.join(__dirname, "..", "lighthouserc.cjs"), "utf8");
-  const configured = new Set(
-    [...config.matchAll(/127\\.0\\.0\\.1:4173\\/([^"]*)/g)].map((match) => match[1] || "index.html")
-  );
   const pages = fs.readdirSync(siteDir).filter((file) => file.endsWith(".html") && !file.startsWith("yandex_"));
-  const missing = pages.filter((file) => !configured.has(file));
+  const missing = pages.filter((file) => {
+    const url = "http://127.0.0.1:4173/" + (file === "index.html" ? "" : file);
+    return !config.includes(url);
+  });
   assert.deepEqual(missing, [], "Every published HTML page should receive a Lighthouse mobile run.");
 });
 
