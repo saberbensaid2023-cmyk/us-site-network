@@ -62,6 +62,8 @@ async function auditAccessibility(page, label) {
     console.log("Keyboard mobile-menu interaction: PASS.");
 
     await page.locator('input[name="location"][value="front"]').check();
+    assert.equal(await page.locator(".step-next").isDisabled(), true, "Washer type must be selected before continuing.");
+    await page.locator('input[name="washerType"][value="top_load"]').check();
     assert.equal(await page.locator(".step-next").isDisabled(), false);
     await page.locator(".step-next").click();
     assert.equal(await page.locator("#location-step").isVisible(), false);
@@ -87,7 +89,16 @@ async function auditAccessibility(page, label) {
     await page.locator("#reset-button").click();
     assert.equal(await page.locator("#result").isVisible(), false);
     assert.equal(await page.locator('[role="progressbar"]').getAttribute("aria-valuenow"), "1");
-    console.log("Mobile diagnostic flow: PASS (step navigation, back, result, report controls, reset).");
+    assert.equal(await page.locator(".step-next").isDisabled(), true);
+    await page.locator('input[name="location"][value="front"]').check();
+    await page.locator('input[name="washerType"][value="top_load"]').check();
+    await page.locator(".step-next").click();
+    await page.locator('input[name="timing"][value="wash"]').check();
+    await page.locator(".step-next").click();
+    assert.match(await page.locator("#result-title").innerText(), /top-load washer/i);
+    assert.match(await page.locator("#result-summary").innerText(), /do not have the front-door boot seal/i);
+    await page.locator("#reset-button").click();
+    console.log("Mobile diagnostic flow: PASS (location, washer type, timing, result, report controls, reset).");
 
     const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html") && !file.startsWith("yandex_")).sort();
     assert.equal(htmlPages.length, 17, "Expected the complete seventeen-page site to be covered.");
