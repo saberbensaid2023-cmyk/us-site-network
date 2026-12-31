@@ -20,7 +20,7 @@ test("washer leak diagrams include accessible labels, captions, and explanatory 
   const topLoad = fs.readFileSync(path.join(siteDir, "top-load-washer-leaking.html"), "utf8");
   const bottomLeak = fs.readFileSync(path.join(siteDir, "washer-leaking-from-bottom.html"), "utf8");
   for (const html of [topLoad, bottomLeak]) {
-    assert.match(html, /<svg[\\s\\S]*?role="img"/);
+    assert.match(html, /<svg[\s\S]*?role="img"/);
     assert.match(html, /aria-labelledby="[^"]+-title [^"]+-desc"/);
     assert.match(html, /<title id="[^"]+-title">/);
     assert.match(html, /<desc id="[^"]+-desc">/);
@@ -28,8 +28,8 @@ test("washer leak diagrams include accessible labels, captions, and explanatory 
     assert.match(html, /<ol class="diagram-key">/);
   }
   const styles = fs.readFileSync(path.join(siteDir, "article.css"), "utf8");
-  assert.match(styles, /\\.diagnostic-figure svg\\{display:block;width:100%;height:auto/);
-  assert.match(styles, /@media\\(max-width:600px\\)\\{\\.diagnostic-figure/);
+  assert.match(styles, /\.diagnostic-figure svg\{display:block;width:100%;height:auto/);
+  assert.match(styles, /@media\(max-width:600px\)\{\.diagnostic-figure/);
 });
 
 test("back leak during filling focuses on supply connections", () => {
