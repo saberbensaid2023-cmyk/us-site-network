@@ -271,6 +271,7 @@
         locationStep.hidden = !first;
         timingStep.hidden = !second;
         drainSourceStep.hidden = !drain;
+        drainSourceStep.disabled = !drain;
         const max = isDrain ? 3 : 2;
         const labels = {
           1: "First, tell us where you noticed water.",
