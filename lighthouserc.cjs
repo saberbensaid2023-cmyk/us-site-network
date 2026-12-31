@@ -16,6 +16,7 @@ module.exports = {
         "http://127.0.0.1:4173/privacy.html",
         "http://127.0.0.1:4173/terms.html",
         "http://127.0.0.1:4173/disclosure.html",
+        "http://127.0.0.1:4173/contact.html",
         "http://127.0.0.1:4173/top-load-washer-leaking.html",
         "http://127.0.0.1:4173/repair-or-replace-leaking-washer.html",
         "http://127.0.0.1:4173/washer-drain-overflow-vs-washer-leak.html"
