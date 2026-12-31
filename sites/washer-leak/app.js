@@ -84,14 +84,62 @@
     }
   };
 
-  function diagnoseLeak(location, timing) {
+  function diagnoseLeak(location, timing, drainSource) {
     if (!["front", "back", "under", "unknown"].includes(location) ||
         !["fill", "wash", "spin", "drain", "off", "unknown"].includes(timing)) {
       throw new Error("Choose a valid leak location and timing.");
     }
+    const validDrainSources = ["standpipe", "hose", "washer", "unknown"];
+    if (drainSource !== undefined && drainSource !== null && !validDrainSources.includes(drainSource)) {
+      throw new Error("Choose a valid drain-water location.");
+    }
+    if (timing === "drain" && drainSource) {
+      const drainResults = {
+        standpipe: {
+          title: "The household drain may be backing up",
+          summary: "Water coming up out of the wall standpipe or floor drain while the washer pumps out points more toward the household plumbing or drain arrangement than an internal washer leak. It does not identify the exact blockage or prove which pipe is restricted.",
+          checks: [
+            "Stop using the washer. From a dry, safe position, note whether the standpipe, laundry sink, or another nearby drain also backed up or gurgled.",
+            "Tell a qualified plumber which opening overflowed and whether other plumbing fixtures reacted at the same time.",
+            "If safe, take a photo of the visible drain opening and washer hose arrangement without touching or changing it."
+          ],
+          caution: "Do not run another drain cycle, push or seal the hose into the pipe, or pour chemical drain cleaner into the opening. Contact a qualified plumber; stay clear if water is near electrical equipment."
+        },
+        hose: {
+          title: "The drain hose or its connection may be leaking",
+          summary: "Water visibly escaping from the drain hose or where it meets the household drain points to an external hose, connection, or installation issue. The observation does not confirm whether the hose is split, loose, or incorrectly routed.",
+          checks: [
+            "Keep the washer off and note the exact visible point where water escaped.",
+            "Look only at hose sections and connections already visible from a dry, safe position; do not pull the washer out or disconnect a hose.",
+            "Record whether the hose was recently moved, replaced, or installed."
+          ],
+          caution: "Do not disconnect a hose that may contain water, force it farther into the standpipe, seal the drain opening, or guess at hose height. Ask the installer or an appliance technician to check the model's installation instructions."
+        },
+        washer: {
+          title: "The leak may be inside the washing machine",
+          summary: "If the visible hose connection and household drain stayed dry but water appeared to come from the washer cabinet during draining, an internal drain-path component may be involved. The symptom cannot identify a pump, filter housing, internal hose, or other failed part.",
+          checks: [
+            "Stop using the washer and note whether water remained in the drum or an error code appeared.",
+            "Record the washer brand, model number, and the visible location where water first appeared, without moving the machine.",
+            "Share these observations with a qualified appliance technician and ask them to inspect the drain path."
+          ],
+          caution: "Do not tip the washer, remove panels, or open a filter cover unless the exact model manual describes a safe owner procedure. Do not touch plugs or electrical equipment on a wet floor."
+        },
+        unknown: {
+          title: "The water source is not clear yet",
+          summary: "A floor puddle alone cannot distinguish a standpipe backup, a drain-hose leak, or water from inside the washer. The safest next step is to preserve what you observed rather than recreate the leak.",
+          checks: [
+            "Keep the washer off and note whether the drum still contains water or an error code appeared.",
+            "Write down whether any nearby sink, floor drain, or other fixture also gurgled or backed up.",
+            "Take a photo only from a dry, safe position and record the washer model number."
+          ],
+          caution: "Do not run another cycle, move the washer, reach underneath, or open panels to find the source. If the water source remains unclear, arrange a qualified inspection."
+        }
+      };
+      return drainResults[drainSource];
+    }
     const key = location + "_" + timing;
     if (RESULTS[key]) return RESULTS[key];
-
     const locationGuidance = {
       front: {
         title: "Start with the visible door and dispenser area",
@@ -159,10 +207,11 @@
     const result = root.document.getElementById("result");
     const reset = root.document.getElementById("reset-button");
     if (form && result) {
-      // Guided, one-question-at-a-time flow: reduce the initial cognitive load on mobile.
+      // Keep the normal path to two questions; add one focused follow-up only for drain-cycle leaks.
       const steps = Array.from(form.querySelectorAll("fieldset"));
       const locationStep = steps[0];
       const timingStep = steps[1];
+      const drainSourceStep = steps[2];
       const progress = root.document.createElement("div");
       progress.className = "diagnostic-progress";
       progress.setAttribute("role", "progressbar");
@@ -190,41 +239,106 @@
       stepControls.append(backButton, nextButton);
       form.insertBefore(stepControls, timingStep);
       timingStep.hidden = true;
+      drainSourceStep.hidden = true;
       const submitButton = form.querySelector('button[type="submit"]');
+      function selected(name) {
+        return form.querySelector('input[name="' + name + '"]:checked');
+      }
+      function updateTimingControls() {
+        const isDrain = selected("timing") && selected("timing").value === "drain";
+        progress.setAttribute("aria-valuemax", isDrain ? "3" : "2");
+        if (isDrain) {
+          progress.querySelector(".progress-copy strong").textContent = "Step 2 of 3";
+          progress.querySelector(".progress-copy span").textContent = "One more detail will help separate a drain backup from a washer leak.";
+          progress.querySelector(".progress-track span").style.width = "67%";
+          progress.setAttribute("aria-valuetext", "Step 2 of 3");
+          nextButton.textContent = "Continue to water source →";
+          nextButton.setAttribute("aria-controls", "drain-source-step");
+        } else {
+          progress.querySelector(".progress-copy strong").textContent = "Step 2 of 2";
+          progress.querySelector(".progress-copy span").textContent = "Now, when does the leak happen?";
+          progress.querySelector(".progress-track span").style.width = "100%";
+          progress.setAttribute("aria-valuetext", "Step 2 of 2");
+          nextButton.textContent = "Show my next steps →";
+          nextButton.setAttribute("aria-controls", "result");
+        }
+      }
       function showStep(number) {
         const first = number === 1;
+        const second = number === 2;
+        const drain = number === 3;
+        const isDrain = selected("timing") && selected("timing").value === "drain";
         locationStep.hidden = !first;
-        timingStep.hidden = first;
-        progress.querySelector(".progress-copy strong").textContent = first ? "Step 1 of 2" : "Step 2 of 2";
-        progress.querySelector(".progress-copy span").textContent = first ? "First, tell us where you noticed water." : "Now, when does the leak happen?";
-        progress.querySelector(".progress-track span").style.width = first ? "50%" : "100%";
-        progress.setAttribute("aria-valuenow", first ? "1" : "2");
-        progress.setAttribute("aria-valuetext", first ? "Step 1 of 2" : "Step 2 of 2");
+        timingStep.hidden = !second;
+        drainSourceStep.hidden = !drain;
+        const max = isDrain ? 3 : 2;
+        const labels = {
+          1: "First, tell us where you noticed water.",
+          2: isDrain ? "One more detail will help separate a drain backup from a washer leak." : "Now, when does the leak happen?",
+          3: "Where did the water first come out?"
+        };
+        progress.querySelector(".progress-copy strong").textContent = "Step " + number + " of " + max;
+        progress.querySelector(".progress-copy span").textContent = labels[number];
+        progress.querySelector(".progress-track span").style.width = Math.round(number / max * 100) + "%";
+        progress.setAttribute("aria-valuemax", String(max));
+        progress.setAttribute("aria-valuenow", String(number));
+        progress.setAttribute("aria-valuetext", "Step " + number + " of " + max);
         backButton.hidden = first;
-        nextButton.hidden = !first;
-        submitButton.hidden = first;
+        nextButton.hidden = drain;
+        submitButton.hidden = !drain;
+        if (first) {
+          nextButton.textContent = "Continue to timing →";
+          nextButton.setAttribute("aria-controls", "timing-step");
+          nextButton.disabled = !selected("location");
+          backButton.setAttribute("aria-controls", "location-step");
+        } else if (second) {
+          updateTimingControls();
+          nextButton.disabled = !selected("timing");
+          backButton.setAttribute("aria-controls", "location-step");
+        } else {
+          backButton.setAttribute("aria-controls", "timing-step");
+        }
       }
       form.addEventListener("change", function (event) {
-        if (event.target.name === "location") nextButton.disabled = !form.querySelector('input[name="location"]:checked');
+        if (event.target.name === "location" && !timingStep.hidden) return;
+        if (event.target.name === "location" && !locationStep.hidden) nextButton.disabled = !selected("location");
+        if (event.target.name === "timing" && !timingStep.hidden) {
+          updateTimingControls();
+          nextButton.disabled = !selected("timing");
+        }
       });
       nextButton.addEventListener("click", function () {
-        if (form.querySelector('input[name="location"]:checked')) {
+        if (locationStep.hidden === false && selected("location")) {
           showStep(2);
           const legend = timingStep.querySelector("legend");
           if (legend) legend.setAttribute("tabindex", "-1"), legend.focus();
+        } else if (!timingStep.hidden && selected("timing")) {
+          if (selected("timing").value === "drain") {
+            showStep(3);
+            const legend = drainSourceStep.querySelector("legend");
+            if (legend) legend.setAttribute("tabindex", "-1"), legend.focus();
+          } else {
+            form.requestSubmit();
+          }
         }
       });
       backButton.addEventListener("click", function () {
-        showStep(1);
-        const legend = locationStep.querySelector("legend");
-        if (legend) legend.setAttribute("tabindex", "-1"), legend.focus();
+        if (!drainSourceStep.hidden) {
+          showStep(2);
+          const legend = timingStep.querySelector("legend");
+          if (legend) legend.setAttribute("tabindex", "-1"), legend.focus();
+        } else {
+          showStep(1);
+          const legend = locationStep.querySelector("legend");
+          if (legend) legend.setAttribute("tabindex", "-1"), legend.focus();
+        }
       });
       showStep(1);
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         const data = new FormData(form);
         try {
-          const answer = diagnoseLeak(data.get("location"), data.get("timing"));
+          const answer = diagnoseLeak(data.get("location"), data.get("timing"), data.get("drainSource"));
           root.document.getElementById("result-title").textContent = answer.title;
           root.document.getElementById("result-summary").textContent = answer.summary;
           const list = root.document.getElementById("result-checks");
@@ -256,25 +370,24 @@
             result.insertBefore(reportStatus, result.querySelector(".disclaimer"));
             result.insertBefore(printButton, result.querySelector(".disclaimer"));
             printButton.addEventListener("click", function () {
-              if (typeof root.print === "function") {
-                root.print();
-              } else {
-                reportStatus.textContent = "Printing is unavailable in this browser. You can copy the summary instead.";
-              }
+              if (typeof root.print === "function") root.print();
+              else reportStatus.textContent = "Printing is unavailable in this browser. You can copy the summary instead.";
             });
             reportButton.addEventListener("click", async function () {
               const locationLabels = {front:"At the front",back:"At the back",under:"Under the washer",unknown:"Not sure"};
               const timingLabels = {fill:"While filling",wash:"During washing",spin:"During spin",drain:"While draining",off:"When switched off",unknown:"Not sure"};
+              const drainLabels = {standpipe:"From the wall standpipe or floor drain",hose:"From the drain hose or its connection",washer:"From the washer itself",unknown:"Not sure"};
               const report = [
                 "WASHER LEAK OBSERVATION",
                 "First noticed: " + locationLabels[data.get("location")],
                 "Timing: " + timingLabels[data.get("timing")],
+                data.get("drainSource") ? "Water came out: " + drainLabels[data.get("drainSource")] : "",
                 "Guidance: " + answer.title,
                 answer.summary,
                 "Safe observations: " + answer.checks.join(" "),
                 "Safety note: " + answer.caution,
                 "This is a symptom summary, not a confirmed diagnosis or parts recommendation."
-              ].join("\n\n");
+              ].filter(Boolean).join("\n\n");
               try {
                 if (!root.navigator.clipboard || !root.navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
                 await root.navigator.clipboard.writeText(report);
@@ -293,7 +406,7 @@
           }
           result.scrollIntoView({ behavior: "smooth", block: "start" });
         } catch (error) {
-          root.document.getElementById("result-title").textContent = "Please answer both questions.";
+          root.document.getElementById("result-title").textContent = "Please answer the questions shown.";
           result.hidden = false;
         }
       });
