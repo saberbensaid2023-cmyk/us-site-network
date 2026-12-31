@@ -79,6 +79,10 @@ test("home diagnostic asks for the first observed leak location safely", () => {
   assert.match(html, /Where did you first notice water\?/);
   assert.match(html, /not where a puddle spread afterward/i);
   assert.match(html, /Do not move the washer or reach underneath/i);
+  assert.match(html, /What type of washer do you have\?/);
+  assert.match(html, /name="washerType" value="front_load" required/);
+  assert.match(html, /name="washerType" value="top_load"/);
+  assert.match(html, /name="washerType" value="unknown"/);
 });
 
 
@@ -98,6 +102,8 @@ test("diagnostic provides a technician-ready observation summary", () => {
   assert.match(script, /Copy summary for a technician/);
   assert.match(script, /First noticed:/);
   assert.match(script, /Timing:/);
+  assert.match(script, /Washer type:/);
+  assert.match(script, /washerTypeLabels/);
   assert.match(script, /not a confirmed diagnosis or parts recommendation/);
   assert.match(script, /navigator\.clipboard\.writeText/);
   assert.match(script, /Clipboard is unavailable|Copy is unavailable/);
