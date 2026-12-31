@@ -92,6 +92,7 @@ async function auditAccessibility(page, label) {
     const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html") && !file.startsWith("yandex_")).sort();
     assert.equal(htmlPages.length, 16, "Expected the complete sixteen-page site to be covered.");
     assert.ok(htmlPages.includes("top-load-washer-leaking.html"), "Top-load washer guide must be included in the browser audit.");
+    assert.ok(htmlPages.includes("repair-or-replace-leaking-washer.html"), "Repair-or-replace guide must be included in the browser audit.");
 
     for (const viewport of [
       { name: "mobile", width: 390, height: 844 },
