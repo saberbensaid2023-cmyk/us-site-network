@@ -4,7 +4,7 @@ An extensible network of independent, useful websites for the US market, operate
 
 ## Current status
 
-The first prototype, **RoofScope**, is retained but paused pending commercial and SEO validation. **Washer Leak Help** is a safety-first washer-leak diagnostic MVP with nine published pages and the purchased custom domain `washerleakhelp.com`. Its GitHub Pages deployment is being prepared for the custom domain; domain registration does not mean search demand or commercial viability has been validated. The public-web competitor review found substantial overlap with existing roof-cost calculators and contractor-quote comparison tools. No paid hosting, analytics, advertising, affiliate account or commercial partner has been activated. See [the competitive review](docs/roofscope-competitive-review-2026-12-30.md).
+The first prototype, **RoofScope**, is retained but paused pending commercial and SEO validation. **Washer Leak Help** is a safety-first washer-leak diagnostic site with 11 standalone symptom and decision guides, a browser-based diagnostic, and 18 indexable URLs including its dedicated contact page. It uses the custom domain `washerleakhelp.com` with a GitHub Pages deployment workflow. The site includes the AdSense loader, but AdSense approval and live ad serving have not been independently verified; no affiliate links or paid referral partnerships are active. Domain registration and a working deployment do not prove search demand, rankings, or commercial viability. The public-web competitor review found substantial overlap with existing roof-cost calculators and contractor-quote comparison tools. See [the competitive review](docs/roofscope-competitive-review-2026-12-30.md).
 
 **Current decision:** the domain purchase is complete. Finish the low-cost technical domain connection, but do not add paid services, advertising, affiliate CTAs or commercial claims until an actual US Google SERP review identifies a specific underserved homeowner task and a defensible product advantage. The existing calculator code and tests are preserved for reuse.
 
@@ -35,7 +35,7 @@ The first prototype, **RoofScope**, is retained but paused pending commercial an
 - `scripts/generate_job_batch.py`: creates deterministic offline JSONL job records; it does not dispatch jobs or run agents.
 - `tests/`: regression tests for network configuration, vote aggregation, job batches, the RoofScope calculation engine and Washer Leak Help diagnostic logic.
 - `docs/roofscope-mvp.md`: prototype scope, calculation assumptions and release gates.
-- `sites/washer-leak/`: static symptom-first washer-leak diagnostic MVP plus five manually authored, interlinked guides (bottom leak, spin-cycle leak, drain-cycle leak, detergent-drawer leak, and leak while idle).
+- `sites/washer-leak/`: static symptom-first washer-leak diagnostic site with 11 standalone guides, FAQ, About, Privacy, Terms, Disclosure, Contact, sitemap, robots rules, and a branded 404 page.
 - `docs/washer-leak-mvp.md`: project scope, competitor baseline, monetization hypotheses and release gates.
 
 **Selection priority:** choose an exact US website product with a credible, evidence-backed chance to reach Google's top 10 and selected top 3 results. No ranking is guaranteed; demand without rankability is insufficient.
