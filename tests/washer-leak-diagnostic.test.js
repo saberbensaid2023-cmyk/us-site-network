@@ -4,6 +4,17 @@ const { diagnoseLeak } = require("../sites/washer-leak/app.js");
 const fs = require("node:fs");
 const path = require("node:path");
 
+test("Lighthouse mobile coverage includes every published washer page", () => {
+  const siteDir = path.join(__dirname, "..", "sites", "washer-leak");
+  const config = fs.readFileSync(path.join(__dirname, "..", "lighthouserc.cjs"), "utf8");
+  const pages = fs.readdirSync(siteDir).filter((file) => file.endsWith(".html") && !file.startsWith("yandex_"));
+  const missing = pages.filter((file) => {
+    const url = "http://127.0.0.1:4173/" + (file === "index.html" ? "" : file);
+    return !config.includes(url);
+  });
+  assert.deepEqual(missing, [], "Every published HTML page should receive a Lighthouse mobile run.");
+});
+
 test("back leak during filling focuses on supply connections", () => {
   const result = diagnoseLeak("back", "fill");
   assert.match(result.title, /water-supply/i);
