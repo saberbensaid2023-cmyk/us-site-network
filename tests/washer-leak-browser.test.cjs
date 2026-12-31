@@ -108,6 +108,7 @@ async function auditAccessibility(page, label) {
     await page.locator(".step-next").click();
     assert.match(await page.locator("#result-title").innerText(), /constant-supply leak/i);
     assert.equal(await page.locator('#result-guide-links a[href="washer-leaking-when-not-in-use.html"]').isVisible(), true, "An idle leak must link to the when-not-in-use guide.");
+    assert.equal(await page.locator('#result-guide-links a[href="detergent-drawer-leaking.html"]').count(), 0, "An idle leak must not show an unrelated detergent-drawer guide.");
     await page.locator("#reset-button").click();
     console.log("Mobile diagnostic flow: PASS (location, washer type, timing, result, report controls, reset, and idle-leak guide).");
 
