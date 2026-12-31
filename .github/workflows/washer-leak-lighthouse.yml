@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
       - name: Install Lighthouse CI and Chrome
         run: npm install --no-save @lhci/cli@0.15.1 puppeteer@24.34.0
-      - name: Run Lighthouse on all seventeen pages (mobile)
+      - name: Run Lighthouse on all eighteen indexable pages (mobile)
         run: |
           export CHROME_PATH="$(node -e 'process.stdout.write(require("puppeteer").executablePath())')"
           npx lhci autorun --config=lighthouserc.cjs
