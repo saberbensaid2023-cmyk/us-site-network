@@ -75,6 +75,13 @@ class WasherLeakContentTests(unittest.TestCase):
             self.assertEqual(schema.get("author", {}).get("name"), "Mr. Fouda", filename)
             self.assertEqual(schema.get("author", {}).get("url"), "https://washerleakhelp.com/about.html", filename)
 
+    def test_faq_has_compact_jump_navigation_to_all_sections(self):
+        html = (SITE / "faq.html").read_text(encoding="utf-8")
+        self.assertIn('<nav class="faq-jump" aria-label="Jump to FAQ section">', html)
+        for section in ("where", "when", "next"):
+            self.assertIn(f'href="#{section}"', html)
+            self.assertIn(f'id="{section}"', html)
+
     def test_all_article_files_have_unique_titles_and_one_clear_h1(self):
         titles = []
         for filename in ARTICLES:
