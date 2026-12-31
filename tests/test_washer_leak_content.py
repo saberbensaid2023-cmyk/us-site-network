@@ -88,7 +88,7 @@ class WasherLeakContentTests(unittest.TestCase):
                 self.assertIn(f'href="{href}"', html, filename)
 
     def test_internal_article_links_resolve(self):
-        for path in [SITE / "index.html", SITE / "faq.html", SITE / "about.html"] + [SITE / name for name in ARTICLES]:
+        for path in [SITE / "index.html", SITE / "faq.html", SITE / "about.html", SITE / "privacy.html", SITE / "terms.html", SITE / "disclosure.html"] + [SITE / name for name in ARTICLES]:
             parser = self.parse(path)
             for href in parser.links:
                 if href.startswith(("http://", "https://", "mailto:", "#")):
@@ -131,7 +131,7 @@ class WasherLeakContentTests(unittest.TestCase):
 
     def test_seo_metadata_canonicals_and_crawl_files(self):
         base = "https://washerleakhelp.com"
-        pages = [("index.html", "/")] + [(name, f"/{name}") for name in ARTICLES] + [("faq.html", "/faq.html"), ("about.html", "/about.html")]
+        pages = [("index.html", "/")] + [(name, f"/{name}") for name in ARTICLES] + [("faq.html", "/faq.html"), ("about.html", "/about.html"), ("privacy.html", "/privacy.html"), ("terms.html", "/terms.html"), ("disclosure.html", "/disclosure.html")]
         for filename, suffix in pages:
             html = (SITE / filename).read_text(encoding="utf-8")
             self.assertIn(f'<link rel="canonical" href="{base}{suffix}">', html)
@@ -140,7 +140,7 @@ class WasherLeakContentTests(unittest.TestCase):
             self.assertIn('type="application/ld+json"', html)
         sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<urlset", sitemap)
-        self.assertEqual(sitemap.count("<url>"), 11)
+        self.assertEqual(sitemap.count("<url>"), 14)
         robots = (SITE / "robots.txt").read_text(encoding="utf-8")
         self.assertIn(f"Sitemap: {base}/sitemap.xml", robots)
 
