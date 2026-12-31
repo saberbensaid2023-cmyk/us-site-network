@@ -116,11 +116,46 @@ test("guided diagnostic exposes accessible progress, step relationships, and foc
   const script = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/app.js"), "utf8");
   const html = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/index.html"), "utf8");
   assert.match(script, /setAttribute\("role", "progressbar"\)/);
-  assert.match(script, /setAttribute\("aria-valuenow", first \? "1" : "2"\)/);
-  assert.match(script, /setAttribute\("aria-valuetext", first \? "Step 1 of 2" : "Step 2 of 2"\)/);
+  assert.match(script, /setAttribute\("aria-valuenow", String\(number\)\)/);
+  assert.match(script, /setAttribute\("aria-valuetext", "Step " \+ number \+ " of " \+ max\)/);
   assert.match(script, /setAttribute\("aria-controls", "timing-step"\)/);
   assert.match(script, /resultTitle\.focus\(\)/);
   assert.match(html, /id="location-step" aria-describedby="location-hint"/);
-  assert.match(html, /id="timing-step" aria-describedby="timing-hint"/);
+  assert.match(html, /id="timing-step" aria-describedby="timing-hint"/);\n  assert.match(html, /id="drain-source-step" aria-describedby="drain-source-hint" hidden/);
   assert.match(html, /aria-labelledby="result-title"/);
+});
+
+test("drain-cycle standpipe overflow points toward household plumbing and a plumber", () => {
+  const result = diagnoseLeak("back", "drain", "standpipe");
+  assert.match(result.title, /household drain/i);
+  assert.match(result.summary, /plumbing/i);
+  assert.match(result.caution, /qualified plumber/i);
+});
+
+test("drain-hose leak is distinguished from a standpipe backup", () => {
+  const result = diagnoseLeak("back", "drain", "hose");
+  assert.match(result.title, /drain hose/i);
+  assert.match(result.caution, /Do not disconnect/i);
+});
+
+test("water from the washer during draining recommends appliance inspection, not a guessed part", () => {
+  const result = diagnoseLeak("under", "drain", "washer");
+  assert.match(result.title, /washing machine/i);
+  assert.match(result.summary, /cannot identify/i);
+  assert.match(result.caution, /Do not tip/i);
+});
+
+test("uncertain drain source remains cautious and rejects invalid follow-up values", () => {
+  const result = diagnoseLeak("unknown", "drain", "unknown");
+  assert.match(result.title, /not clear/i);
+  assert.throws(() => diagnoseLeak("back", "drain", "ceiling"), /valid drain-water location/);
+});
+
+test("only drain-cycle answers reveal the third diagnostic question", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/index.html"), "utf8");
+  const script = fs.readFileSync(path.join(__dirname, "../sites/washer-leak/app.js"), "utf8");
+  assert.match(html, /Where did the water come out\?/);
+  assert.match(script, /selected\("timing"\)\.value === "drain"/);
+  assert.match(script, /Continue to water source/);
+  assert.match(script, /form\.requestSubmit\(\)/);
 });
