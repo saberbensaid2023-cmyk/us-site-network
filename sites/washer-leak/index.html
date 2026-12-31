@@ -110,10 +110,19 @@
               <legend><span class="question-number">01</span> Where did you first notice water?</legend>
               <p class="question-hint" id="location-hint">Choose the first place you saw water—not where a puddle spread afterward. Do not move the washer or reach underneath to look.</p>
               <div class="choice-grid">
-                <label class="choice"><input type="radio" name="location" value="front" required><span class="choice-icon" aria-hidden="true">↙</span><span><strong>At the front</strong><small>Near the door or detergent drawer</small></span></label>
+                <label class="choice"><input type="radio" name="location" value="front" required><span class="choice-icon" aria-hidden="true">↙</span><span><strong>At the front</strong><small>Near the front panel, lid, or dispenser</small></span></label>
                 <label class="choice"><input type="radio" name="location" value="back"><span class="choice-icon" aria-hidden="true">↗</span><span><strong>At the back</strong><small>Near hoses or wall connections</small></span></label>
                 <label class="choice"><input type="radio" name="location" value="under"><span class="choice-icon" aria-hidden="true">↓</span><span><strong>Under the washer</strong><small>Water appears below the machine</small></span></label>
                 <label class="choice"><input type="radio" name="location" value="unknown"><span class="choice-icon" aria-hidden="true">?</span><span><strong>I'm not sure</strong><small>I only noticed a puddle or wet floor</small></span></label>
+              </div>
+              <div class="washer-type-group" role="group" aria-labelledby="washer-type-label" aria-describedby="washer-type-hint">
+                <p class="washer-type-title" id="washer-type-label">What type of washer do you have?</p>
+                <p class="washer-type-hint" id="washer-type-hint">Choose one. If you are unsure, that's okay.</p>
+                <div class="washer-type-options">
+                  <label class="washer-type-option"><input type="radio" name="washerType" value="front_load" required><span>Front-load</span></label>
+                  <label class="washer-type-option"><input type="radio" name="washerType" value="top_load"><span>Top-load</span></label>
+                  <label class="washer-type-option"><input type="radio" name="washerType" value="unknown"><span>Not sure</span></label>
+                </div>
               </div>
             </fieldset>
             <fieldset class="timing-fieldset" id="timing-step" aria-describedby="timing-hint">

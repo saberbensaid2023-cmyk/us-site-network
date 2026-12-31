@@ -36,6 +36,15 @@ fieldset{border:0;padding:0;margin:0}fieldset+fieldset{margin-top:30px}.timing-f
 .choice-icon{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:8px;background:#eff5f0;color:var(--green);font-size:15px;font-weight:850}
 .choice>span:last-child{display:flex;flex-direction:column;min-width:0}.choice strong{font-size:12px;line-height:1.4}.choice small{color:#58685f;font-size:10px;line-height:1.4;margin-top:2px}
 .timing-grid .choice{min-height:56px;padding:9px 12px}.timing-grid .choice-icon{display:none}
+.washer-type-group{margin:18px 0 0 35px}
+.washer-type-title{margin:0;color:#253d31;font-size:12px;font-weight:850}
+.washer-type-hint{margin:3px 0 9px;color:#64736b;font-size:10px;line-height:1.45}
+.washer-type-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.washer-type-option{position:relative;display:flex;align-items:center;justify-content:center;min-height:39px;padding:8px 6px;border:1px solid #e1e9e3;border-radius:8px;background:#fff;color:#344a3d;font-size:11px;font-weight:750;cursor:pointer;text-align:center}
+.washer-type-option:hover{border-color:#9bbdaa;background:#fbfdfb}
+.washer-type-option:has(input:checked){border-color:var(--green);background:#f1f8f3;box-shadow:inset 0 0 0 1px var(--green);color:var(--green-dark)}
+.washer-type-option input{position:absolute;opacity:0;width:1px;height:1px}
+.washer-type-option:focus-within{outline:3px solid #9bc9ad;outline-offset:2px}
 button{font:inherit;cursor:pointer}.diagnose-button{display:flex;justify-content:center;align-items:center;gap:20px;width:100%;margin-top:25px;padding:14px 18px;border:0;border-radius:9px;background:var(--green);color:#fff;font-size:13px;font-weight:850;box-shadow:0 8px 18px #16745a20}.diagnose-button:hover{background:var(--green-dark)}.diagnose-button span{font-size:19px;line-height:1}
 .result{margin-top:25px;padding:23px;border:1px solid #cfe2d4;border-radius:12px;background:#f2f8f3}.result h2{margin:0 0 8px;font-size:22px;line-height:1.2}.result h3{margin:20px 0 6px;font-size:14px}.result p{font-size:13px}.result ul{padding-left:21px;font-size:13px}.result li{margin:7px 0}.caution{padding:12px;border-left:3px solid #bb851e;border-radius:5px;background:#fff6df}.disclaimer{font-size:11px;color:var(--muted)}.secondary{padding:10px 14px;border:1px solid #d4e0d7;border-radius:8px;background:#fff;color:var(--green);font-size:12px;font-weight:750}
 .how-section{padding:66px 0 78px;border-top:1px solid #e2eae4;border-bottom:1px solid #e2eae4}.centered{text-align:center;margin:0 auto 30px}.centered .eyebrow{justify-content:center}
@@ -96,3 +105,9 @@ main{padding:0 17px 42px}.hero{display:flex;flex-direction:column;align-items:st
 
 /* Raise the main explanatory copy to a readable mobile minimum. */
 .safety-banner p,.how-card p,.guide-card p,.diagnostic-aside>p,.aside-note,.trust-copy a,.read-guide{font-size:12px}
+
+@media(max-width:600px){
+  .washer-type-group{margin-left:0}
+  .washer-type-options{gap:6px}
+  .washer-type-option{font-size:10px;padding:8px 3px}
+}
