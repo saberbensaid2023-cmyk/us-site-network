@@ -147,6 +147,17 @@ class WasherLeakContentTests(unittest.TestCase):
         robots = (SITE / "robots.txt").read_text(encoding="utf-8")
         self.assertIn(f"Sitemap: {base}/sitemap.xml", robots)
 
+    def test_drain_guide_uses_verified_official_lg_sources(self):
+        html = (SITE / "washer-leaking-during-drain-cycle.html").read_text(encoding="utf-8")
+        self.assertIn(
+            "https://www.lg.com/us/support/help-library/lg-front-load-washer-leaks-during-drain-cycle-CT10000011-20154713270704",
+            html,
+        )
+        self.assertIn(
+            "https://www.lg.com/us/support/help-library/lg-front-load-washer-leak-water-leaks-from-the-drain-outlet-and-drain-hose-during-drainage--20154720367515",
+            html,
+        )
+
     def test_no_placeholder_or_unapproved_affiliate_links(self):
         for path in [SITE / "index.html"] + [SITE / name for name in ARTICLES]:
             html = path.read_text(encoding="utf-8").lower()
