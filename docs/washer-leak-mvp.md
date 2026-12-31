@@ -311,7 +311,7 @@ This is a directional public search review, not a captured Google US top-10 data
 
 #### Decision
 
-Freeze expansion of the article count. Preserve the existing five pages and two-question diagnostic. The next product improvement should be a distinct, safe evidence-gathering flow that records first visible wet spot, cycle phase, whether the machine was off, front-load/top-load, and whether the house standpipe itself overflows—then produces a concise technician-ready summary. Build it only after confirming that it improves user utility and does not encourage running another cycle or inspecting wet electrical/internal parts. Revisit content expansion only after query-level demand and a reproducible US SERP review identify a specific gap.
+Freeze expansion of the article count. The current site has 11 topic-specific guides plus supporting pages and a two-question diagnostic; this larger page count is not evidence of search demand. A technician-ready evidence record was considered as a possible improvement, but the later product-differentiation review below found that a summary alone is not a defensible moat. Do not build it or add more content until query-level demand, a reproducible US SERP review, and a specific unmet user need are demonstrated.
 
 
 ### Additional live query-pattern review — 30 December 2026
@@ -382,7 +382,7 @@ The tool must not instruct users to run another cycle, move/tip the washer, open
 - Measured keyword difficulty: not obtained.
 - SEO opportunity validated: no.
 
-Decision remains: no additional articles, no paid SEO subscriptions, no domain purchase, no launch claim and no traffic/revenue forecast until query-level demand and a proper SERP audit are available. Next research should focus on a free, reproducible Google US SERP sample and actual Search Console/Keyword Planner evidence when available; do not represent general web search results as Google rankings.
+Decision remains: no additional articles, no paid SEO subscriptions, no launch claim, and no traffic/revenue forecast until query-level demand and a proper SERP audit are available. The domain has since been purchased; that purchase does not validate demand or mean the custom domain is live. Next research should focus on a free, reproducible Google US SERP sample and actual Search Console/Keyword Planner evidence when available; do not represent general web search results as Google rankings.
 
 
 ### Product differentiation re-check — 30 December 2026
@@ -409,7 +409,7 @@ A narrower renter/landlord evidence workflow could still solve a different job: 
 #### Decision gate
 
 - Keep the current static MVP and its regression tests intact.
-- Freeze new articles, diagnostic features, affiliate CTAs, domain purchase and paid launch.
+- Keep new articles, diagnostic features, affiliate CTAs, and paid launch frozen. The domain has already been purchased; do not incur further paid services or treat the purchase as market validation.
 - Do not treat the technician-ready record as the next committed feature.
 - Before any further product build, validate a specific underserved user and task using independent evidence: exact US query demand, real user complaints that existing manufacturer/repair resources fail to resolve, and a credible monetization route.
 - If no distinct gap and viable acquisition route can be demonstrated cheaply, stop the Washer Leak experiment and choose a different niche rather than forcing this one to work.
