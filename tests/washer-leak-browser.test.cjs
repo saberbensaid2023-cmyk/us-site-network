@@ -73,7 +73,13 @@ async function auditAccessibility(page, label) {
     assert.equal(await page.locator("#timing-step").isVisible(), false);
     await page.locator(".step-next").click();
     await page.locator('input[name="timing"][value="drain"]').check();
+    assert.equal(await page.locator("#drain-source-step").isVisible(), false);
+    await page.locator(".step-next").click();
+    assert.equal(await page.locator("#drain-source-step").isVisible(), true);
+    assert.equal(await page.locator('[role="progressbar"]').getAttribute("aria-valuemax"), "3");
+    await page.locator('input[name="drainSource"][value="standpipe"]').check();
     await page.locator('#diagnostic-form button[type="submit"]').click();
+    assert.match(await page.locator("#result-title").innerText(), /household drain/i);
     assert.equal(await page.locator("#result").isVisible(), true);
     assert.notEqual((await page.locator("#result-title").innerText()).trim(), "");
     assert.equal(await page.locator("#copy-report").isVisible(), true);
