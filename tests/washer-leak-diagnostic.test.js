@@ -121,7 +121,8 @@ test("guided diagnostic exposes accessible progress, step relationships, and foc
   assert.match(script, /setAttribute\("aria-controls", "timing-step"\)/);
   assert.match(script, /resultTitle\.focus\(\)/);
   assert.match(html, /id="location-step" aria-describedby="location-hint"/);
-  assert.match(html, /id="timing-step" aria-describedby="timing-hint"/);\n  assert.match(html, /id="drain-source-step" aria-describedby="drain-source-hint" hidden/);
+  assert.match(html, /id="timing-step" aria-describedby="timing-hint"/);
+  assert.match(html, /id="drain-source-step" aria-describedby="drain-source-hint" hidden disabled/);
   assert.match(html, /aria-labelledby="result-title"/);
 });
 
