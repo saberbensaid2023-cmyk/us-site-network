@@ -15,6 +15,8 @@ ARTICLES = [
     "washer-leaking-from-hose.html",
     "washer-leaking-during-fill-cycle.html",
     "washer-drain-overflow-vs-washer-leak.html",
+    "top-load-washer-leaking.html",
+    "repair-or-replace-leaking-washer.html",
 ]
 
 
@@ -141,7 +143,7 @@ class WasherLeakContentTests(unittest.TestCase):
             self.assertIn('type="application/ld+json"', html)
         sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<urlset", sitemap)
-        self.assertEqual(sitemap.count("<url>"), 15)
+        self.assertEqual(sitemap.count("<url>"), 17)
         robots = (SITE / "robots.txt").read_text(encoding="utf-8")
         self.assertIn(f"Sitemap: {base}/sitemap.xml", robots)
 

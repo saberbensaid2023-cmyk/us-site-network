@@ -90,7 +90,9 @@ async function auditAccessibility(page, label) {
     console.log("Mobile diagnostic flow: PASS (step navigation, back, result, report controls, reset).");
 
     const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html") && !file.startsWith("yandex_")).sort();
-    assert.equal(htmlPages.length, 15, "Expected the complete fifteen-page site to be covered.");
+    assert.equal(htmlPages.length, 17, "Expected the complete seventeen-page site to be covered.");
+    assert.ok(htmlPages.includes("top-load-washer-leaking.html"), "Top-load washer guide must be included in the browser audit.");
+    assert.ok(htmlPages.includes("repair-or-replace-leaking-washer.html"), "Repair-or-replace guide must be included in the browser audit.");
 
     for (const viewport of [
       { name: "mobile", width: 390, height: 844 },
