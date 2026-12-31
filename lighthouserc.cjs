@@ -10,6 +10,7 @@ module.exports = {
         "http://127.0.0.1:4173/washer-leaking-when-not-in-use.html",
         "http://127.0.0.1:4173/washer-leaking-from-door.html",
         "http://127.0.0.1:4173/washer-leaking-from-hose.html",
+        "http://127.0.0.1:4173/washer-leaking-during-fill-cycle.html",
         "http://127.0.0.1:4173/faq.html",
         "http://127.0.0.1:4173/about.html"
       ],

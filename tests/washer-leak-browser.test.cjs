@@ -84,7 +84,7 @@ async function auditAccessibility(page, label) {
     console.log("Mobile diagnostic flow: PASS (step navigation, back, result, report controls, reset).");
 
     const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html")).sort();
-    assert.equal(htmlPages.length, 10, "Expected the complete ten-page site to be covered.");
+    assert.equal(htmlPages.length, 11, "Expected the complete eleven-page site to be covered.");
 
     for (const viewport of [
       { name: "mobile", width: 390, height: 844 },
