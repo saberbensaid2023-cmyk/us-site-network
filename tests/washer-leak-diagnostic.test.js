@@ -15,6 +15,22 @@ test("front leak during wash focuses on door and dispenser", () => {
   assert.match(result.title, /door and dispenser/i);
 });
 
+test("top-load washer front leak guidance does not suggest a front-door boot seal", () => {
+  const result = diagnoseLeak("front", "wash", undefined, "top_load");
+  assert.match(result.title, /top-load washer/i);
+  assert.match(result.summary, /do not have the front-door boot seal/i);
+  assert.doesNotMatch(result.summary, /front-load door seal is the likely cause/i);
+});
+
+test("front-load washer guidance keeps the door seal model-specific", () => {
+  const result = diagnoseLeak("front", "wash", undefined, "front_load");
+  assert.match(result.summary, /door seal is relevant only on front-load models/i);
+});
+
+test("washer type rejects unsupported values", () => {
+  assert.throws(() => diagnoseLeak("front", "wash", undefined, "combo"), /valid washer type/i);
+});
+
 test("under-machine leak during spin warns against internal repair", () => {
   const result = diagnoseLeak("under", "spin");
   assert.match(result.title, /during spin/i);
