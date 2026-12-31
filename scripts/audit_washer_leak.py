@@ -128,7 +128,7 @@ def audit_page(path, all_pages):
 
 
 def main():
-    pages = sorted(SITE.glob("*.html"))
+    pages = sorted(page for page in SITE.glob("*.html") if not page.name.startswith("yandex_"))
     if not pages:
         print("ERROR: no HTML pages found", file=sys.stderr)
         return 1
