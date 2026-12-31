@@ -68,7 +68,7 @@ class WasherLeakContentTests(unittest.TestCase):
             html = (SITE / filename).read_text(encoding="utf-8")
             self.assertIn('class="byline"', html, filename)
             self.assertIn('>Mr. Fouda</a>', html, filename)
-            match = re.search(r'<script type="application/ld\\+json">(.*?)</script>', html)
+            match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html)
             self.assertIsNotNone(match, filename)
             schema = __import__("json").loads(match.group(1))
             self.assertEqual(schema.get("author", {}).get("@type"), "Person", filename)
