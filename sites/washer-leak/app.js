@@ -381,8 +381,9 @@
           const drainSource = data.get("drainSource");
           const washerType = data.get("washerType");
           const addGuide = (href, label) => { if (!guideSuggestions.some(item => item.href === href)) guideSuggestions.push({href, label}); };
-          if (timing === "off") addGuide("washer-leaking-when-not-in-use.html", "Washer leaking when not in use");
-          if (timing === "drain") {
+          if (timing === "off") {
+            addGuide("washer-leaking-when-not-in-use.html", "Washer leaking when not in use");
+          } else if (timing === "drain") {
             if (drainSource === "standpipe") addGuide("washer-drain-overflow-vs-washer-leak.html", "Drain overflow or washer leak?");
             if (drainSource === "hose") addGuide("washer-leaking-from-hose.html", "Washer leaking from a hose");
             if (drainSource === "washer") { addGuide("washer-leaking-during-drain-cycle.html", "Washer leaking during the drain cycle"); addGuide("washer-leaking-from-bottom.html", "Washer leaking from the bottom"); }
