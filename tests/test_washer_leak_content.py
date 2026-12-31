@@ -134,7 +134,7 @@ class WasherLeakContentTests(unittest.TestCase):
 
     def test_seo_metadata_canonicals_and_crawl_files(self):
         base = "https://washerleakhelp.com"
-        pages = [("index.html", "/")] + [(name, f"/{name}") for name in ARTICLES] + [("faq.html", "/faq.html"), ("about.html", "/about.html"), ("privacy.html", "/privacy.html"), ("terms.html", "/terms.html"), ("disclosure.html", "/disclosure.html")]
+        pages = [("index.html", "/")] + [(name, f"/{name}") for name in ARTICLES] + [("faq.html", "/faq.html"), ("about.html", "/about.html"), ("privacy.html", "/privacy.html"), ("terms.html", "/terms.html"), ("disclosure.html", "/disclosure.html"), ("contact.html", "/contact.html")]
         for filename, suffix in pages:
             html = (SITE / filename).read_text(encoding="utf-8")
             self.assertIn(f'<link rel="canonical" href="{base}{suffix}">', html)
@@ -143,7 +143,7 @@ class WasherLeakContentTests(unittest.TestCase):
             self.assertIn('type="application/ld+json"', html)
         sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<urlset", sitemap)
-        self.assertEqual(sitemap.count("<url>"), 17)
+        self.assertEqual(sitemap.count("<url>"), 18)
         robots = (SITE / "robots.txt").read_text(encoding="utf-8")
         self.assertIn(f"Sitemap: {base}/sitemap.xml", robots)
 
