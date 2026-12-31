@@ -82,6 +82,8 @@ async function auditAccessibility(page, label) {
     await page.locator('input[name="drainSource"][value="standpipe"]').check();
     await page.locator('#diagnostic-form button[type="submit"]').click();
     assert.match(await page.locator("#result-title").innerText(), /household drain/i);
+    assert.equal(await page.locator("#result-guides").isVisible(), true);
+    assert.equal(await page.locator("#result-guide-links a[href=\"washer-drain-overflow-vs-washer-leak.html\"]").isVisible(), true, "Diagnostic result must link to the matching drain guide.");
     assert.equal(await page.locator("#result").isVisible(), true);
     assert.notEqual((await page.locator("#result-title").innerText()).trim(), "");
     assert.equal(await page.locator("#copy-report").isVisible(), true);
@@ -97,11 +99,14 @@ async function auditAccessibility(page, label) {
     await page.locator(".step-next").click();
     assert.match(await page.locator("#result-title").innerText(), /top-load washer/i);
     assert.match(await page.locator("#result-summary").innerText(), /do not have the front-door boot seal/i);
+    assert.equal(await page.locator("#result-guide-links a[href=\"top-load-washer-leaking.html\"]").isVisible(), true, "Top-load diagnostic must link to the top-load guide.");
     await page.locator("#reset-button").click();
     console.log("Mobile diagnostic flow: PASS (location, washer type, timing, result, report controls, reset).");
 
     const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html") && !file.startsWith("yandex_")).sort();
-    assert.equal(htmlPages.length, 17, "Expected the complete seventeen-page site to be covered.");
+    assert.equal(htmlPages.length, 19, "Expected all eighteen indexable pages and the branded 404 page to be covered.");
+    assert.ok(htmlPages.includes("contact.html"), "Dedicated contact page must be included in the browser audit.");
+    assert.ok(htmlPages.includes("404.html"), "Branded 404 page must be included in the browser audit.");
     assert.ok(htmlPages.includes("top-load-washer-leaking.html"), "Top-load washer guide must be included in the browser audit.");
     assert.ok(htmlPages.includes("repair-or-replace-leaking-washer.html"), "Repair-or-replace guide must be included in the browser audit.");
 
