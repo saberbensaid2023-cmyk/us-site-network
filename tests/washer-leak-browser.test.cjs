@@ -124,6 +124,29 @@ async function auditAccessibility(page, label) {
     await page.locator("#reset-button").click();
     console.log("Mobile diagnostic flow: PASS (location, washer type, timing, result, report controls, reset, and idle-leak guide).");
 
+    // Cover the specific under-washer / during-spin route requested for manual review.
+    await page.locator('input[name="location"][value="under"]').check();
+    await page.locator(".step-next").click();
+    await page.locator('input[name="timing"][value="spin"]').check();
+    await page.locator(".step-next").click();
+    assert.equal(await page.locator("#result").isVisible(), true);
+    assert.match(await page.locator("#result-title").innerText(), /leak during spin/i);
+    assert.match(await page.locator("#result-summary").innerText(), /under the washer during spin/i);
+    assert.equal(await page.locator("#copy-report").isVisible(), true);
+    assert.equal(await page.locator("#print-report").isVisible(), true);
+
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.locator("#copy-report").click();
+    await page.waitForFunction(() => /Summary copied/.test(document.querySelector("#copy-report-status")?.textContent || ""));
+    const copiedReport = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(copiedReport, /First noticed: Under the washer/);
+    assert.match(copiedReport, /Timing: During spin/);
+    assert.match(copiedReport, /WASHER LEAK OBSERVATION/);
+    console.log("Under-washer / during-spin result and technician-copy flow: PASS.");
+
+    await page.locator("#reset-button").click();
+    assert.equal(await page.locator("#result").isVisible(), false);
+
     const htmlPages = fs.readdirSync(site).filter((file) => file.endsWith(".html") && !file.startsWith("yandex_")).sort();
     assert.equal(htmlPages.length, 19, "Expected all eighteen indexable pages and the branded 404 page to be covered.");
     assert.ok(htmlPages.includes("contact.html"), "Dedicated contact page must be included in the browser audit.");
